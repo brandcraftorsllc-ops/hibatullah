@@ -4,26 +4,25 @@ import Logo from './Logo.jsx';
 import Icon from './Icon.jsx';
 import MobileMenu from './MobileMenu.jsx';
 import AppLink from './AppLink.jsx';
+import DonateLink from './DonateLink.jsx';
 import useScrollPast from '../hooks/useScrollPast.js';
-import { useDonation } from '../context/DonationContext.jsx';
 import { nav, site } from '../data/site.js';
 import '../styles/header.css';
 
-/** Fixed glass header with desktop nav, call pill, donate button and mobile menu toggle. */
+/** Sticky light navigation bar: logo, links, tap-to-call and Donate Now. */
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const scrolled = useScrollPast(16);
-  const { openDonation } = useDonation();
+  const scrolled = useScrollPast(40);
   const location = useLocation();
 
   // Close the mobile menu whenever the route/hash changes.
   useEffect(() => setMenuOpen(false), [location.key]);
 
   return (
-    <header className="site-header">
-      <div className={`glass site-header__bar${scrolled ? ' is-scrolled' : ''}`}>
+    <header className={`site-header${scrolled ? ' is-scrolled' : ''}`}>
+      <div className="wrap site-header__bar">
         <Link to="/" className="site-header__brand" aria-label="Hibatullah Orphanage, home">
-          <Logo markSize={32} />
+          <Logo markSize={34} />
         </Link>
         <nav className="site-header__nav" aria-label="Main">
           {nav.map((item) => (
@@ -37,9 +36,7 @@ export default function Header() {
             <Icon name="phone" className="i-4" />
             <span className="site-header__call-number">{site.phoneDisplay}</span>
           </a>
-          <button type="button" onClick={() => openDonation()} className="btn-saffron site-header__donate">
-            Donate Now
-          </button>
+          <DonateLink className="btn btn--primary site-header__donate">Donate Now</DonateLink>
           <button
             type="button"
             onClick={() => setMenuOpen((o) => !o)}
@@ -52,7 +49,7 @@ export default function Header() {
           </button>
         </div>
       </div>
-      <MobileMenu open={menuOpen} onNavigate={() => setMenuOpen(false)} onDonate={() => openDonation()} />
+      <MobileMenu open={menuOpen} onNavigate={() => setMenuOpen(false)} />
     </header>
   );
 }

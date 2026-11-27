@@ -1,31 +1,29 @@
-/* Design tokens. Colours are HSL channel triplets so they can take an alpha:
-   color: hsl(var(--ink) / 0.6). Values match the reference theme exactly. */
+/* Design tokens. Colours are RGB channel triplets so they can take an alpha:
+   color: rgb(var(--navy) / 0.8).
+   Contrast rules: text on --sky or --mist is navy; text on --blue or --navy is white.
+   --sky is for icons, dividers and decoration only (too light for text on white). */
 :root {
-  --forest: 166 72% 21%;   /* #0F5E4B */
-  --saffron: 36 79% 57%;   /* #E8A33D */
-  --sand: 38 51% 93%;      /* page background */
-  --cream: 40 100% 98%;    /* #FFFCF6 */
-  --clay: 19 48% 48%;      /* terracotta accent */
-  --ink: 30 10% 15%;       /* #2A2622 body text */
-  --destructive: 2 62% 46%;
-  --muted-foreground: 30 9% 40%;
-  --border: 34 32% 85%;
-
-  /* Raw hex colours used by gradients and overlays */
-  --c-forest-deep: #0a2b23;
-  --c-forest-night: #07211b;
-  --c-forest-dark: #071f19;
+  --navy: 27 54 93;        /* #1B365D headings, footer, dark sections, nav text */
+  --blue: 0 90 156;        /* #005A9C primary buttons, links, key backgrounds */
+  --sky: 96 193 229;       /* #60C1E5 accents, icons, dividers, hover states */
+  --mist: 160 224 239;     /* #A0E0EF light cards, bands, soft backgrounds */
+  --page: 244 250 253;     /* #F4FAFD page background */
+  --white: 255 255 255;
+  --text: 46 66 96;        /* #2E4260 body copy (AA on white, page and mist) */
+  --danger: 185 28 28;     /* form errors */
 
   --font-heading: 'Gelasio', Georgia, 'Times New Roman', serif;
   --font-body: 'Hind Siliguri', ui-sans-serif, system-ui, sans-serif;
   --font-calligraphy: 'Aref Ruqaa', 'Amiri', 'Traditional Arabic', Georgia, serif;
 
   /* Layout */
-  --container: 80rem;        /* max-w-7xl */
-  --gutter: 1.25rem;         /* px-5 */
+  --container: 80rem;
+  --gutter: 1.25rem;
   --radius-card: 24px;
-  --radius-soft: 20px;
-  --header-offset: 7rem;     /* scroll-margin for in-page anchors */
+  --radius-soft: 18px;
+  --header-offset: 6rem;   /* scroll-margin for in-page anchors (sticky nav) */
+  --shadow-soft: 0 18px 44px -24px rgb(var(--navy) / 0.35);
+  --shadow-card: 0 10px 30px -20px rgb(var(--navy) / 0.4);
 
   /* Motion */
   --ease: cubic-bezier(0.4, 0, 0.2, 1);
@@ -35,14 +33,13 @@
   --dur: 300ms;
   --dur-slow: 500ms;
 
-  /* Section rhythm */
-  --section-y: 5rem;         /* py-20 */
-  --section-y-lg: 7rem;      /* sm:py-28 */
-  --section-y-md: 6rem;      /* sm:py-24 */
+  /* Section rhythm (tighter than v1) */
+  --section-y: 3.5rem;
 }
 
 @media (min-width: 640px) {
-  :root {
-    --gutter: 1.5rem;        /* sm:px-6 */
-  }
+  :root { --gutter: 1.5rem; }
+}
+@media (min-width: 1024px) {
+  :root { --section-y: 4.5rem; }
 }

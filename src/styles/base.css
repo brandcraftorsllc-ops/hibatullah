@@ -1,9 +1,9 @@
-/* Minimal reset (mirrors the reference's preflight) + base typography. */
+/* Minimal reset + base typography. */
 *,
 ::before,
 ::after {
   box-sizing: border-box;
-  border: 0 solid hsl(var(--border));
+  border: 0 solid rgb(var(--navy) / 0.12);
 }
 
 html {
@@ -17,9 +17,9 @@ html {
 
 body {
   margin: 0;
-  background-color: hsl(var(--sand));
+  background-color: rgb(var(--page));
   font-family: var(--font-body);
-  color: hsl(var(--ink));
+  color: rgb(var(--text));
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   font-size: 17px;
@@ -35,8 +35,9 @@ h1, h2, h3, h4 {
   font-family: var(--font-heading);
   letter-spacing: -0.02em;
   font-weight: 600;
-  line-height: 1.08;
+  line-height: 1.1;
   font-size: inherit;
+  color: rgb(var(--navy));
 }
 
 em { font-style: italic; }
@@ -75,26 +76,18 @@ button,
 
 :disabled { cursor: default; }
 
-img, svg, video { display: block; vertical-align: middle; }
+img, svg, video, iframe { display: block; vertical-align: middle; }
 img, video { max-width: 100%; height: auto; }
 
 textarea { resize: vertical; }
 
-input::placeholder,
-textarea::placeholder {
-  opacity: 1;
-  color: #9ca3af;
-}
-
 ::selection {
-  background: hsl(var(--saffron) / 0.4);
-  color: hsl(var(--ink));
+  background: rgb(var(--mist));
+  color: rgb(var(--navy));
 }
-
-* { outline-color: hsl(var(--saffron) / 0.5); }
 
 :focus-visible {
-  outline: 2px solid hsl(var(--saffron));
+  outline: 3px solid rgb(var(--blue));
   outline-offset: 3px;
 }
 

@@ -1,22 +1,22 @@
 import Icon from './Icon.jsx';
+import DonateLink from './DonateLink.jsx';
 import useScrollPast from '../hooks/useScrollPast.js';
-import { useDonation } from '../context/DonationContext.jsx';
 import { site } from '../data/site.js';
 
-const pastHero = () => window.innerHeight * 0.72;
+const pastTop = () => window.innerHeight * 0.5;
 
-/** Sticky Donate / Call bar for touch layouts, revealed after scrolling past the hero. */
+/** Sticky Donate / Call bar on phones and tablets, shown once the visitor starts scrolling. */
 export default function MobileDonateBar() {
-  const { openDonation } = useDonation();
-  const visible = useScrollPast(pastHero);
+  const visible = useScrollPast(pastTop);
   return (
     <div className={`donate-bar${visible ? ' is-visible' : ''}`} aria-hidden={!visible} inert={visible ? undefined : true}>
-      <div className="glass donate-bar__inner">
-        <button type="button" onClick={() => openDonation()} className="btn-saffron donate-bar__donate">
+      <div className="donate-bar__inner">
+        <DonateLink className="btn btn--primary donate-bar__btn">
+          <Icon name="heart" />
           Donate
-        </button>
-        <a href={site.phoneHref} className="donate-bar__call">
-          <Icon name="phone" className="i-4" />
+        </DonateLink>
+        <a href={site.phoneHref} className="btn btn--secondary donate-bar__btn">
+          <Icon name="phone" />
           Call
         </a>
       </div>

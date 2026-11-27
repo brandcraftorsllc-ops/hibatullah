@@ -1,6 +1,5 @@
-// All editable site content. Text is copied verbatim from the reference site.
-// Placeholders such as [XX] and [number] are intentional: they exist in the
-// reference and are meant to be replaced by the orphanage with real figures.
+// All editable site content. Use only facts confirmed by the client.
+// Do not add statistics, quotes or claims that have not been confirmed.
 
 export const site = {
   name: 'Hibatullah Orphanage',
@@ -11,35 +10,54 @@ export const site = {
   phoneE164: '+13126220383',
   email: 'shahnewazh6@gmail.com',
   emailHref: 'mailto:shahnewazh6@gmail.com',
-  location: 'Chicago, Illinois, USA',
-  city: 'Chicago, Illinois',
-  childrenInCare: '[number]',
-  registration: 'Nonprofit details available on request',
-  sponsorPrice: '[XX]',
+  location: 'Cumilla, Bangladesh',
+  usBase: 'Evanston, Illinois',
+  ein: '41-3708137',
+  status: '501(c)(3) public charity',
+  incorporated: 'December 12, 2025',
+  incorporatedIso: '2025-12-12',
+  irsDetermination: 'February 3, 2026',
 };
 
-// Main navigation (header + mobile menu)
+export const facts = {
+  children: 70,
+  ages: '5 to 16',
+  staff: 10,
+  mealsPerDay: 3,
+  sponsorMonthly: 30,
+  mealsMonthly: 22,
+  mealPrice: 4,
+};
+
+// Slim scrolling bar at the very top of every page.
+export const tickerItems = [
+  { text: 'I and the one who looks after an orphan will be in Paradise like this.', source: 'The Prophet ﷺ, Sahih al-Bukhari 6005' },
+  { text: 'And they give food, despite their love for it, to the needy, the orphan, and the captive.', source: 'Quran 76:8' },
+  { text: 'Seeking knowledge is an obligation upon every Muslim.', source: 'Sunan Ibn Majah 224' },
+  { text: 'So as for the orphan, do not oppress him.', source: 'Quran 93:9' },
+];
+
 export const nav = [
   { label: 'About', to: '/about' },
   { label: 'Sponsor an Orphan', to: '/sponsor-an-orphan' },
+  { label: 'Our Children', to: '/our-children' },
   { label: 'Ways to Give', to: '/', hash: 'give' },
   { label: 'Our Impact', to: '/', hash: 'impact' },
-  { label: 'Volunteer', to: '/', hash: 'volunteer' },
   { label: 'Contact', to: '/', hash: 'contact' },
 ];
 
-// Footer columns
 export const footerGive = [
-  { label: 'Donate', action: 'donate' },
+  { label: 'Donate', zeffy: true },
   { label: 'Sponsor an Orphan', to: '/sponsor-an-orphan' },
-  { label: 'Give Zakat', to: '/', hash: 'give' },
-  { label: 'Sadaqah Jariyah', to: '/', hash: 'give' },
+  { label: 'Feed a child', zeffy: true },
+  { label: 'Ways to Give', to: '/', hash: 'give' },
 ];
 export const footerAbout = [
   { label: 'About us', to: '/about' },
+  { label: 'Our Children', to: '/our-children' },
   { label: 'Our Impact', to: '/', hash: 'impact' },
   { label: 'Life at Hibatullah', to: '/', hash: 'life' },
-  { label: 'Volunteer', to: '/', hash: 'volunteer' },
+  { label: 'Volunteer', to: '/', hash: 'contact' },
 ];
 export const socials = [
   { label: 'Facebook', href: 'https://www.facebook.com/', icon: 'facebook' },
@@ -51,272 +69,291 @@ export const legal = {
   privacy: {
     title: 'Privacy',
     body: [
-      'We only keep the details you give us when you donate, sponsor a child or send us a message. We use them to thank you, to reply to you and to send the occasional update about the children.',
-      'We never sell or share your details with anyone else. Card details are never stored by us.',
+      'We only keep the details you give us when you send us a message. We use them to reply to you and, if you ask, to send news about the children.',
+      'Donations are processed by Zeffy. Your card and bank details go directly to Zeffy and are never seen or stored by us.',
       `Write to ${site.email} at any time and we will remove your details.`,
     ],
   },
   policy: {
     title: 'Donation Policy',
     body: [
-      'Gifts are used for food and daily care, education, housing and building, healthcare, and the running costs of the home, in the shares shown in Where your gift goes.',
-      'Zakat and Sadaqah gifts are kept in their own funds and used only for those purposes.',
-      `Registration: ${site.registration}. We do not describe gifts as tax-deductible until our registration is confirmed.`,
+      `Hibatullah Orphanage is a U.S. ${site.status} (EIN ${site.ein}). Donations are tax-deductible to the extent allowed by law.`,
+      'Gifts are processed securely on Zeffy, which emails you a receipt. Zeffy charges nonprofits no platform fees.',
+      'Monthly gifts can be paused or cancelled at any time.',
+      `Your gifts care for the ${facts.children} children who live at our home in ${site.location}: their boarding, meals and education.`,
     ],
   },
 };
 
-// Donation
-export const funds = ['General Sadaqah', 'Zakat', 'Orphan Sponsorship', 'Food', 'Education', 'Building Fund'];
-export const quickAmounts = [25, 50, 100, 250];
-const amountImpact = {
-  25: 'feeds a child for a week',
-  50: 'provides daily meals and schooling',
-  100: 'covers school supplies and clothing',
-  250: 'covers a month of food, care and healthcare',
-};
-const amountShort = {
-  25: 'Feeds a child for a week',
-  50: 'Meals & schooling',
-  100: 'Supplies & clothing',
-  250: 'A month of care',
-};
-export const impactFor = (amount) => amountImpact[amount] || 'goes directly to the children in our care';
-export const shortImpactFor = (amount) => amountShort[amount] || 'For the children';
+// ---------- Quick Give ----------
+export const quickGiveAmounts = [4, 22, 30, 60, 120];
+/** Message shown for the selected amount. Only statements derived from confirmed prices. */
+export function quickGiveMessage(amount, monthly) {
+  switch (amount) {
+    case 4: return '$4 is one meal.';
+    case 22:
+      return monthly ? "$22 a month covers one child's meals." : "$22 gift selected.";
+    case 30: return monthly ? '$30 a month fully sponsors one child.' : '$30 gift selected.';
+    default:
+      return amount > 0
+        ? `$${amount}${monthly ? ' a month' : ''} gift selected.`
+        : 'Any amount helps and is pooled across sponsors.';
+  }
+}
+export const quickGiveTrust = ['Tax-deductible', 'Secure payment', 'Receipt by email'];
 
-export const blessing = 'May Allah accept from you and multiply your reward.';
-export const trustBadges = ['100% Zakat Policy', 'Secure Payment', 'Receipts for Tax Purposes'];
-export const monthlyNudge = "Even $10 a month changes a child's life.";
-
-export const quotes = {
-  sponsor: {
-    text: 'I and the one who sponsors an orphan will be in Paradise like this.',
-    note: 'The Prophet ﷺ held up his index and middle fingers, keeping them slightly apart.',
-    source: 'Sahih al-Bukhari 5304',
-  },
-  feeding: {
-    text: 'And they give food, in spite of love for it, to the needy, the orphan and the captive.',
-    source: 'Quran 76:8',
-  },
-  care: {
-    text: 'So as for the orphan, do not oppress him.',
-    source: 'Quran 93:9',
-  },
-};
-
-// Home — mission icons
-export const missionPillars = [
-  { icon: 'house', label: 'Home' },
-  { icon: 'utensils', label: 'Meals' },
-  { icon: 'graduation', label: 'School' },
-  { icon: 'book', label: 'Faith' },
-  { icon: 'heartPulse', label: 'Healthcare' },
+// ---------- Home ----------
+export const numbers = [
+  { value: '70', label: 'Resident children', note: 'ages 5 to 16' },
+  { value: '10', label: 'Teachers and caregivers' },
+  { value: '3', label: 'Meals a day' },
+  { value: '$30', label: 'A month sponsors one child' },
 ];
 
-// Home — monthly sponsorship band
-export const sponsorCovers = [
-  { label: 'Meals', icon: 'utensils' },
-  { label: 'School fees & supplies', icon: 'graduation' },
-  { label: 'Islamic studies', icon: 'book' },
-  { label: 'Clothing', icon: 'shirt' },
-  { label: 'Healthcare', icon: 'heartPulse' },
-];
-export const sponsorTiersQuick = [
-  { id: 'one', label: 'One child' },
-  { id: 'two', label: 'Two children' },
-  { id: 'custom', label: 'Custom' },
+export const residentialPoints = [
+  {
+    icon: 'shieldCheck',
+    title: 'Safe, day and night',
+    line: 'Cameras inside and outside, and adults nearby around the clock.',
+  },
+  {
+    icon: 'book',
+    title: 'Islamic learning',
+    line: 'Hifz, Nazera and Noorani classes alongside general school subjects.',
+  },
+  {
+    icon: 'utensils',
+    title: 'Three meals a day',
+    line: 'Every child eats three meals a day, every day.',
+  },
+  {
+    icon: 'heartHandshake',
+    title: 'Growing up together',
+    line: '70 children aged 5 to 16 live and learn together with 10 teachers and caregivers.',
+  },
 ];
 
-// Home — ways to give
-export const giveCards = [
+export const educationDivisions = [
+  { name: 'Hifz', line: 'Memorizing the Quran.' },
+  { name: 'Nazera', line: 'Reading the Quran.' },
+  { name: 'Noorani', line: 'The first steps in reading.' },
+  { name: 'General subjects', line: 'Bangla, English and mathematics.' },
+  { name: 'Computer', line: 'Computer classes.' },
+];
+
+export const meals = [
+  { name: 'Breakfast', line: 'The first of three daily meals.', icon: 'sunrise' },
+  { name: 'Lunch', line: 'The second of three daily meals.', icon: 'sun' },
+  { name: 'Dinner', line: 'The third of three daily meals.', icon: 'moon' },
+];
+
+export const securityItems = [
+  { icon: 'camera', title: 'Cameras inside and outside', line: 'The building and grounds are covered by cameras.' },
+  { icon: 'eye', title: 'Camera signs', line: 'Signs at the entrance and in every class make it clear the home is watched.' },
+  { icon: 'users', title: 'Adults nearby', line: 'Teachers and caregivers are close by, day and night.' },
+  { icon: 'bookOpenCheck', title: 'Supervised evening study', line: 'Evening study time is always supervised.' },
+];
+
+// Ways to Give. `zakatOnly` cards render only when the optional-claims flag is enabled.
+export const giveOptions = [
   {
-    id: 'zakat',
-    fund: 'Zakat',
-    title: 'Zakat',
-    line: 'Fulfill your obligation and support orphans in need.',
-    image: 'quran',
-    alt: "A child's hands resting on an open Quran at a wooden stand, in soft light",
-    size: 'large',
-    price: null,
-  },
-  {
-    id: 'building',
-    fund: 'Building Fund',
-    title: 'Sadaqah Jariyah',
-    subtitle: 'Building Fund',
-    line: 'Ongoing reward through rooms, classrooms and a safe home.',
-    image: 'dorm',
-    alt: 'A simple, clean dormitory with neatly made beds',
-    size: 'medium',
-    price: null,
-  },
-  {
-    id: 'food',
-    fund: 'Food',
-    title: 'Food for a Month',
-    line: 'feeds a child for a month.',
-    image: 'meal',
-    alt: 'Children sharing a meal on a woven mat, seen from behind',
-    size: 'medium',
-    price: '[XX]',
-  },
-  {
-    id: 'education',
-    fund: 'Education',
-    title: 'Education',
-    line: 'School fees, books and supplies.',
+    id: 'sponsor',
+    title: 'Sponsor a child',
+    price: '$30',
+    per: 'a month',
+    line: 'Fully covers one child: education, full boarding and three meals a day.',
     image: 'writing',
     alt: "A child's hands writing in a notebook at a wooden desk",
-    size: 'small',
-    price: null,
+    cta: 'Sponsor a child',
   },
   {
-    id: 'eid',
-    fund: 'General Sadaqah',
-    title: 'Eid Gifts',
-    line: 'New clothes and joy for every child on Eid.',
-    image: 'shoes',
-    alt: 'Rows of school bags and shoes lined up neatly at a doorway',
-    size: 'small',
-    price: null,
+    id: 'feed',
+    title: 'Feed a child',
+    price: '$22',
+    per: 'a month',
+    line: "Covers one child's three meals a day. A single meal is $4.",
+    image: 'meal',
+    alt: 'Children sharing a meal on a woven mat, seen from behind',
+    cta: 'Feed a child',
+  },
+  {
+    id: 'once',
+    title: 'Give once',
+    price: '$4 to $120',
+    per: 'or any amount',
+    line: 'Choose $4, $30, $60, $120 or your own amount.',
+    image: 'quran',
+    alt: "A child's hands resting on an open Quran",
+    cta: 'Give once',
+  },
+  {
+    id: 'zakat',
+    zakatOnly: true,
+    title: 'Zakat',
+    price: '',
+    per: '',
+    line: 'Give your Zakat to the orphans in our care.',
+    image: 'hands',
+    alt: "A caretaker's hand holding a child's hand",
+    cta: 'Give Zakat',
+  },
+  {
+    id: 'jariyah',
+    zakatOnly: true,
+    title: 'Sadaqah Jariyah',
+    price: '',
+    per: '',
+    line: 'Ongoing charity that keeps caring for the children.',
+    image: 'dorm',
+    alt: 'A simple, clean dormitory with neatly made beds',
+    cta: 'Give Sadaqah',
   },
 ];
 
-// Home — transparency
-export const allocation = [
-  { label: 'Food & Daily Care', value: 40, color: '#0F5E4B' },
-  { label: 'Education', value: 25, color: '#E8A33D' },
-  { label: 'Housing & Building', value: 15, color: '#B5653F' },
-  { label: 'Healthcare', value: 12, color: '#8FA98F' },
-  { label: 'Operations', value: 8, color: '#C9BBA6' },
-];
-export const stats = [
-  { value: site.childrenInCare, label: 'Children in our care' },
-  { value: '[number]', label: 'Meals served each month' },
-  { value: '[number]', label: 'Children in school' },
+export const givingSteps = [
+  { title: 'Pick an amount', line: '$30 a month sponsors a child, $22 feeds one, or give any amount once.' },
+  { title: 'Give securely on Zeffy', line: 'Pay by card, ACH, Apple Pay or Google Pay. Zeffy emails your receipt.' },
+  { title: 'Your gift reaches the children', line: `It cares for the ${facts.children} children living at our home in ${site.location}.` },
 ];
 
-// Home — testimonials
-export const testimonials = [
-  {
-    quote: 'Knowing a child is fed, taught and cared for every month is the most peaceful part of my giving.',
-    name: 'Sample supporter',
-    role: 'Monthly sponsor',
-  },
-  {
-    quote: 'The updates are simple and honest. I can see exactly what my gift is doing, and that matters to me.',
-    name: 'Sample supporter',
-    role: 'Zakat donor',
-  },
-  {
-    quote: 'We give as a family, and our children now look forward to the sponsorship news each month.',
-    name: 'Sample supporter',
-    role: 'Community supporter',
-  },
+export const charityFacts = [
+  { label: 'Legal status', value: `U.S. ${site.status}` },
+  { label: 'EIN', value: site.ein },
+  { label: 'Incorporated', value: `Illinois on ${site.incorporated}` },
+  { label: 'IRS determination', value: site.irsDetermination },
+  { label: 'Home', value: site.location },
+  { label: 'In our care', value: `${facts.children} resident children, ${facts.staff} staff` },
 ];
 
-// Home — life at Hibatullah gallery (aspect ratios cycle in this order)
 export const gallery = [
   { image: 'writing', alt: "A child's hands writing in a notebook", caption: 'Morning lessons', aspect: '4 / 5' },
   { image: 'quran', alt: 'Hands resting on an open Quran', caption: 'Quran class', aspect: '4 / 3' },
-  { image: 'meal', alt: 'Children sharing a meal on a woven mat', caption: 'Lunch time', aspect: '1 / 1' },
+  { image: 'meal', alt: 'Children sharing a meal on a woven mat', caption: 'Mealtime', aspect: '1 / 1' },
   { image: 'shoes', alt: 'School bags and shoes lined up at a doorway', caption: 'Bags away, shoes off', aspect: '4 / 5' },
   { image: 'dorm', alt: 'A tidy dormitory with neatly made beds', caption: 'Our dormitory', aspect: '4 / 3' },
   { image: 'hands', alt: "A caretaker's hand holding a child's hand", caption: 'Never alone', aspect: '3 / 4' },
 ];
 
-// Home — volunteer
+// Hero slideshow. Replace with photos of the madrasa building when the client sends them.
+export const heroSlides = [
+  { image: 'hero', alt: 'Children walking together toward school at golden hour' },
+  { image: 'quran', alt: "A child's hands resting on an open Quran" },
+  { image: 'meal', alt: 'Children sharing a meal on a woven mat, seen from behind' },
+  { image: 'dorm', alt: 'A clean dormitory with neatly made beds' },
+];
+
+// Voices. The section stays hidden while both lists are empty.
+// Add only real words, with permission, e.g. { quote: '...', name: 'Student, age 12' }.
+export const studentVoices = [];
+export const neighborVoices = [];
+
+// Get involved
 export const volunteerOptions = ['Fundraise', 'Share on social media', 'Visit or volunteer', 'Professional skills'];
-export const shareText = 'Help orphaned children in Chicago: food, school, faith and love.';
+export const shareText = 'Help orphaned children in Cumilla, Bangladesh: a home, three meals a day and the Quran.';
 
-// FAQs
-export const homeFaqs = [
+// FAQ (Home and Sponsor pages)
+export const faqs = [
   {
-    q: 'Is my donation Zakat eligible?',
-    a: "Zakat can be given through our Zakat fund, which is kept for the children's food, schooling and care. Choose “Zakat” in the donation form, or call us and we will guide you.",
+    q: 'What does $30 a month cover?',
+    a: 'Full boarding, three healthy meals a day, and education (Hifz and general school), with books and supplies. One sponsor at $30 a month fully covers one child.',
   },
   {
-    q: 'Is my donation tax deductible?',
-    a: 'We issue a receipt for every gift. Whether it can be claimed as a tax deduction depends on our registration status, which we are confirming. Please contact us before you file.',
+    q: 'What if I can give less than $30?',
+    a: 'Any amount helps and is pooled across sponsors. $22 a month feeds one child three meals a day.',
   },
   {
-    q: 'How do I know where my money goes?',
-    a: 'Every gift is recorded against a fund, and the “Where your gift goes” section shows how funds are split. Ask us at any time for the latest figures.',
+    q: 'Can I give just once?',
+    a: 'Yes. One-time presets are $4, $30, $60, $120, or custom.',
   },
   {
-    q: 'Can I sponsor more than one child?',
-    a: 'Yes. Choose two children on the sponsorship form, or set a custom monthly amount and we will match it to as many children as it covers.',
-  },
-];
-export const sponsorFaqs = [
-  {
-    q: 'When does my sponsorship start?',
-    a: 'As soon as we receive your details we will confirm by email or phone and agree the monthly arrangement with you.',
+    q: 'Is my donation tax-deductible?',
+    a: 'Yes. Hibatullah Orphanage is a 501(c)(3) public charity (EIN 41-3708137). Donations are deductible to the extent allowed by law, and Zeffy emails a receipt.',
   },
   {
-    q: 'Can I cancel my sponsorship?',
-    a: 'Yes, at any time. There is no notice period and no penalty. A short email or call is enough.',
+    q: 'How do I pay, and can I stop a monthly gift?',
+    a: 'Card, ACH, Apple Pay, Google Pay. You can pause or cancel a monthly gift at any time.',
   },
   {
-    q: 'Will I hear about the child I sponsor?',
-    a: 'You will receive regular updates on their progress, school results and wellbeing, with photographs that protect their privacy.',
-  },
-  {
-    q: 'Is my sponsorship Zakat eligible?',
-    a: 'Sponsorship can be given from your Zakat. Tell us when you sign up and we will record it as Zakat.',
-  },
-  {
-    q: 'Can I sponsor more than one child?',
-    a: 'Yes. Choose two children, or a custom amount, and we will match your gift to the children who need it.',
+    q: 'Does Zeffy take a cut?',
+    a: 'No. Zeffy charges nonprofits no platform fees and is funded by optional donor tips, which can be set to $0.',
   },
 ];
 
-// About page
-export const aboutMissionVision = [
+// ---------- About ----------
+// Our Story: warm placeholder paragraphs the client can edit.
+export const story = [
+  `Hibatullah Orphanage is a fully residential madrasa in ${site.location}. Orphaned children have a place to live, learn, share meals and grow up together.`,
+  `Today ${facts.children} children aged ${facts.ages} share this home with ${facts.staff} teachers and caregivers. They eat three meals a day, study the Quran and general subjects, and are never far from an adult who cares for them.`,
+];
+export const missionVision = [
   {
     title: 'Our Mission',
     body: 'To give every orphaned child in our care a safe home, a full education and a living faith, so that they grow up knowing they are loved, capable and never alone.',
   },
   {
     title: 'Our Vision',
-    body: 'A community where no orphan is left without care, where Zakat and Sadaqah reach the children who need them, and where every child grows into an adult who gives back.',
+    body: 'A community where no orphan is left without care, where charity reaches the children who need it, and where every child grows into an adult who gives back.',
   },
 ];
 export const values = [
   { name: 'Amanah', meaning: 'Trust', line: 'Every gift and every child is held in trust, and we answer for both.', icon: 'shieldCheck' },
   { name: 'Rahmah', meaning: 'Mercy', line: 'We care for each child the way a family would, with patience and tenderness.', icon: 'heartHandshake' },
-  { name: 'Ilm', meaning: 'Knowledge', line: 'School and Islamic learning open the future for every child in our home.', icon: 'book' },
-  { name: 'Ihsan', meaning: 'Excellence', line: 'Clean rooms, warm meals and careful teaching, done to the best of our ability.', icon: 'sparkles' },
+  { name: 'Ilm', meaning: 'Knowledge', line: 'Islamic learning and school subjects open the future for every child.', icon: 'book' },
+  { name: 'Ihsan', meaning: 'Excellence', line: 'Clean rooms, regular meals and careful teaching, done to the best of our ability.', icon: 'sparkles' },
   { name: 'Sadaqah', meaning: 'Charity', line: 'We give freely, and we invite others to share in that giving.', icon: 'handCoins' },
 ];
-export const dailyLife = [
-  { title: 'Meals', line: 'Three warm meals a day, eaten together as a family.' },
-  { title: 'Islamic studies', line: 'Quran, Arabic and daily practice with a patient teacher.' },
-  { title: 'School support', line: 'Lessons, homework help, books and everything a school day needs.' },
-  { title: 'Healthcare', line: 'Check-ups, medicine and care whenever a child falls ill.' },
-  { title: 'A safe home', line: 'Clean rooms, a quiet place to sleep and adults who are always near.' },
+export const residentialLife = [
+  { title: 'Three meals a day', line: 'Breakfast, lunch and dinner.' },
+  { title: 'Islamic studies', line: 'Hifz, Nazera and Noorani classes for every level.' },
+  { title: 'General school', line: 'Bangla, English, mathematics and computer classes.' },
+  { title: 'Supervised evening study', line: 'Homework and revision with an adult in the room.' },
+  { title: 'A safe home', line: 'Cameras inside and outside, and adults nearby day and night.' },
 ];
 
-// Sponsor page
-export const sponsorProvides = [
-  { title: 'Meals', line: 'Three nutritious meals a day, every day of the year.' },
-  { title: 'Islamic education', line: 'Quran, Arabic and daily practice with a patient teacher.' },
-  { title: 'School fees & supplies', line: 'Tuition, uniform, books and everything a school day needs.' },
-  { title: 'Clothing', line: 'Clean, modest clothing for school, Eid and everyday.' },
-  { title: 'Healthcare', line: 'Check-ups, medicine and care when a child falls ill.' },
+// ---------- Sponsor an Orphan ----------
+export const sponsorHadith = {
+  text: 'I and the one who looks after an orphan will be in Paradise like this.',
+  source: 'The Prophet ﷺ, Sahih al-Bukhari 6005',
+};
+export const sponsorCovers = [
+  { icon: 'house', title: 'Full boarding', line: 'A bed, a roof and a safe home, day and night.' },
+  { icon: 'utensils', title: 'Three meals a day', line: 'Breakfast, lunch and dinner, every day.' },
+  { icon: 'book', title: 'Hifz and general education', line: 'Quran classes plus Bangla, English, mathematics and computer.' },
+  { icon: 'pencil', title: 'Books and supplies', line: 'Everything a child needs for class.' },
 ];
 export const sponsorPlans = [
-  { id: 'one', label: 'One child', price: '$[XX]', per: '/ month', line: 'Food, school, clothing and care for one child.', entity: 'One child', children: 1 },
-  { id: 'two', label: 'Two children', price: '$[XX] × 2', per: '/ month', line: 'Two children supported side by side.', entity: 'Two children', children: 2 },
-  { id: 'custom', label: 'Custom', price: 'Any amount', per: '/ month', line: 'Give what you can; we will match it to the children who need it.', entity: 'Custom', children: 1 },
+  { id: 'one', label: 'One child', price: '$30', per: 'a month', line: 'Fully covers one child: education, full boarding and three meals a day.', featured: true },
+  { id: 'meals', label: 'Meals only', price: '$22', per: 'a month', line: "Covers one child's three meals a day." },
+  { id: 'once', label: 'One-time gift', price: 'Any amount', per: 'once', line: 'Give $4, $30, $60, $120 or your own amount.' },
 ];
 export const sponsorSteps = [
-  { title: 'Choose your sponsorship', line: 'Pick one child, two children, or an amount that suits you.' },
-  { title: 'Receive updates', line: 'We share news of their progress, school and health with you.' },
-  { title: 'Watch them grow', line: 'Follow their year, from first term to the next milestone.' },
+  { title: 'Choose your gift', line: '$30 a month sponsors one child. $22 a month covers meals.' },
+  { title: 'Give securely on Zeffy', line: 'Card, ACH, Apple Pay or Google Pay. A receipt arrives by email.' },
+  { title: 'A child is cared for', line: `Your gift supports a child at our home in ${site.location}.` },
 ];
-export const sponsorAssurances = [
-  { title: 'Cancel anytime', line: 'No notice period and no penalty. Just tell us.', icon: 'circleX' },
-  { title: 'Secure payment', line: 'Gifts are handled through a secure checkout.', icon: 'shieldCheck' },
-  { title: 'Regular updates and reports', line: 'News of your child and a clear account of how gifts are used.', icon: 'fileText' },
+export const sponsorTrust = [
+  { icon: 'receipt', title: 'Tax-deductible', line: `501(c)(3) public charity, EIN ${site.ein}.` },
+  { icon: 'shieldCheck', title: 'Secure payment', line: 'Processed on Zeffy: card, ACH, Apple Pay, Google Pay.' },
+  { icon: 'circleX', title: 'Cancel anytime', line: 'Pause or cancel a monthly gift at any time.' },
 ];
+export const updatesTrustItem = { icon: 'fileText', title: 'Regular updates', line: 'News of the children and how gifts are used.' };
+
+// ---------- Our Children ----------
+export const childrenRoutine = [
+  { title: 'Quran classes', line: 'Each child studies in Hifz, Nazera or Noorani, according to their level.' },
+  { title: 'General school', line: 'Bangla, English, mathematics and computer classes.' },
+  { title: 'Three meals', line: 'Breakfast, lunch and dinner together, every day.' },
+  { title: 'Evening study', line: 'Supervised study and revision in the evening.' },
+  { title: 'Rest, safe at home', line: 'Adults stay nearby through the night.' },
+];
+// Client: replace with the latest monthly / quarterly exam news.
+export const studentProgress = {
+  title: 'Student progress',
+  intro: 'Monthly and quarterly exam results will be shared here as they come in.',
+  updates: [],
+};
+// Client: change this each week (one ayah or Hadith with its source).
+export const reminderOfTheWeek = {
+  text: 'Seeking knowledge is an obligation upon every Muslim.',
+  source: 'Sunan Ibn Majah 224',
+};

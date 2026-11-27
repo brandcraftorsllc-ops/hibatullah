@@ -1,18 +1,37 @@
 import Seo from '../components/Seo.jsx';
-import ClosingCTA from '../components/ClosingCTA.jsx';
-import { AboutContact, AboutHero, DailyLife, OurStory, OurValues } from '../sections/about/AboutSections.jsx';
-import '../styles/inner-pages.css';
+import {
+  AboutStory,
+  ClosingBand,
+  ContactCard,
+  DailyLifeSection,
+  MissionVision,
+  PageHero,
+  RegisteredCharity,
+  SecuritySection,
+  ValuesSection,
+} from '../components/ContentSections.jsx';
+import '../styles/site-refresh.css';
 
 export default function About() {
   return (
     <>
       <Seo path="/about" />
-      <AboutHero />
-      <OurStory />
-      <OurValues />
-      <DailyLife />
-      <AboutContact />
-      <ClosingCTA />
+      <PageHero
+        welcome
+        eyebrow="About us"
+        title="About Hibatullah Orphanage"
+        lead={`A fully residential home for orphaned children in Cumilla, Bangladesh.`}
+        image="hands"
+        imageAlt="A caregiver holding a child's hand"
+      />
+      <AboutStory />
+      <MissionVision />
+      <ValuesSection />
+      <DailyLifeSection />
+      <SecuritySection />
+      <RegisteredCharity />
+      <ContactCard />
+      <ClosingBand />
     </>
   );
 }

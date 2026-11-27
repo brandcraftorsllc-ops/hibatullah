@@ -17,173 +17,46 @@
   .modal { padding: 1.5rem; }
   .modal--sheet { align-items: center; }
 }
-
 .modal__backdrop {
   position: absolute;
   inset: 0;
-  background-color: rgb(7 33 27 / 0.75);
+  background-color: rgb(var(--navy) / 0.55);
   -webkit-backdrop-filter: blur(4px);
   backdrop-filter: blur(4px);
 }
-.modal__backdrop--donate {
-  background-color: rgb(7 33 27 / 0.72);
-  -webkit-backdrop-filter: blur(3px);
-  backdrop-filter: blur(3px);
-}
-.modal__backdrop--lightbox { background-color: rgb(7 33 27 / 0.85); }
-
+.modal__backdrop--lightbox { background-color: rgb(var(--navy) / 0.8); }
 .modal__panel {
   position: relative;
   width: 100%;
   border-radius: var(--radius-card);
-  background-color: hsl(var(--cream));
+  background-color: rgb(var(--white));
   outline: none;
-  transform: translateY(28px) scale(0.98);
+  transform: translateY(24px) scale(0.98);
   opacity: 0;
-  transition: transform 0.5s var(--ease-spring), opacity 0.3s var(--ease);
+  transition: transform 0.45s var(--ease-spring), opacity 0.3s var(--ease);
 }
 .modal.is-open .modal__panel {
   transform: none;
   opacity: 1;
 }
-
 .modal__close {
   position: absolute;
   right: 1rem;
   top: 1rem;
   display: inline-flex;
-  width: 2.5rem;
-  height: 2.5rem;
+  width: 2.75rem;
+  height: 2.75rem;
   align-items: center;
   justify-content: center;
   border-radius: 9999px;
-  color: hsl(var(--ink) / 0.5);
-  transition: color var(--dur-fast) var(--ease), background-color var(--dur-fast) var(--ease);
+  color: rgb(var(--navy));
 }
-.modal__close:hover {
-  background-color: hsl(var(--ink) / 0.05);
-  color: hsl(var(--ink));
-}
-
-/* ---------- Donation checkout ---------- */
-.donate {
-  max-height: 92vh;
-  max-width: 28rem;
-  overflow-y: auto;
-  padding: 1.5rem;
-  box-shadow: 0 40px 100px -40px rgba(7, 33, 27, 0.6);
-}
-@media (min-width: 640px) {
-  .donate { padding: 1.75rem; }
-}
-.donate__head {
-  margin-top: 0.5rem;
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 1rem;
-  padding-right: 2rem;
-}
-.donate__amount {
-  font-family: var(--font-heading);
-  font-size: 28px;
-  line-height: 1;
-  color: hsl(var(--forest));
-}
-.donate__per,
-.donate__fund {
-  font-family: var(--font-body);
-  font-size: 13px;
-  font-weight: 500;
-  letter-spacing: normal;
-}
-.donate__per { margin-left: 0.25rem; color: hsl(var(--ink) / 0.5); }
-.donate__fund { padding-bottom: 0.25rem; color: hsl(var(--ink) / 0.6); }
-.donate__form { margin-top: 1.5rem; }
-.donate__card { position: relative; }
-.donate__card-input { padding-right: 2.75rem; }
-.donate__lock {
-  pointer-events: none;
-  position: absolute;
-  right: 1rem;
-  top: 50%;
-  width: 1rem;
-  height: 1rem;
-  transform: translateY(-50%);
-  color: hsl(var(--ink) / 0.35);
-}
-.donate__row {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.75rem;
-}
-.donate__note {
-  text-align: center;
-  font-size: 11px;
-  color: hsl(var(--ink) / 0.4);
-}
-.donate__done {
-  position: relative;
-  padding-block: 1.5rem;
-  text-align: center;
-}
-.donate__lantern {
-  margin-inline: auto;
-  width: 6rem;
-  height: 10rem;
-}
-.donate__done-title {
-  margin-top: 1rem;
-  font-size: 26px;
-  color: hsl(var(--forest));
-}
-.donate__done-text {
-  margin-inline: auto;
-  margin-top: 0.75rem;
-  max-width: 300px;
-  font-size: 15px;
-  line-height: 1.625;
-  color: hsl(var(--ink) / 0.7);
-}
-.donate__done-btn { margin-top: 1.75rem; }
-
-/* Custom checkbox */
-.checkbox {
-  display: flex;
-  min-height: 44px;
-  cursor: pointer;
-  align-items: center;
-  gap: 0.75rem;
-  padding-top: 0.25rem;
-}
-.checkbox__box {
-  display: flex;
-  width: 1.25rem;
-  height: 1.25rem;
-  align-items: center;
-  justify-content: center;
-  border-radius: 22px; /* theme's rounded-md (radius - 2px): renders as a circle */
-  border: 1px solid hsl(var(--ink) / 0.25);
-  color: hsl(var(--cream));
-  transition: all var(--dur-fast) var(--ease);
-}
-.checkbox__input:checked + .checkbox__box {
-  border-color: hsl(var(--forest));
-  background-color: hsl(var(--forest));
-}
-.checkbox__input:focus-visible + .checkbox__box {
-  box-shadow: 0 0 0 2px hsl(var(--saffron));
-}
-.checkbox__text {
-  font-size: 14px;
-  color: hsl(var(--ink) / 0.75);
-}
+.modal__close:hover { background-color: rgb(var(--mist) / 0.5); }
 
 /* ---------- Policy dialog ---------- */
 .policy {
   max-width: 32rem;
   padding: 1.5rem;
-  transform: translateY(24px);
 }
 @media (min-width: 640px) {
   .policy { padding: 2rem; }
@@ -191,16 +64,15 @@
 .policy__title {
   padding-right: 2.5rem;
   font-size: 24px;
-  color: hsl(var(--forest));
 }
 .policy__body {
   margin-top: 1rem;
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
-  font-size: 14.5px;
-  line-height: 1.625;
-  color: hsl(var(--ink) / 0.7);
+  font-size: 15.5px;
+  line-height: 1.6;
+  color: rgb(var(--text));
 }
 
 /* ---------- Gallery lightbox ---------- */
@@ -212,16 +84,14 @@
   max-width: 48rem;
   background: transparent;
   border-radius: 0;
-  transform: scale(0.97);
-  transition: transform 0.25s var(--ease), opacity 0.25s var(--ease);
 }
 .lightbox__frame {
   overflow: hidden;
   border-radius: var(--radius-card);
-  background-color: hsl(var(--cream));
+  background-color: rgb(var(--white));
 }
 .lightbox__img {
-  display: inline-block; /* keeps the reference's baseline gap under the photo */
+  display: block;
   width: 100%;
   height: 58vh;
 }
@@ -235,11 +105,11 @@
 .lightbox__title {
   font-family: var(--font-heading);
   font-size: 18px;
-  color: hsl(var(--forest));
+  color: rgb(var(--navy));
 }
 .lightbox__brand {
-  font-size: 12px;
-  color: hsl(var(--ink) / 0.45);
+  font-size: 13px;
+  color: rgb(var(--text));
 }
 .lightbox__close {
   position: absolute;
@@ -252,7 +122,7 @@
   align-items: center;
   justify-content: center;
   border-radius: 9999px;
-  background-color: hsl(var(--cream));
-  color: hsl(var(--forest));
-  box-shadow: 0 10px 15px -3px #0000001a, 0 4px 6px -4px #0000001a;
+  background-color: rgb(var(--white));
+  color: rgb(var(--navy));
+  box-shadow: var(--shadow-soft);
 }

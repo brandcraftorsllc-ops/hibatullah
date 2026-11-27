@@ -4,39 +4,26 @@ import Icon from './Icon.jsx';
 import Pattern from './Pattern.jsx';
 import Bismillah from './Bismillah.jsx';
 import AppLink from './AppLink.jsx';
+import DonateLink from './DonateLink.jsx';
 import PolicyModal from './PolicyModal.jsx';
-import { useDonation } from '../context/DonationContext.jsx';
-import { footerAbout, footerGive, site, socials } from '../data/site.js';
+import { footerAbout, footerGive, site } from '../data/site.js';
 import '../styles/footer.css';
 
 export default function Footer() {
   const [policy, setPolicy] = useState(null);
   const closePolicy = useCallback(() => setPolicy(null), []);
-  const { openDonation } = useDonation();
   const year = new Date().getFullYear();
 
   return (
     <footer className="site-footer">
-      <div className="site-footer__rule" />
-      <Pattern className="bg-layer site-footer__pattern" opacity={0.09} variant="lattice" />
+      <Pattern className="bg-layer pattern--on-dark" opacity={0.08} variant="lattice" />
       <div className="wrap site-footer__inner">
-        <div className="site-footer__bismillah">
-          <Bismillah className="site-footer__arabic" />
-          <p className="site-footer__translation">In the name of Allah, the Most Gracious, the Most Merciful</p>
-          <div className="site-footer__divider" />
-        </div>
-
         <div className="site-footer__grid">
           <div>
-            <Logo tone="cream" markSize={34} />
-            <p className="site-footer__tagline">{site.tagline}</p>
-            <div className="site-footer__socials">
-              {socials.map((s) => (
-                <a key={s.label} href={s.href} target="_blank" rel="noreferrer noopener" aria-label={s.label} className="site-footer__social">
-                  <Icon name={s.icon} className="i-4" />
-                </a>
-              ))}
-            </div>
+            <Logo tone="white" markSize={36} />
+            <p className="site-footer__tagline">
+              {site.tagline} A fully residential home for orphaned children in {site.location}.
+            </p>
           </div>
 
           <div>
@@ -44,10 +31,8 @@ export default function Footer() {
             <ul className="site-footer__list stack-2-5">
               {footerGive.map((item) => (
                 <li key={item.label}>
-                  {item.action === 'donate' ? (
-                    <button type="button" onClick={() => openDonation()} className="site-footer__link">
-                      {item.label}
-                    </button>
+                  {item.zeffy ? (
+                    <DonateLink className="site-footer__link">{item.label}</DonateLink>
                   ) : (
                     <AppLink to={item.to} hash={item.hash} className="site-footer__link">
                       {item.label}
@@ -73,26 +58,40 @@ export default function Footer() {
 
           <div>
             <p className="label site-footer__heading">Contact</p>
-            <ul className="site-footer__list site-footer__contact stack-2-5">
-              <li>{site.contactName}</li>
+            <ul className="site-footer__list stack-2-5">
+              <li className="site-footer__plain">{site.contactName}</li>
               <li>
-                <a href={site.emailHref} className="site-footer__email">{site.email}</a>
+                <a href={site.phoneHref} className="site-footer__link site-footer__contact">
+                  <Icon name="phone" className="i-4" />
+                  {site.phoneDisplay}
+                </a>
               </li>
-              <li>{site.location}</li>
+              <li>
+                <a href={site.emailHref} className="site-footer__link site-footer__contact site-footer__email">
+                  <Icon name="mail" className="i-4" />
+                  {site.email}
+                </a>
+              </li>
+              <li className="site-footer__plain site-footer__contact">
+                <Icon name="mapPin" className="i-4" />
+                {site.location}
+              </li>
             </ul>
-            <a href={site.phoneHref} className="site-footer__phone">
-              <Icon name="phone" className="i-4" />
-              {site.phoneDisplay}
-            </a>
           </div>
         </div>
 
-        <div className="site-footer__bottom">
-          <p className="site-footer__reg">
-            {site.name} · {site.registration}
+        <div className="site-footer__charity">
+          <p className="site-footer__status">
+            <Icon name="badgeCheck" className="i-5" />
+            {site.name} is a U.S. {site.status} · EIN {site.ein} · Donations are tax-deductible to the extent allowed by law.
           </p>
+          <p className="site-footer__base">U.S. nonprofit based in {site.usBase}.</p>
+        </div>
+
+        <div className="site-footer__bottom">
+          <span>© {year} {site.name}</span>
+          <Bismillah className="site-footer__arabic" />
           <div className="site-footer__legal">
-            <span>© {year} Hibatullah Orphanage</span>
             <button type="button" onClick={() => setPolicy('privacy')} className="site-footer__legal-btn">
               Privacy
             </button>

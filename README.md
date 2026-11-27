@@ -1,6 +1,6 @@
 # Hibatullah Orphanage website (React + Vite)
 
-A React replica of https://hibatullahsdemo.base44.app/ with three pages (`/`, `/about`, `/sponsor-an-orphan`), plain CSS, React Router, and a Node email backend for the forms. The reference capture used to build and check it is in [`reference/`](reference/README.md).
+A React website for Hibatullah Orphanage with four pages (`/`, `/about`, `/sponsor-an-orphan`, `/our-children`), plain CSS, React Router, Zeffy donation links, and a Node email backend for the contact form. The reference capture is retained in [`reference/`](reference/README.md).
 
 ## Requirements
 
@@ -34,11 +34,9 @@ Any SMTP service works (Gmail with an app password, Microsoft 365, SendGrid SMTP
 
 ## Forms and email
 
-| Form | Endpoint | Email subject |
+| Form | Endpoint | Notes |
 | --- | --- | --- |
-| Donation checkout (all "Donate" buttons) | `POST /api/donation` | New donation pledge: $50 to Zakat |
-| Sponsorship (home band + Sponsor page) | `POST /api/sponsorship` | New sponsorship request: One child (Name) |
-| Volunteer / Contact (home) | `POST /api/message` | Volunteer enquiry from Name |
+| Contact (home) | `POST /api/message` | Sends a contact message to `MAIL_TO`. |
 
 Server side (`api/_lib/`):
 
@@ -49,7 +47,7 @@ Server side (`api/_lib/`):
 
 Client side: the same validation messages as the reference, loading states ("Sending..."), and double-submit protection.
 
-**Payments:** like the reference, the donation dialog is a demo checkout. The card number, expiry and CVC are validated in the browser only and are never sent to the server. To take real payments, connect a payment provider (for example Stripe Checkout) before launch.
+**Payments:** donations are processed on Zeffy. The site does not collect card or bank details.
 
 ## Production build
 
@@ -58,7 +56,7 @@ SITE_URL=https://your-domain VITE_SITE_URL=https://your-domain npm run build
 npm start                # optional: serves dist/ + the API on PORT (default 3001)
 ```
 
-`npm run build` runs `vite build`, then `scripts/prerender-head.js`. That script writes `dist/about/index.html` and `dist/sponsor-an-orphan/index.html` with page-specific title, description, canonical, Open Graph, Twitter and JSON-LD tags, so crawlers see the correct metadata without running JavaScript. It also writes `sitemap.xml` and `robots.txt`.
+`npm run build` runs `vite build`, then `scripts/prerender-head.js`. That script writes page-specific metadata for About, Sponsor an Orphan and Our Children, so crawlers see the correct title and description without running JavaScript. It also writes `sitemap.xml` and `robots.txt`.
 
 ## Deploy to Vercel
 
@@ -76,25 +74,26 @@ api/                 Serverless form endpoints (also mounted by server/index.js)
   _lib/              validation, mailer, shared handler (spam checks, rate limit)
 server/              Express server for local API / self-hosting
 scripts/             dev runner, build-time head prerender
-public/              fonts (self-hosted woff2), images (WebP), icons
+public/              fonts (self-hosted woff2), icons
 reference/           Inspection capture of the original site
 src/
-  components/        Header, MobileMenu, Footer, Logo, Icon, Img, ScrollReveal,
-                     Modal, DonationModal, PolicyModal, FaqSection, ClosingCTA, Seo, …
-  context/           DonationContext (checkout dialog), ToastContext
-  data/              site.js (all copy and repeated content), seo.js, imageMeta.js
+  components/        Header, MobileMenu, Footer, Logo, Icon, Img, QuickGive,
+                     VideoGallery, FaqSection, Seo, …
+  context/           ToastContext
+  data/              site.js (copy and confirmed facts), seo.js
   hooks/             usePresence, useScrollPast, useModalBehavior, useInViewOnce, useFormGuard
   layouts/           SiteLayout (header, main, footer, mobile donate bar)
-  pages/             Home, About, SponsorAnOrphan, NotFound
-  sections/          home/, about/, sponsor/ page sections
+  pages/             Home, About, SponsorAnOrphan, OurChildren, NotFound
+  assets/images/     Optimized WebP files imported through images/index.js
+  sections/          Home hero
   styles/            tokens.css (CSS variables), base, components, per-area stylesheets
   utils/forms.js     validation helpers + submitForm()
 ```
 
 ## Editing content
 
-All copy, lists, FAQs, testimonials, funds, plans, contact details and image alt text are in `src/data/site.js`. Page metadata is in `src/data/seo.js`. Colors, fonts, spacing and motion values are CSS variables in `src/styles/tokens.css`.
+All confirmed facts, page copy, FAQs and image alt text are in `src/data/site.js`. Donation visibility switches are in `src/config.js`; page metadata is in `src/data/seo.js`. Video titles, posters and client-provided video URLs are configured in `src/components/VideoGallery.jsx`. Colors, fonts, spacing and motion values are CSS variables in `src/styles/tokens.css`.
 
-The reference contains placeholders the orphanage still needs to supply: `[XX]` (sponsorship price), `[number]` (children, meals, statistics), "Sample supporter" testimonials, and the dashed "Founding story / Our story placeholder" notes. They are kept as on the original. Replace them in `src/data/site.js`, and in `src/sections/home/Mission.jsx` and `src/sections/about/AboutSections.jsx` for the notes.
+Current slideshow/gallery images are existing site photos; replace them with consent-cleared photos of the madrasa and children when supplied. Videos are intentionally marked "Video coming soon" until client-approved footage is added.
 
 To change a photo, replace the original in `reference/images/original/` (or edit the file map in the script), then run `npm i -D sharp && node scripts/optimize-images.cjs`. It regenerates the WebP sizes (480 / 800 / full width), the blur placeholders in `src/data/imageMeta.js`, the favicon and the Open Graph image.

@@ -33,10 +33,8 @@ function headFor(route) {
     `<meta name="twitter:description" content="${esc(ogDesc)}" />`,
     `<meta name="twitter:image" content="${esc(abs(OG_IMAGE))}" />`,
   ];
-  if (SITE_URL) {
-    const ld = JSON.stringify(structuredData(route, SITE_URL)).replace(/</g, '\\u003c');
-    tags.push(`<script type="application/ld+json" id="ld-json">${ld}</script>`);
-  }
+  const ld = JSON.stringify(structuredData(route, SITE_URL)).replace(/</g, '\\u003c');
+  tags.push(`<script type="application/ld+json" id="ld-json">${ld}</script>`);
   return tags.filter(Boolean).join('\n    ');
 }
 
@@ -64,5 +62,5 @@ if (SITE_URL) {
   console.log('sitemap.xml + robots.txt written');
 } else {
   fs.writeFileSync(path.join(dist, 'robots.txt'), 'User-agent: *\nAllow: /\n');
-  console.warn('SITE_URL not set: canonical URLs, og:url, JSON-LD and sitemap.xml were skipped.');
+  console.warn('SITE_URL not set: canonical URLs, og:url and sitemap.xml were skipped.');
 }

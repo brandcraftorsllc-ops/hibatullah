@@ -7,6 +7,7 @@ import { ToastProvider } from './context/ToastContext.jsx';
 // Secondary pages are code-split; the home page ships in the main bundle.
 const About = lazy(() => import('./pages/About.jsx'));
 const SponsorAnOrphan = lazy(() => import('./pages/SponsorAnOrphan.jsx'));
+const OurChildren = lazy(() => import('./pages/OurChildren.jsx'));
 const NotFound = lazy(() => import('./pages/NotFound.jsx'));
 
 export default function App() {
@@ -28,6 +29,14 @@ export default function App() {
             element={
               <Suspense fallback={<div className="page-fallback" />}>
                 <SponsorAnOrphan />
+              </Suspense>
+            }
+          />
+          <Route
+            path="our-children"
+            element={
+              <Suspense fallback={<div className="page-fallback" />}>
+                <OurChildren />
               </Suspense>
             }
           />

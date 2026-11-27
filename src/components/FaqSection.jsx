@@ -64,15 +64,15 @@ export default function FaqSection({
   label = 'Questions',
   title = 'Frequently Asked Questions',
   items,
-  className = 'bg-sand',
+  className = 'bg-mist-soft',
 }) {
   const [openIndex, setOpenIndex] = useState(null);
   const uid = useId().replace(/[^a-zA-Z0-9]/g, '');
   return (
-    <section id={id} className={`faq section--anchor ${className}`}>
+    <section id={id} className={`faq section section--anchor ${className}`}>
       <div className="wrap wrap--3xl">
         <ScrollReveal className="faq__head">
-          <Eyebrow tone="clay" center>{label}</Eyebrow>
+          <Eyebrow center>{label}</Eyebrow>
           <h2 className="faq__title">{title}</h2>
         </ScrollReveal>
         <ScrollReveal delay={100} className="faq__list">
