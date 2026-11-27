@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import DonateLink from './DonateLink.jsx';
-import { quickGiveTrust } from '../data/site.js';
+import { quickGiveMessage, quickGiveTrust } from '../data/site.js';
 
 const amounts = [4, 22, 30, 60, 120];
 
@@ -9,6 +9,9 @@ export default function QuickGive() {
   const [amount, setAmount] = useState(30);
   const [custom, setCustom] = useState('');
   const selectedAmount = amount === 'custom' ? Number(custom) : amount;
+  const message = selectedAmount > 0
+    ? quickGiveMessage(selectedAmount, monthly)
+    : 'Choose any amount to support the children.';
 
   return (
     <section className="quick-give" aria-label="Quick Give">
@@ -58,18 +61,11 @@ export default function QuickGive() {
               />
             </label>
           )}
-          <DonateLink className="btn btn--primary quick-give__button">Give Now</DonateLink>
+          <DonateLink className="btn btn--primary quick-give__button" aria-describedby="quick-give-note">Give Now</DonateLink>
         </div>
-        <p className="quick-give__message" aria-live="polite">
-          {selectedAmount > 0 && amount === 30 && monthly
-            ? '$30 a month fully sponsors one child. $4 is one meal.'
-            : selectedAmount > 0 && amount === 22 && monthly
-              ? "$22 a month covers one child's meals. $4 is one meal."
-              : amount === 'custom' && !selectedAmount
-                ? 'Choose any amount to support the children.'
-                : amount === 'custom'
-                  ? `$${selectedAmount}${monthly ? ' a month' : ''} gift selected.`
-                  : `$${selectedAmount}${monthly ? ' a month' : ''} gift selected. $4 is one meal.`}
+        <p className="quick-give__message" aria-live="polite">{message}</p>
+        <p className="quick-give__note" id="quick-give-note">
+          $30 a month fully sponsors one child. $4 is one meal. Choose your amount on the next step; gift frequency is selected there too.
         </p>
         <ul className="quick-give__trust" aria-label="Giving assurances">
           {quickGiveTrust.map((item) => <li key={item}>{item}</li>)}

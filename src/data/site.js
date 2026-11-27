@@ -11,6 +11,7 @@ export const site = {
   email: 'shahnewazh6@gmail.com',
   emailHref: 'mailto:shahnewazh6@gmail.com',
   location: 'Cumilla, Bangladesh',
+  mapEmbedUrl: '',
   usBase: 'Evanston, Illinois',
   ein: '41-3708137',
   status: '501(c)(3) public charity',
@@ -90,10 +91,10 @@ export const quickGiveAmounts = [4, 22, 30, 60, 120];
 /** Message shown for the selected amount. Only statements derived from confirmed prices. */
 export function quickGiveMessage(amount, monthly) {
   switch (amount) {
-    case 4: return '$4 is one meal.';
+    case 4: return monthly ? '$4 monthly gift selected.' : '$4 one-time gift selected.';
     case 22:
       return monthly ? "$22 a month covers one child's meals." : "$22 gift selected.";
-    case 30: return monthly ? '$30 a month fully sponsors one child.' : '$30 gift selected.';
+    case 30: return monthly ? '$30 monthly gift selected.' : '$30 gift selected.';
     default:
       return amount > 0
         ? `$${amount}${monthly ? ' a month' : ''} gift selected.`
@@ -163,7 +164,7 @@ export const giveOptions = [
     per: 'a month',
     line: 'Fully covers one child: education, full boarding and three meals a day.',
     image: 'writing',
-    alt: "A child's hands writing in a notebook at a wooden desk",
+    alt: 'Photo placeholder for Hibatullah Orphanage in Cumilla, Bangladesh',
     cta: 'Sponsor a child',
   },
   {
@@ -173,7 +174,7 @@ export const giveOptions = [
     per: 'a month',
     line: "Covers one child's three meals a day. A single meal is $4.",
     image: 'meal',
-    alt: 'Children sharing a meal on a woven mat, seen from behind',
+    alt: 'Photo placeholder for Hibatullah Orphanage in Cumilla, Bangladesh',
     cta: 'Feed a child',
   },
   {
@@ -183,7 +184,7 @@ export const giveOptions = [
     per: 'or any amount',
     line: 'Choose $4, $30, $60, $120 or your own amount.',
     image: 'quran',
-    alt: "A child's hands resting on an open Quran",
+    alt: 'Photo placeholder for Hibatullah Orphanage in Cumilla, Bangladesh',
     cta: 'Give once',
   },
   {
@@ -194,7 +195,7 @@ export const giveOptions = [
     per: '',
     line: 'Give your Zakat to the orphans in our care.',
     image: 'hands',
-    alt: "A caretaker's hand holding a child's hand",
+    alt: 'Photo placeholder for Hibatullah Orphanage in Cumilla, Bangladesh',
     cta: 'Give Zakat',
   },
   {
@@ -226,20 +227,15 @@ export const charityFacts = [
 ];
 
 export const gallery = [
-  { image: 'writing', alt: "A child's hands writing in a notebook", caption: 'Morning lessons', aspect: '4 / 5' },
-  { image: 'quran', alt: 'Hands resting on an open Quran', caption: 'Quran class', aspect: '4 / 3' },
-  { image: 'meal', alt: 'Children sharing a meal on a woven mat', caption: 'Mealtime', aspect: '1 / 1' },
-  { image: 'shoes', alt: 'School bags and shoes lined up at a doorway', caption: 'Bags away, shoes off', aspect: '4 / 5' },
-  { image: 'dorm', alt: 'A tidy dormitory with neatly made beds', caption: 'Our dormitory', aspect: '4 / 3' },
-  { image: 'hands', alt: "A caretaker's hand holding a child's hand", caption: 'Never alone', aspect: '3 / 4' },
+  { image: 'writing', alt: 'Photo placeholder for daily life at Hibatullah Orphanage', aspect: '4 / 5' },
+  { image: 'quran', alt: 'Photo placeholder for daily life at Hibatullah Orphanage', aspect: '4 / 3' },
+  { image: 'meal', alt: 'Photo placeholder for daily life at Hibatullah Orphanage', aspect: '1 / 1' },
+  { image: 'dorm', alt: 'Photo placeholder for daily life at Hibatullah Orphanage', aspect: '4 / 3' },
 ];
 
-// Hero slideshow. Replace with photos of the madrasa building when the client sends them.
+// Add client-approved photographs here when genuine, consent-cleared files are available.
 export const heroSlides = [
-  { image: 'hero', alt: 'Children walking together toward school at golden hour' },
-  { image: 'quran', alt: "A child's hands resting on an open Quran" },
-  { image: 'meal', alt: 'Children sharing a meal on a woven mat, seen from behind' },
-  { image: 'dorm', alt: 'A clean dormitory with neatly made beds' },
+  { image: 'hero', alt: 'Photo placeholder for Hibatullah Orphanage in Cumilla, Bangladesh' },
 ];
 
 // Voices. The section stays hidden while both lists are empty.
@@ -349,11 +345,29 @@ export const childrenRoutine = [
 // Client: replace with the latest monthly / quarterly exam news.
 export const studentProgress = {
   title: 'Student progress',
-  intro: 'Monthly and quarterly exam results will be shared here as they come in.',
-  updates: [],
+  examinations: [
+    {
+      title: 'Monthly exam updates',
+      description: 'This space is reserved for monthly exam results and learning updates.',
+      status: 'Coming soon.',
+      icon: 'bookOpenCheck',
+    },
+    {
+      title: 'Quarterly exam updates',
+      description: 'This space is reserved for quarterly exam results and learning updates.',
+      status: 'Coming soon.',
+      icon: 'graduation',
+    },
+  ],
 };
 // Client: change this each week (one ayah or Hadith with its source).
 export const reminderOfTheWeek = {
   text: 'Seeking knowledge is an obligation upon every Muslim.',
   source: 'Sunan Ibn Majah 224',
+};
+
+// Keep hidden until Shahnewaz supplies an approved message and photograph.
+export const founderMessage = {
+  message: '',
+  photo: '',
 };

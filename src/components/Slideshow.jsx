@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
-import Img from './Img.jsx';
 import Icon from './Icon.jsx';
+import PhotoPlaceholder from './PhotoPlaceholder.jsx';
 
 const prefersReducedMotion = () =>
   typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -9,9 +9,9 @@ const prefersReducedMotion = () =>
  * Small accessible auto-advancing slideshow (cross-fade).
  * - Previous / next / pause buttons and slide dots, all keyboard operable.
  * - Pauses while hovered or focused; never auto-advances with reduced motion.
- * slides: [{ image, alt }]  (image = key in src/assets/images)
+ * slides: [{ image, alt }]. Approved photos can replace the neutral placeholders.
  */
-export default function Slideshow({ slides, label, interval = 5000, className = '', sizes = '(min-width: 1024px) 460px, 90vw' }) {
+export default function Slideshow({ slides, label, interval = 5000, className = '' }) {
   const [index, setIndex] = useState(0);
   const [playing, setPlaying] = useState(() => !prefersReducedMotion());
   const [hovered, setHovered] = useState(false);
@@ -48,7 +48,7 @@ export default function Slideshow({ slides, label, interval = 5000, className = 
             aria-label={`${i + 1} of ${count}`}
             aria-hidden={i !== index}
           >
-            <Img name={s.image} alt={s.alt} className="img--fill" sizes={sizes} priority={i === 0} />
+            <PhotoPlaceholder variant={s.image} className="slideshow__placeholder" />
           </div>
         ))}
       </div>

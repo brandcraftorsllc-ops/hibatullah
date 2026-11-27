@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import Img from './Img.jsx';
+import PhotoPlaceholder from './PhotoPlaceholder.jsx';
 import Icon from './Icon.jsx';
 import '../styles/site-refresh.css';
 
@@ -52,7 +52,7 @@ function VideoCard({ item, featured = false }) {
           />
         ) : (
           <>
-            <Img name={item.poster} alt="" className="img--fill video-card__poster" sizes={featured ? '(min-width: 800px) 960px, 100vw' : '(min-width: 800px) 33vw, 100vw'} />
+            <PhotoPlaceholder variant={item.poster} className="video-card__poster" />
             {source ? (
               <button type="button" className="video-card__play" onClick={() => setPlaying(true)} aria-label={`Play ${item.title}`}>
                 <Icon name="play" />

@@ -2,6 +2,7 @@ import Seo from '../components/Seo.jsx';
 import FaqSection from '../components/FaqSection.jsx';
 import DonateLink from '../components/DonateLink.jsx';
 import Icon from '../components/Icon.jsx';
+import IslamicText from '../components/IslamicText.jsx';
 import {
   ClosingBand,
   PageHero,
@@ -17,17 +18,15 @@ export default function SponsorAnOrphan() {
     <>
       <Seo path="/sponsor-an-orphan" />
       <PageHero
-        welcome
         eyebrow="Monthly sponsorship"
         title="Sponsor a child for $30 a month."
         lead={`A fully residential home in Cumilla, Bangladesh where children live, learn and are cared for.`}
         image="meal"
-        imageAlt="Children sharing a meal together, seen from behind"
       >
         <DonateLink className="btn btn--primary">Start Sponsoring</DonateLink>
       </PageHero>
       <section className="content-section soft-section sponsor-hadith">
-        <div className="wrap"><blockquote>“{sponsorHadith.text}”<cite>{sponsorHadith.source}</cite></blockquote></div>
+        <div className="wrap"><blockquote>“{sponsorHadith.text}”<cite><IslamicText text={sponsorHadith.source} /></cite></blockquote></div>
       </section>
       <section className="content-section">
         <div className="wrap"><div className="section-intro"><p className="eyebrow">What your $30 covers</p><h2>One monthly gift. A child's home, meals and education.</h2></div>

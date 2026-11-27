@@ -91,6 +91,48 @@
   aspect-ratio: 4 / 3;
 }
 
+/* Neutral, branded photo areas used until approved organization photos arrive. */
+.photo-placeholder {
+  position: relative;
+  display: grid;
+  width: 100%;
+  min-height: 10rem;
+  place-items: center;
+  overflow: hidden;
+  background-color: rgb(var(--mist) / 0.34);
+  background-image:
+    repeating-linear-gradient(45deg, transparent 0 2.8rem, rgb(var(--sky) / 0.2) 2.85rem 2.9rem, transparent 2.95rem 5.7rem),
+    repeating-linear-gradient(-45deg, transparent 0 2.8rem, rgb(var(--sky) / 0.2) 2.85rem 2.9rem, transparent 2.95rem 5.7rem);
+  color: rgb(var(--navy));
+}
+.photo-placeholder__arch {
+  display: grid;
+  width: min(30%, 6rem);
+  min-width: 3.8rem;
+  aspect-ratio: 4 / 5;
+  place-items: center;
+  border: 1px solid rgb(var(--sky) / 0.8);
+  border-radius: 999px 999px 12px 12px;
+  background: rgb(var(--page) / 0.88);
+  color: rgb(var(--blue));
+  box-shadow: var(--shadow-card);
+}
+.photo-placeholder__icon { width: 1.65rem; height: 1.65rem; }
+.photo-placeholder--quran,
+.photo-placeholder--meal { background-color: rgb(var(--mist) / 0.25); }
+.photo-placeholder--dorm,
+.photo-placeholder--writing { background-color: rgb(var(--sky) / 0.16); }
+
+.islamic-symbol {
+  display: inline-block;
+  direction: rtl;
+  unicode-bidi: isolate;
+  font-family: 'Amiri', 'Noto Naskh Arabic', 'Traditional Arabic', serif;
+  font-size: 1.16em;
+  line-height: 1;
+  vertical-align: -0.08em;
+}
+
 /* Scripture / Hadith card */
 .quote {
   position: relative;

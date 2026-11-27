@@ -1,4 +1,5 @@
 import Icon from './Icon.jsx';
+import IslamicText from './IslamicText.jsx';
 import { site, tickerItems } from '../data/site.js';
 
 function TickerItems({ hidden = false }) {
@@ -8,7 +9,7 @@ function TickerItems({ hidden = false }) {
         <li key={item.source} className="ticker__item">
           <span className="ticker__star" aria-hidden="true">✦</span>
           <q className="ticker__text">{item.text}</q>
-          <span className="ticker__source">({item.source})</span>
+          <span className="ticker__source">(<IslamicText text={item.source} />)</span>
         </li>
       ))}
       <li className="ticker__item">
