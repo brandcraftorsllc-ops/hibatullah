@@ -8,12 +8,14 @@ export default function OurChildren() {
     <>
       <Seo path="/our-children" />
       <PageHero
+        welcome
         eyebrow="Our children"
         title="Meet the children of Hibatullah."
         lead="70 resident orphaned children, ages 5 to 16, live and learn together in Cumilla, Bangladesh."
-        image="football"
+        image="hero"
+        imageAlt="Children walking together toward school"
       />
-      <VideoGallery intro="A look at learning and daily life at Hibatullah Orphanage." />
+      <VideoGallery intro="A look at everyday life in the orphanage. Videos will appear here when the client provides consent-cleared footage." />
       <ChildrenLife />
       <ProgressStrip />
       <ReminderCard reminder={reminderOfTheWeek} />

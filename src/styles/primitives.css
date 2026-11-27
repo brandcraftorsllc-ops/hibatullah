@@ -123,16 +123,6 @@
 .photo-placeholder--dorm,
 .photo-placeholder--writing { background-color: rgb(var(--sky) / 0.16); }
 
-.islamic-symbol {
-  display: inline-block;
-  direction: rtl;
-  unicode-bidi: isolate;
-  font-family: 'Amiri', 'Noto Naskh Arabic', 'Traditional Arabic', serif;
-  font-size: 1.16em;
-  line-height: 1;
-  vertical-align: -0.08em;
-}
-
 /* Scripture / Hadith card */
 .quote {
   position: relative;

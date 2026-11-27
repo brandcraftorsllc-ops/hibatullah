@@ -6,14 +6,12 @@ import {
   AboutStory,
   ClosingBand,
   EducationSection,
-  FindUs,
   GetInvolved,
   GivingSteps,
   LifeGallery,
   MealsSection,
   NumbersStrip,
   ProgressStrip,
-  ReminderCard,
   RegisteredCharity,
   ResidentialSection,
   SecuritySection,
@@ -21,7 +19,7 @@ import {
   Voices,
   VideoGallery,
 } from '../components/ContentSections.jsx';
-import { faqs, reminderOfTheWeek } from '../data/site.js';
+import { faqs } from '../data/site.js';
 import '../styles/site-refresh.css';
 
 export default function Home() {
@@ -37,14 +35,12 @@ export default function Home() {
       <EducationSection />
       <MealsSection />
       <SecuritySection />
-      <ReminderCard reminder={reminderOfTheWeek} />
       <WaysToGiveSection />
       <GivingSteps />
       <RegisteredCharity />
       <LifeGallery />
       <Voices />
       <GetInvolved />
-      <FindUs />
       <FaqSection items={faqs} />
       <ClosingBand />
     </>

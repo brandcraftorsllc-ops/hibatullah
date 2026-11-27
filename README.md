@@ -78,13 +78,13 @@ public/              fonts (self-hosted woff2), icons
 reference/           Inspection capture of the original site
 src/
   components/        Header, MobileMenu, Footer, Logo, Icon, Img, QuickGive,
-                     PhotoPlaceholder, VideoGallery, FaqSection, Seo, …
+                     VideoGallery, FaqSection, Seo, …
   context/           ToastContext
   data/              site.js (copy and confirmed facts), seo.js
   hooks/             usePresence, useScrollPast, useModalBehavior, useInViewOnce, useFormGuard
   layouts/           SiteLayout (header, main, footer, mobile donate bar)
   pages/             Home, About, SponsorAnOrphan, OurChildren, NotFound
-  assets/images/     Image variants and the normal Vite import registry
+  assets/images/     Optimized WebP files imported through images/index.js
   sections/          Home hero
   styles/            tokens.css (CSS variables), base, components, per-area stylesheets
   utils/forms.js     validation helpers + submitForm()
@@ -94,6 +94,6 @@ src/
 
 All confirmed facts, page copy, FAQs and image alt text are in `src/data/site.js`. Donation visibility switches are in `src/config.js`; page metadata is in `src/data/seo.js`. Video titles, posters and client-provided video URLs are configured in `src/components/VideoGallery.jsx`. Colors, fonts, spacing and motion values are CSS variables in `src/styles/tokens.css`.
 
-The image files retained in `src/assets/images/` and `reference/images/original/` are generated illustrations, not verified photographs of Hibatullah Orphanage. The site currently uses neutral, branded CSS photo areas instead. Replace them only with genuine, consent-cleared photos supplied by the client or verified from an authorized organization source; import real files through `src/assets/images/index.js` and provide accurate alt text. Do not use the reference illustrations to represent the children or orphanage.
+Current slideshow/gallery images are existing site photos; replace them with consent-cleared photos of the madrasa and children when supplied. Videos are intentionally marked "Video coming soon" until client-approved footage is added.
 
-Video cards intentionally show "Video coming soon" until client-approved footage and consent are provided. Add approved video URLs to the `videos` list in `src/components/VideoGallery.jsx`.
+To change a photo, replace the original in `reference/images/original/` (or edit the file map in the script), then run `npm i -D sharp && node scripts/optimize-images.cjs`. It regenerates the WebP sizes (480 / 800 / full width), the blur placeholders in `src/data/imageMeta.js`, the favicon and the Open Graph image.

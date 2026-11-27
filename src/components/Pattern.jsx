@@ -17,12 +17,15 @@ export default function Pattern({ className = '', opacity = 0.08, scale = 96, va
               <>
                 <rect x={n * 0.24} y={n * 0.24} width={n * 0.52} height={n * 0.52} />
                 <rect x={n * 0.24} y={n * 0.24} width={n * 0.52} height={n * 0.52} transform={`rotate(45 ${s} ${s})`} />
+                <circle cx={s} cy={s} r={n * 0.055} />
+                <circle cx={s} cy={s} r={n * 0.2} opacity={0.6} />
               </>
             ) : (
               <>
                 <path d={`M0 ${s} L${s} 0 L${n} ${s} L${s} ${n} Z`} />
                 <path d={`M0 0 L${n} ${n} M${n} 0 L0 ${n}`} />
-                <path d={`M${s} ${n * 0.18} L${n * 0.82} ${s} L${s} ${n * 0.82} L${n * 0.18} ${s} Z`} />
+                <circle cx={s} cy={s} r={n * 0.17} />
+                <path d={`M${s} ${n * 0.08} Q${n * 0.08} ${s} ${s} ${n * 0.92} Q${n * 0.92} ${s} ${s} ${n * 0.08} Z`} />
               </>
             )}
           </g>
@@ -44,6 +47,7 @@ export function GirihPattern({ className = '', opacity = 0.14, scale = 76 }) {
           <g fill="none" stroke="currentColor" strokeWidth="0.7" opacity={opacity}>
             <path d={`M${n / 2} 2 L${n - 2} ${n / 2} L${n / 2} ${n - 2} L2 ${n / 2} Z`} />
             <path d={`M${n * 0.18} ${n * 0.18} H${n * 0.82} V${n * 0.82} H${n * 0.18} Z`} />
+            <circle cx={n / 2} cy={n / 2} r={n * 0.11} />
           </g>
         </pattern>
       </defs>

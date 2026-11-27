@@ -1,9 +1,9 @@
 import { useRef, useState } from 'react';
-import { SHOW_CONFIRMED_OPTIONAL_GIVING, SHOW_FOUNDER_MESSAGE } from '../config.js';
-import { charityFacts, educationDivisions, facts, founderMessage, gallery, giveOptions, givingSteps, meals, missionVision, neighborVoices, residentialLife, residentialPoints, securityItems, site, studentProgress, studentVoices, values } from '../data/site.js';
+import { SHOW_CONFIRMED_OPTIONAL_GIVING } from '../config.js';
+import { charityFacts, educationDivisions, facts, gallery, giveOptions, givingSteps, meals, missionVision, neighborVoices, residentialLife, residentialPoints, securityItems, site, studentProgress, studentVoices, values } from '../data/site.js';
 import DonateLink from './DonateLink.jsx';
 import Icon from './Icon.jsx';
-import PhotoPlaceholder from './PhotoPlaceholder.jsx';
+import Img from './Img.jsx';
 import Pattern from './Pattern.jsx';
 import ShareLinks from './ShareLinks.jsx';
 import VideoGallery from './VideoGallery.jsx';
@@ -44,7 +44,7 @@ export function ResidentialSection() {
     <section className="content-section residential-section">
       <div className="wrap residential-section__grid">
         <figure className="residential-section__photo arch">
-          <PhotoPlaceholder variant="dorm" />
+          <Img name="dorm" alt="The residential dormitory at Hibatullah Orphanage" sizes="(min-width: 800px) 45vw, 100vw" />
         </figure>
         <div>
           <Intro eyebrow="A fully residential home" title="A place to live, learn and grow together." lead={`In ${site.location}, children have a home, caring adults nearby and a place to learn.`} />
@@ -62,21 +62,9 @@ export function ResidentialSection() {
 export function ProgressStrip() {
   return (
     <section className="progress-strip content-section" aria-labelledby="progress-title">
-      <div className="wrap">
-        <div className="section-intro">
-          <p className="eyebrow">Learning and growth</p>
-          <h2 id="progress-title">{studentProgress.title}</h2>
-        </div>
-        <div className="progress-grid">
-          {studentProgress.examinations.map((exam) => (
-            <article className="progress-card" key={exam.title}>
-              <Icon name={exam.icon} />
-              <h3>{exam.title}</h3>
-              <p>{exam.description}</p>
-              <p className="progress-card__status">{exam.status}</p>
-            </article>
-          ))}
-        </div>
+      <div className="wrap progress-strip__inner">
+        <div><p className="eyebrow">Learning and growth</p><h2 id="progress-title">{studentProgress.title}</h2></div>
+        <p>{studentProgress.intro}</p>
       </div>
     </section>
   );
@@ -133,7 +121,7 @@ export function WaysToGiveSection() {
         <div className="giving-grid">
           {options.map((option) => (
             <article className="giving-card" key={option.id}>
-              <PhotoPlaceholder variant={option.image} className="giving-card__image" />
+              <Img name={option.image} alt={option.alt} className="giving-card__image" sizes="(min-width: 900px) 30vw, 100vw" />
               <div><p className="eyebrow">{option.title}</p><p className="giving-card__price">{option.price} <span>{option.per}</span></p><p>{option.line}</p>
                 <DonateLink className="btn btn--primary">{option.cta}</DonateLink>
               </div>
@@ -172,17 +160,8 @@ export function LifeGallery() {
   return (
     <section id="life" className="content-section">
       <div className="wrap">
-        <Intro eyebrow="Life at Hibatullah" title="Everyday moments, shared with care." lead={`A home for learning, meals and growing up together in ${site.location}.`} />
-        <div className="life-grid" aria-label="Photo areas for Hibatullah Orphanage">
-          {gallery.map((item) => (
-            <PhotoPlaceholder
-              key={item.image}
-              variant={item.image}
-              className="life-grid__photo"
-              style={{ aspectRatio: item.aspect }}
-            />
-          ))}
-        </div>
+        <Intro eyebrow="Life at Hibatullah" title="Everyday moments, shared with care." lead="These existing site photos are placeholders until current, consent-cleared photos are provided." />
+        <div className="life-grid">{gallery.map((item) => <figure key={item.caption}><Img name={item.image} alt={item.alt} sizes="(min-width: 800px) 30vw, 50vw" /><figcaption>{item.caption}</figcaption></figure>)}</div>
         <div className="center-actions"><DonateLink className="btn btn--primary">Sponsor a child for $30 a month</DonateLink></div>
       </div>
     </section>
@@ -231,12 +210,6 @@ export function GetInvolved() {
     <section id="contact" className="content-section soft-section">
       <div className="wrap involved-grid">
         <div><Intro eyebrow="Get involved" title="Share our mission." lead="Become a volunteer, share the page, or get in touch with Shahnewaz Hossain." />
-          <a
-            href={`${site.emailHref}?subject=${encodeURIComponent('Volunteer with Hibatullah Orphanage')}`}
-            className="btn btn--primary volunteer-cta"
-          >
-            Become a Volunteer
-          </a>
           <p className="contact-links"><a href={site.phoneHref}>{site.phoneDisplay}</a><a href={site.emailHref}>{site.email}</a></p><ShareLinks />
         </div>
         <form className="contact-form" onSubmit={handleSubmit}>
@@ -260,24 +233,9 @@ export function AboutStory() {
       <div className="wrap story-grid">
         <div><Intro eyebrow="Our story" title="A home where children can grow." />
           <p>Hibatullah Orphanage is a fully residential madrasa in Cumilla, Bangladesh. It is a place for children to live, learn, share meals and grow up together.</p>
+          <p className="editor-note">This warm introduction is a placeholder for the client’s founding story.</p>
         </div>
-        <PhotoPlaceholder variant="dorm" className="story-grid__photo" />
-      </div>
-    </section>
-  );
-}
-
-export function FounderMessage() {
-  if (!SHOW_FOUNDER_MESSAGE || !founderMessage.message || !founderMessage.photo) return null;
-
-  return (
-    <section className="content-section founder-message">
-      <div className="wrap founder-message__inner">
-        <div>
-          <Intro eyebrow="From our founder" title="A Message from Our Founder" lead={founderMessage.message} />
-          <p className="founder-message__name">{site.contactName}</p>
-        </div>
-        <PhotoPlaceholder variant={founderMessage.photo} className="founder-message__photo" />
+        <Img name="hands" alt="A caregiver holding a child's hand" sizes="(min-width: 800px) 38vw, 100vw" />
       </div>
     </section>
   );
@@ -328,7 +286,7 @@ export function ReminderCard({ reminder }) {
   return <section className="reminder-section content-section"><div className="wrap"><article className="reminder-card"><p className="eyebrow">Reminder of the week</p><blockquote>“{reminder.text}”</blockquote><p>{reminder.source}</p></article></div></section>;
 }
 
-export function PageHero({ eyebrow, title, lead, image, children, welcome = false }) {
+export function PageHero({ eyebrow, title, lead, image, imageAlt, children, welcome = false }) {
   return (
     <section className="page-hero">
       <div className="wrap page-hero__grid"><div>
@@ -336,7 +294,7 @@ export function PageHero({ eyebrow, title, lead, image, children, welcome = fals
         <p className="eyebrow">{eyebrow}</p><h1>{title}</h1><p className="page-hero__lead">{lead}</p>
         {children}
         <p className="page-hero__location">{site.name}, {site.location}</p>
-      </div><figure className="page-hero__image arch"><PhotoPlaceholder variant={image} /></figure></div>
+      </div><figure className="page-hero__image arch"><Img name={image} alt={imageAlt} priority sizes="(min-width: 800px) 46vw, 100vw" /></figure></div>
     </section>
   );
 }
@@ -344,39 +302,10 @@ export function PageHero({ eyebrow, title, lead, image, children, welcome = fals
 export function ContactCard() {
   return (
     <section className="content-section">
-      <div className="wrap">
-        <div className="contact-panel" aria-label="Contact Hibatullah Orphanage">
-          <div className="contact-panel__intro">
-            <p className="eyebrow">Contact</p>
-            <h2>Speak with {site.contactName}.</h2>
-            <p>Questions about the orphanage or how to give? Get in touch directly.</p>
-          </div>
-          <div className="contact-panel__details">
-            <a href={site.phoneHref}><Icon name="phone" /><span><small>Call</small>{site.phoneDisplay}</span></a>
-            <a href={site.emailHref}><Icon name="mail" /><span><small>Email</small>{site.email}</span></a>
-            <p className="contact-panel__location"><Icon name="mapPin" /><span><small>Location</small>{site.location}</span></p>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-export function FindUs() {
-  return (
-    <section id="find-us" className="find-us content-section soft-section">
-      <div className={`wrap find-us__inner${site.mapEmbedUrl ? ' has-map' : ''}`}>
-        <div className="find-us__copy">
-          <Icon name="mapPin" />
-          <p className="eyebrow">Find us</p>
-          <h2>{site.location}</h2>
-          <p>Hibatullah Orphanage is a fully residential home in {site.location}.</p>
-        </div>
-        {site.mapEmbedUrl && (
-          <div className="find-us__map">
-            <iframe src={site.mapEmbedUrl} title={`Map of ${site.location}`} loading="lazy" />
-          </div>
-        )}
+      <div className="wrap contact-panel"><p className="eyebrow">Contact</p><h2>Speak with {site.contactName}.</h2>
+        <p>Questions about the orphanage or how to give? Get in touch directly.</p>
+        <div><a href={site.phoneHref}><Icon name="phone" />{site.phoneDisplay}</a><a href={site.emailHref}><Icon name="mail" />{site.email}</a></div>
+        <p>{site.location}</p>
       </div>
     </section>
   );

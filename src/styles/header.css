@@ -191,7 +191,7 @@
   .site-header__toggle,
   .mobile-menu { display: none; }
 }
-@media (min-width: 1200px) {
+@media (min-width: 1360px) {
   .site-header__call-number { display: inline; }
   .site-header__call { padding-inline: 1rem; }
 }

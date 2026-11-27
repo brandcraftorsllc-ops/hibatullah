@@ -4,7 +4,6 @@ import {
   ClosingBand,
   ContactCard,
   DailyLifeSection,
-  FounderMessage,
   MissionVision,
   PageHero,
   RegisteredCharity,
@@ -18,13 +17,14 @@ export default function About() {
     <>
       <Seo path="/about" />
       <PageHero
+        welcome
         eyebrow="About us"
         title="About Hibatullah Orphanage"
         lead={`A fully residential home for orphaned children in Cumilla, Bangladesh.`}
-        image="hero"
+        image="hands"
+        imageAlt="A caregiver holding a child's hand"
       />
       <AboutStory />
-      <FounderMessage />
       <MissionVision />
       <ValuesSection />
       <DailyLifeSection />
