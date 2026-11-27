@@ -1,0 +1,54 @@
+/* Closing CTA bands (Home/About "Be the reason…" and Sponsor "Give today") */
+.cta { padding-block: 4rem; }
+@media (min-width: 640px) {
+  .cta { padding-block: 5rem; }
+}
+.cta__pattern { color: hsl(var(--saffron)); }
+.cta__glow {
+  pointer-events: none;
+  position: absolute;
+  left: -5rem;
+  top: 50%;
+  width: 380px;
+  height: 380px;
+  transform: translateY(-50%);
+  border-radius: 9999px;
+  opacity: 0.4;
+  filter: blur(64px);
+  background: radial-gradient(circle, rgba(232, 163, 61, 0.5), transparent 68%);
+}
+.cta__inner {
+  position: relative;
+  text-align: center;
+}
+.cta__title {
+  margin-top: 1rem;
+  font-size: clamp(1.9rem, 4.4vw, 3rem);
+  color: hsl(var(--cream));
+}
+.cta__title em {
+  font-family: var(--font-heading);
+  font-style: italic;
+  color: hsl(var(--saffron));
+}
+.cta__text {
+  margin-inline: auto;
+  margin-top: 1rem;
+  max-width: 46ch;
+  font-size: 16px;
+  line-height: 1.625;
+  color: hsl(var(--cream) / 0.75);
+}
+.cta__actions {
+  margin-top: 2rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+}
+.cta__meta {
+  margin-top: 1rem;
+  font-size: 12.5px;
+  color: hsl(var(--cream) / 0.55);
+}

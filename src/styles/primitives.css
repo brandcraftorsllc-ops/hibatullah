@@ -1,0 +1,172 @@
+/* Icons */
+.i-3 { width: 0.75rem; height: 0.75rem; }
+.i-3-5 { width: 0.875rem; height: 0.875rem; }
+.i-4 { width: 1rem; height: 1rem; }
+.i-5 { width: 1.25rem; height: 1.25rem; }
+.i-6 { width: 1.5rem; height: 1.5rem; }
+
+/* Pattern backgrounds */
+.pattern { display: block; }
+
+/* Bismillah */
+/* Line-height intentionally inherits (1.6): every usage on the reference sets a
+   font size, which makes tailwind-merge drop the component's leading-[1.85]. */
+.bismillah {
+  font-family: var(--font-calligraphy);
+}
+.bismillah--gold {
+  color: hsl(var(--saffron));
+  text-shadow: 0 2px 22px #e8a33d61;
+}
+.bismillah--cream {
+  color: hsl(var(--cream));
+  text-shadow: 0 2px 22px #fffcf640;
+}
+.bismillah--forest { color: hsl(var(--forest)); }
+
+/* Lantern */
+.lantern {
+  pointer-events: none;
+  position: relative;
+}
+.lantern__glow {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  height: 70%;
+  width: 150%;
+  transform: translate(-50%, -50%);
+  border-radius: 9999px;
+  filter: blur(40px);
+}
+.lantern__glow.is-animated { animation: lanternPulse 7s ease-in-out infinite; }
+.lantern__svg {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 0 18px rgba(232, 163, 61, 0.45));
+}
+/* Like the reference, the pulse animation's transform replaces the centring
+   translate while it runs (the glow sits slightly low/right of the lantern). */
+@keyframes lanternPulse {
+  0%, 100% { opacity: 0.62; transform: scale(1); }
+  50% { opacity: 0.95; transform: scale(1.05); }
+}
+
+/* Logo */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.logo__mark {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+}
+.logo__halo {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  filter: blur(7px);
+  background: radial-gradient(circle, rgba(232, 163, 61, 0.85), rgba(232, 163, 61, 0) 72%);
+}
+.logo__svg { position: relative; }
+.logo__text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+}
+.logo__name {
+  font-family: var(--font-heading);
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.logo__sub {
+  margin-top: 6px;
+  font-family: var(--font-body);
+  font-size: 9px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.42em;
+}
+
+/* Responsive image */
+.img {
+  position: relative;
+  display: inline-block;
+}
+.img__inner {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+.img__ph,
+.img__main {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+}
+.img__ph {
+  filter: blur(10px);
+  transform: scale(1.1);
+}
+.img__main--cover { object-fit: cover; }
+.img__main--contain { object-fit: contain; }
+.img--fill {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+/* inline-block on purpose: like the reference, the frame keeps the line box's
+   descender space beneath the image. */
+.img--portrait {
+  display: inline-block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+}
+
+/* Quote card */
+.quote {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: var(--radius-card);
+  padding: 1.5rem;
+}
+.quote--light { background-color: hsl(var(--cream)); color: hsl(var(--ink)); }
+.quote--light .quote__pattern { color: hsl(var(--forest)); }
+.quote--dark { background-color: hsl(var(--forest)); color: hsl(var(--cream)); }
+.quote--dark .quote__pattern { color: hsl(var(--saffron)); }
+.quote__text {
+  font-family: var(--font-heading);
+  font-size: clamp(1.15rem, 2.1vw, 1.5rem);
+  line-height: 1.375;
+}
+.quote__mark { color: hsl(var(--saffron)); }
+.quote__mark--open { margin-right: 0.25rem; }
+.quote__mark--close { margin-left: 0.125rem; }
+.quote__note {
+  margin-top: 0.75rem;
+  font-size: 13.5px;
+  line-height: 1.625;
+  color: hsl(var(--ink) / 0.6);
+}
+.quote--dark .quote__note { color: hsl(var(--cream) / 0.7); }
+.quote__source {
+  margin-top: 1rem;
+  font-size: 10px;
+  color: hsl(var(--clay));
+}
+.quote--dark .quote__source { color: hsl(var(--saffron)); }
+@media (min-width: 640px) {
+  .quote { padding: 2rem; }
+}

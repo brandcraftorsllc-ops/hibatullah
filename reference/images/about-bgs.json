@@ -1,0 +1,6 @@
+[
+ "radial-gradient(circle, rgba(232, 163, 61, 0.85), rgba(232, 163, 61, 0) 72%)",
+ "radial-gradient(circle, rgba(232, 163, 61, 0.5), rgba(0, 0, 0, 0) 68%)",
+ "linear-gradient(90deg, rgba(0, 0, 0, 0), rgba(232, 163, 61, 0.8), rgba(0, 0, 0, 0))",
+ "linear-gradient(to right, rgba(0, 0, 0, 0), rgba(232, 163, 59, 0.7), rgba(0, 0, 0, 0))"
+]
