@@ -10,14 +10,18 @@ export default function OurChildren() {
       <PageHero
         welcome
         eyebrow="Our children"
-        title="Meet the children of Hibatullah."
+        title={
+          <>
+            Meet the <em>children</em> of Hibatullah.
+          </>
+        }
         lead="70 resident orphaned children, ages 5 to 16, live and learn together in Cumilla, Bangladesh."
         image="hero"
         imageAlt="Children walking together toward school"
       />
       <VideoGallery intro="A look at everyday life in the orphanage. Videos will appear here when the client provides consent-cleared footage." />
       <ChildrenLife />
-      <ProgressStrip />
+      <ProgressStrip className="sec--pale" />
       <ReminderCard reminder={reminderOfTheWeek} />
       <ClosingBand />
     </>

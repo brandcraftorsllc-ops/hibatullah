@@ -19,7 +19,11 @@ export default function About() {
       <PageHero
         welcome
         eyebrow="About us"
-        title="About Hibatullah Orphanage"
+        title={
+          <>
+            About <em>Hibatullah Orphanage</em>
+          </>
+        }
         lead={`A fully residential home for orphaned children in Cumilla, Bangladesh.`}
         image="hands"
         imageAlt="A caregiver holding a child's hand"
@@ -29,7 +33,7 @@ export default function About() {
       <ValuesSection />
       <DailyLifeSection />
       <SecuritySection />
-      <RegisteredCharity />
+      <RegisteredCharity className="sec--pale" />
       <ContactCard />
       <ClosingBand />
     </>

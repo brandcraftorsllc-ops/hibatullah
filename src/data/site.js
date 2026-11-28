@@ -134,11 +134,11 @@ export const residentialPoints = [
 ];
 
 export const educationDivisions = [
-  { name: 'Hifz', line: 'Memorizing the Quran.' },
-  { name: 'Nazera', line: 'Reading the Quran.' },
-  { name: 'Noorani', line: 'The first steps in reading.' },
-  { name: 'General subjects', line: 'Bangla, English and mathematics.' },
-  { name: 'Computer', line: 'Computer classes.' },
+  { name: 'Hifz', line: 'Memorizing the Quran.', icon: 'quranStand' },
+  { name: 'Nazera', line: 'Reading the Quran.', icon: 'bookOpenText' },
+  { name: 'Noorani', line: 'The first steps in reading.', icon: 'bookLetter' },
+  { name: 'General subjects', line: 'Bangla, English and mathematics.', icon: 'mathGrid' },
+  { name: 'Computer', line: 'Computer classes.', icon: 'laptop' },
 ];
 
 export const meals = [
@@ -226,21 +226,19 @@ export const charityFacts = [
 ];
 
 export const gallery = [
-  { image: 'writing', alt: "A child's hands writing in a notebook", caption: 'Morning lessons', aspect: '4 / 5' },
-  { image: 'quran', alt: 'Hands resting on an open Quran', caption: 'Quran class', aspect: '4 / 3' },
-  { image: 'meal', alt: 'Children sharing a meal on a woven mat', caption: 'Mealtime', aspect: '1 / 1' },
-  { image: 'shoes', alt: 'School bags and shoes lined up at a doorway', caption: 'Bags away, shoes off', aspect: '4 / 5' },
-  { image: 'dorm', alt: 'A tidy dormitory with neatly made beds', caption: 'Our dormitory', aspect: '4 / 3' },
-  { image: 'hands', alt: "A caretaker's hand holding a child's hand", caption: 'Never alone', aspect: '3 / 4' },
+  // `focus` = CSS object-position used when the photo is cropped to the gallery's 16:10 tiles.
+  { image: 'writing', alt: "A child's hands writing in a notebook", caption: 'Morning lessons', focus: '55% 50%' },
+  { image: 'quran', alt: 'Hands resting on an open Quran', caption: 'Quran class', focus: '50% 52%' },
+  { image: 'meal', alt: 'Children sharing a meal on a woven mat', caption: 'Mealtime', focus: '50% 40%' },
+  { image: 'shoes', alt: 'School bags and shoes lined up at a doorway', caption: 'Bags away, shoes off', focus: '50% 62%' },
+  { image: 'dorm', alt: 'A tidy dormitory with neatly made beds', caption: 'Our dormitory', focus: '50% 55%' },
+  { image: 'hands', alt: "A caretaker's hand holding a child's hand", caption: 'Never alone', focus: '50% 45%' },
 ];
 
-// Hero slideshow. Replace with photos of the madrasa building when the client sends them.
-export const heroSlides = [
-  { image: 'hero', alt: 'Children walking together toward school at golden hour' },
-  { image: 'quran', alt: "A child's hands resting on an open Quran" },
-  { image: 'meal', alt: 'Children sharing a meal on a woven mat, seen from behind' },
-  { image: 'dorm', alt: 'A clean dormitory with neatly made beds' },
-];
+// Home hero background (full-width, center-cropped, decorative). Needs a wide landscape photo.
+// TODO(client photo): replace with a wide photograph of the madrasa building in Cumilla:
+// add it to reference/images/original, run scripts/optimize-images.cjs, then set its key here.
+export const heroBackground = { image: 'hero' };
 
 // Voices. The section stays hidden while both lists are empty.
 // Add only real words, with permission, e.g. { quote: '...', name: 'Student, age 12' }.

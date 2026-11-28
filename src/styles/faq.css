@@ -1,10 +1,5 @@
-.faq__head { text-align: center; }
-.faq__title {
-  margin-top: 0.75rem;
-  font-size: clamp(1.8rem, 4vw, 2.5rem);
-}
 .faq__list {
-  margin-top: 2rem;
+  margin-top: 0;
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
@@ -13,6 +8,7 @@
   border-radius: var(--radius-soft);
   border: 1px solid rgb(var(--navy) / 0.12);
   background-color: rgb(var(--white));
+  box-shadow: 0 10px 28px -24px rgb(var(--navy) / 0.55);
   padding-inline: 1.25rem;
   transition: border-color var(--dur-fast) var(--ease);
 }

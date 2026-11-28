@@ -1,0 +1,225 @@
+/* =========================================================
+   Quick Give: full-width light-blue donation bar under the hero.
+   No card, no borders: controls sit directly on the band.
+   ========================================================= */
+.quick-give {
+  --qg-h: 44px;               /* shared control height */
+  position: relative;
+  z-index: 2;
+  margin: -0.5rem auto 0;
+  padding-block: 1.15rem 1.05rem;
+  background: rgb(var(--mist));
+  color: rgb(var(--navy));
+}
+
+/* Row 1 -------------------------------------------------- */
+.quick-give__row {
+  display: grid;
+  grid-template-areas:
+    'lead'
+    'amounts'
+    'cta';
+  gap: 0.75rem;
+  align-items: center;
+}
+.quick-give__lead {
+  grid-area: lead;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+}
+.quick-give__title {
+  margin: 0;
+  flex-shrink: 0;
+  font-family: var(--font-body);
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  color: rgb(var(--navy));
+  white-space: nowrap;
+}
+
+/* Monthly / One-time */
+.quick-give__toggle {
+  display: flex;
+  flex: 1 1 auto;
+  height: var(--qg-h);
+  padding: 4px;
+  border-radius: 9999px;
+  background: rgb(var(--white));
+}
+.quick-give__toggle button {
+  flex: 1 1 0%;
+  padding-inline: 0.9rem;
+  border-radius: 9999px;
+  font-size: 14.5px;
+  font-weight: 700;
+  color: rgb(var(--navy));
+  white-space: nowrap;
+  transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+}
+.quick-give__toggle button:hover:not(.is-selected) { color: rgb(var(--blue)); }
+.quick-give__toggle button.is-selected {
+  background: rgb(var(--blue));
+  color: rgb(var(--white));
+}
+
+/* Amount pills (3 per row on phones) */
+.quick-give__amounts {
+  grid-area: amounts;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+  min-width: 0;
+}
+.quick-give__chip {
+  height: var(--qg-h);
+  min-width: 0;
+  padding-inline: 0.85rem;
+  border-radius: 9999px;
+  background: rgb(var(--white));
+  font-size: 15px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: rgb(var(--navy));
+  white-space: nowrap;
+  transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease),
+    box-shadow var(--dur-fast) var(--ease);
+}
+.quick-give__chip:hover:not(.is-selected) {
+  color: rgb(var(--blue));
+  box-shadow: inset 0 0 0 1.5px rgb(var(--blue) / 0.45);
+}
+.quick-give__chip.is-selected {
+  background: rgb(var(--blue));
+  color: rgb(var(--white));
+}
+
+/* Custom amount field (appears after the Custom pill) */
+.quick-give__custom {
+  grid-column: 1 / -1;
+  display: flex;
+  height: var(--qg-h);
+  align-items: center;
+  gap: 0.25rem;
+  padding-inline: 1rem;
+  border-radius: 9999px;
+  background: rgb(var(--white));
+  color: rgb(var(--navy));
+  box-shadow: inset 0 0 0 1.5px rgb(var(--blue));
+}
+.quick-give__currency { font-weight: 700; }
+.quick-give__custom input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  font-size: 15px;
+  font-weight: 700;
+  color: rgb(var(--navy));
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+.quick-give__custom input::-webkit-outer-spin-button,
+.quick-give__custom input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.quick-give__custom input::placeholder { color: rgb(var(--text) / 0.75); font-weight: 600; }
+.quick-give__custom input:focus { outline: none; }
+.quick-give__custom:focus-within { box-shadow: inset 0 0 0 2px rgb(var(--blue)), 0 0 0 3px rgb(var(--white) / 0.9); }
+
+/* Give Now */
+.quick-give__cta {
+  grid-area: cta;
+  width: 100%;
+  min-height: var(--qg-h);
+  height: var(--qg-h);
+  padding-inline: 1.5rem;
+  font-size: 15.5px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  box-shadow: none;
+}
+
+/* Row 2 -------------------------------------------------- */
+.quick-give__meta {
+  margin-top: 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+.quick-give__description {
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.45;
+  color: rgb(var(--navy));
+}
+.quick-give__trust {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.1rem;
+  font-size: 14px;
+  font-weight: 600;
+  color: rgb(var(--navy));
+}
+.quick-give__trust li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  white-space: nowrap;
+}
+.quick-give__check {
+  width: 0.95rem;
+  height: 0.95rem;
+  color: rgb(var(--blue));
+  stroke-width: 3;
+}
+
+/* Tablet: heading + toggle beside the CTA, amounts on one line below */
+@media (min-width: 640px) {
+  .quick-give__row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      'lead cta'
+      'amounts amounts';
+    column-gap: 1.25rem;
+  }
+  .quick-give__toggle { flex: 0 0 auto; }
+  .quick-give__amounts {
+    display: flex;
+    flex-wrap: nowrap;
+  }
+  .quick-give__chip { flex: 1 1 0%; }
+  .quick-give__custom { flex: 1.4 1 0%; }
+  .quick-give__cta { width: auto; min-width: 11.5rem; }
+  .quick-give__meta {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    column-gap: 1.5rem;
+  }
+}
+
+/* Desktop: everything on a single line */
+@media (min-width: 1024px) {
+  .quick-give { padding-block: 1.25rem 1.1rem; }
+  .quick-give__row {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas: 'lead amounts cta';
+    column-gap: 1.25rem;
+  }
+  .quick-give__amounts { justify-content: center; gap: 0.4rem; }
+  .quick-give__chip {
+    flex: 0 0 auto;
+    min-width: 3.4rem;
+    padding-inline: 0.75rem;
+  }
+  .quick-give__custom { flex: 0 0 7rem; }
+  .quick-give__cta { min-width: 12.25rem; } /* fits "Give $120 monthly" without reflow */
+}
+@media (min-width: 1280px) {
+  .quick-give__row { column-gap: 2rem; }
+  .quick-give__amounts { gap: 0.5rem; }
+  .quick-give__chip { min-width: 3.9rem; padding-inline: 1rem; }
+}

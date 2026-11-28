@@ -1,7 +1,8 @@
 import { useId, useLayoutEffect, useRef, useState } from 'react';
-import Eyebrow from './Eyebrow.jsx';
 import ScrollReveal from './ScrollReveal.jsx';
 import Icon from './Icon.jsx';
+import Pattern from './Pattern.jsx';
+import '../styles/sections.css';
 import '../styles/faq.css';
 
 function FaqItem({ item, open, onToggle, id }) {
@@ -62,18 +63,23 @@ function FaqItem({ item, open, onToggle, id }) {
 export default function FaqSection({
   id = 'faq',
   label = 'Questions',
-  title = 'Frequently Asked Questions',
+  title = (
+    <>
+      Frequently Asked <em>Questions</em>
+    </>
+  ),
   items,
-  className = 'bg-mist-soft',
+  className = 'sec--pale',
 }) {
   const [openIndex, setOpenIndex] = useState(null);
   const uid = useId().replace(/[^a-zA-Z0-9]/g, '');
   return (
-    <section id={id} className={`faq section section--anchor ${className}`}>
+    <section id={id} className={`faq sec section--anchor ${className}`}>
+      <Pattern className="bg-layer bg-layer--back" opacity={0.12} variant="lattice" />
       <div className="wrap wrap--3xl">
-        <ScrollReveal className="faq__head">
-          <Eyebrow center>{label}</Eyebrow>
-          <h2 className="faq__title">{title}</h2>
+        <ScrollReveal as="header" className="sh sh--center faq__head">
+          <p className="sh__eyebrow">{label}</p>
+          <h2 className="sh__title">{title}</h2>
         </ScrollReveal>
         <ScrollReveal delay={100} className="faq__list">
           {items.map((item, i) => (
