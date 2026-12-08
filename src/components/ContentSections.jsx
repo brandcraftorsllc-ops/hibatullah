@@ -123,7 +123,7 @@ export function ResidentialSection() {
       <div className="wrap split">
         <ScrollReveal className="split__media">
           <figure className="photo-frame photo-frame--arch">
-            <Img name="dorm" alt="The residential dormitory at Hibatullah Orphanage" className="img--fill" sizes="(min-width: 900px) 44vw, 100vw" />
+            <Img name="dorm" alt="Students learning together in the classroom at Hibatullah Orphanage" className="img--fill" sizes="(min-width: 900px) 44vw, 100vw" />
           </figure>
         </ScrollReveal>
         <div className="split__body">
@@ -226,7 +226,7 @@ export function MealsSection() {
       <div className="wrap split split--reverse">
         <ScrollReveal className="split__media">
           <figure className="photo-frame photo-frame--tall">
-            <Img name="meal" alt="Children sharing a meal together, seen from behind" className="img--fill" sizes="(min-width: 900px) 44vw, 100vw" />
+            <Img name="meal" alt="A teacher guiding students through a lesson at Hibatullah" className="img--fill" sizes="(min-width: 900px) 44vw, 100vw" />
           </figure>
         </ScrollReveal>
         <div className="split__body">
@@ -542,7 +542,7 @@ export function AboutStory() {
       <div className="wrap split">
         <ScrollReveal className="split__media">
           <figure className="photo-frame photo-frame--arch">
-            <Img name="dorm" alt="The residential dormitory at Hibatullah Orphanage" className="img--fill" sizes="(min-width: 900px) 44vw, 100vw" />
+            <Img name="dorm" alt="Students learning together in the classroom at Hibatullah Orphanage" className="img--fill" sizes="(min-width: 900px) 44vw, 100vw" />
           </figure>
         </ScrollReveal>
         <div className="split__body">

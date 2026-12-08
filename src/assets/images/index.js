@@ -7,81 +7,141 @@ import hero800 from './hero-800.webp';
 import hero1280 from './hero-1280.webp';
 import writing480 from './writing-480.webp';
 import writing800 from './writing-800.webp';
-import writing1152 from './writing-1152.webp';
+import writing1280 from './writing-1280.webp';
 import meal480 from './meal-480.webp';
 import meal800 from './meal-800.webp';
-import meal1152 from './meal-1152.webp';
+import meal1280 from './meal-1280.webp';
 import quran480 from './quran-480.webp';
 import quran800 from './quran-800.webp';
-import quran864 from './quran-864.webp';
+import quran1280 from './quran-1280.webp';
 import football480 from './football-480.webp';
 import football800 from './football-800.webp';
 import football1280 from './football-1280.webp';
 import hands480 from './hands-480.webp';
 import hands800 from './hands-800.webp';
-import hands864 from './hands-864.webp';
+import hands1280 from './hands-1280.webp';
 import dorm480 from './dorm-480.webp';
 import dorm800 from './dorm-800.webp';
-import dorm1152 from './dorm-1152.webp';
+import dorm1280 from './dorm-1280.webp';
 import shoes480 from './shoes-480.webp';
 import shoes800 from './shoes-800.webp';
-import shoes864 from './shoes-864.webp';
+import shoes1280 from './shoes-1280.webp';
+import class1480 from './class1-480.webp';
+import class1800 from './class1-800.webp';
+import class11280 from './class1-1280.webp';
+import class2480 from './class2-480.webp';
+import class2800 from './class2-800.webp';
+import class21280 from './class2-1280.webp';
+import class3480 from './class3-480.webp';
+import class3800 from './class3-800.webp';
+import class31280 from './class3-1280.webp';
+import class4480 from './class4-480.webp';
+import class4800 from './class4-800.webp';
+import class41280 from './class4-1280.webp';
+import class5480 from './class5-480.webp';
+import class5800 from './class5-800.webp';
+import class51280 from './class5-1280.webp';
+import class6480 from './class6-480.webp';
+import class6800 from './class6-800.webp';
+import class61280 from './class6-1280.webp';
 
 export const images = {
   hero: {
     width: 1280,
-    height: 720,
+    height: 719,
     srcSet: [[hero480, 480], [hero800, 800], [hero1280, 1280]],
     placeholder:
-      'data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAACwBACdASoYAA4APu1iqU2ppaOiMAgBMB2JagCdMoRwACfrnoUVDenccGWS/iowAP7nnotASHlA2Gu+/tj24rRcmtTjriTNr/zbeQSDs99expJeBLlmc1v99GbVA1/jF5nbP463H8Nm/BCj193qY+zKUU2IgWPuNxaw94+3twfV5vPQsAA=',
+      'data:image/webp;base64,UklGRroAAABXRUJQVlA4IK4AAADQBACdASoYAA0APu1iqU2ppaOiMAgBMB2JZACdMoMxjiAZxsymTy2rgKlvtJPBQAD+xFTPDaQ9e+UaG0YRj/coJIbKAfgGQUobT/AqyGsoNfT6dqeGxLdgamc9SDgf8fyEIWOa44ivo532q1ei46jrlfn2w21A6wIGZfL3A3uGAPPJfIkm4D58Ru5xqRc5NSKpNsIeh8owKdVva3YkwQ+YW3MX7O3ou3l+21wAAAA=',
   },
   writing: {
-    width: 1152,
-    height: 864,
-    srcSet: [[writing480, 480], [writing800, 800], [writing1152, 1152]],
+    width: 1280,
+    height: 719,
+    srcSet: [[writing480, 480], [writing800, 800], [writing1280, 1280]],
     placeholder:
-      'data:image/webp;base64,UklGRsgAAABXRUJQVlA4ILwAAADQBACdASoYABIAPu1qrFEppaQiqAqpMB2JQBUesZeLYQZrFCEFCOM1pcHjKxA4AAD+yWUCv7HwDvbq6i6vOtCBjhjsMKvhwFK/0vyz5CIXLamRmJFU2EOAgRyV6CsoQ3dbq5UH2c8PBNcLUQdsn9roQUS7524oggH+0oFoWCJhyRYmiQbXVsTL4mIYoQLwgcjpKs9F/hXnLmRnn/iH0kkfpjvNX4lUqKilB/ROw0bmbN3X4LD2bpuRtfAAAA==',
+      'data:image/webp;base64,UklGRrYAAABXRUJQVlA4IKoAAACQBACdASoYAA0APu1iqU2ppaOiMAgBMB2JZACdBaglANpcajSHQ3IZb8KZWWAA/r6N17Z1oWW+P0yqO7EHZf2KaMEZttDFe7nKDVDyOVpxkUBCnp6rpUKTaZJWj2y8BloCTj3vii4t1Q6t87Vx3Cmbd5CGy34IIjWbbOqLlvkYKPzU6vexg82dqKOPGu/lfPop+lz5y/la8rSkYUeorzT6Xzegdyq7pEAAAA==',
   },
   meal: {
-    width: 1152,
-    height: 864,
-    srcSet: [[meal480, 480], [meal800, 800], [meal1152, 1152]],
+    width: 1280,
+    height: 719,
+    srcSet: [[meal480, 480], [meal800, 800], [meal1280, 1280]],
     placeholder:
-      'data:image/webp;base64,UklGRsgAAABXRUJQVlA4ILwAAABwBQCdASoYABIAPu1srFEppaQiqAqpMB2JQBYj8HbrA4b5bUOC12/G/nX1rA25Fx1iAvAAAP7mBwKrmzXQ2NqguPXel9TS3WU/8jUr6k5pvlFFlsCcOmC1Ds+aRLLmrc8iooCEQ+YyJh7hwWltl4QdzhSIff3QAfw/gM07vIrgakv9XD44ubr2gVT/LtOzQvvJdapFVHAEucmdK83Ilro2rC2GHNaFBGOqpd6o2arkthiAf8BDguTw8cYAAA==',
+      'data:image/webp;base64,UklGRrgAAABXRUJQVlA4IKwAAADwAwCdASoYAA0APu1iqU2ppaOiMAgBMB2JbAC06Bde9NVOGuDzHbCAAPxcztQYNWdX/GNkjnbfy4Zjt6YIOETOnpc+OrjhIrFgrhklsLiDHudF29BVn9LtoreqrKLtQm/UH7ym9oHkMaXrNKt6rQVRznWRPYiD76EKtG3CohIhNtTIvCdnqrX6KZ4165Fsjz+eir+i/ykMJdohjjnuuz11xNXk+CByNfhfAAAA',
   },
   quran: {
-    width: 864,
-    height: 1152,
-    srcSet: [[quran480, 480], [quran800, 800], [quran864, 864]],
+    width: 1280,
+    height: 719,
+    srcSet: [[quran480, 480], [quran800, 800], [quran1280, 1280]],
     placeholder:
-      'data:image/webp;base64,UklGRhYBAABXRUJQVlA4IAoBAACQBgCdASoYACAAPu1iqE2ppaOiMAgBMB2JQBdnKA6v9S2XLzqfUN8Fp4O3RhFfJtRnwWG7Zwn8X5epBX4AAP6tKomPBej38Sa+Th8g2qogcUOgqVi7TrjUYje5ffI7/qpEGJtBnL44dLlYE7oSVkIa4GHy/ARNAn1BcTZmga0/L+pAhsY1LZnCeXv2Ea4isGH4r8R7FBsx0KNf79RHrmGLdVDAvnQU8T7HFwMdOpxIBVfKPw8RJVWheEPYI2bxf8dLHfNGtniDgU7dxMQDw5yDedS9GMDwTLkbsZUnNzRPYxP48onYny4rnyGoTActvT3JPmXdNqfQEJx6VGoqeeHsUB8L901W7AAAAA==',
+      'data:image/webp;base64,UklGRp4AAABXRUJQVlA4IJIAAADwAwCdASoYAA0APu1iqU2ppaQiMAgBMB2JaAC/OBl2GmiC+f+6j0SgAP3EN8as0x4cCjIcE01qTMC3PRbh4G9dxm1a8KhRCffN2tFu+x48hPPmJ6jDM8DMp4CHStHCqPur7jeChTMZTb+mOiC3XicUNmneO3/RxSNyU/H5nvbl2B4dXVscSsV0vH1gc1E/gogAAA==',
   },
   football: {
     width: 1280,
-    height: 720,
+    height: 719,
     srcSet: [[football480, 480], [football800, 800], [football1280, 1280]],
     placeholder:
-      'data:image/webp;base64,UklGRoYAAABXRUJQVlA4IHoAAADwAwCdASoYAA4APu1iqk4ppaQiMAgBMB2JbACdMoACTPr3RRyfLABgAP54slRYG/2YqT0BbPaP0vR1gB34zPvqIaIhzT9H9KCt1w3DDpynv4OQbyW7xOsQb+J9dfaRm5gMawNi5k0/4H1j/nnSlk9QXpme484LDEAAAA==',
+      'data:image/webp;base64,UklGRq4AAABXRUJQVlA4IKIAAADQAwCdASoYAA0APu1iqU2ppaOiMAgBMB2JQBbZAzBVdJrprrK6GrAA/pmn64y0qG5iukkXpvr6+esbF5UEMUcZU0zYXX5cZCRb/nAFQ7JIAIxmkyFx24zjYUdo95wKIBtfG7fu/jktkgj4XVQaI5KlsJGYX7wRmbQ3+Kx4Yni8WWJr6fYSNz+QBGD786K1Tc3uvp8xLoPZ6ULGES51FZPjYAA=',
   },
   hands: {
-    width: 864,
-    height: 1152,
-    srcSet: [[hands480, 480], [hands800, 800], [hands864, 864]],
+    width: 1280,
+    height: 719,
+    srcSet: [[hands480, 480], [hands800, 800], [hands1280, 1280]],
     placeholder:
-      'data:image/webp;base64,UklGRvAAAABXRUJQVlA4IOQAAADwBQCdASoYACAAPulep02pJSOiN/VYASAdCWIAnQWoAIuy9eI3eVe4zN2sznQZjoZXjQAUALmr9AD0IVEY6tONkCMI8vvaqRpi0NEwt65gFDYTFxJTqQ1nYUr4+LWYGV7nN3uvLJ52yxoF2lmuIzbblZZ9s8ZbNZ/G5dcsN1VmKt0dkCKRWewKXN2exzUjQ5ofBtLiayTVrteT4Jiy+JHdYnO2dFz5Wf/yxMI1irLhUfOdGbNyUMXOkxbus+KnXTiE6suNIbxlWhQUURSSaFqGvRI9jaeDvsJ6HL8g+lSHP6GgAAA=',
+      'data:image/webp;base64,UklGRp4AAABXRUJQVlA4IJIAAABQBACdASoYAA0APu1iqU2ppaOiMAgBMB2JZQC7AYxi4FdGFVZeAwtCmX4AAP6f4aEACqJnamr4rwWziZcYjFxY6WXZtYGYRpD/C8yaSWDbeRarxHhHRD1gjBYGh+X/nzSiEkdR1inIdtqIYGVVvvCWS/8XX3o9qfMzKbFgFepBOSSTHnNiGyIcI2xIZCSWLmgAAA==',
   },
   dorm: {
-    width: 1152,
-    height: 864,
-    srcSet: [[dorm480, 480], [dorm800, 800], [dorm1152, 1152]],
+    width: 1280,
+    height: 719,
+    srcSet: [[dorm480, 480], [dorm800, 800], [dorm1280, 1280]],
     placeholder:
-      'data:image/webp;base64,UklGRrIAAABXRUJQVlA4IKYAAAAQBQCdASoYABIAPu1irVAppSQisBgIATAdiWMArAALA+4Z1AdIabfShb2b4tOql/roANV+fneBNXLpYPYEBE92hMD/RnkYFWpn03tdfWk6AG9y0SQdj0qy7V1zW++4r2H4KYn5fWvgZK8enzZv+N9YVKOXak/4/gGXPLQRAfky/9fKmJsx3Su+qQ0OsCj4ZjJijhe61PMcvR72mW0PC1izkmLNAAAA',
+      'data:image/webp;base64,UklGRq4AAABXRUJQVlA4IKIAAAAQBACdASoYAA0APu1iqk4ppaQiMAgBMB2JYwCsAYyo3YLIsoaRTd6/gAD+zcrZZxHh/sLsKZIFYs/vlYl4iGahGTJ4Dbd8RAMgfIA1wDzXv502wefgNEdDkna+wZr7fMhV2nuyYCy9r2PSmqzSgndjb/n57/Xo5xlW4LgEMYaHiewUkSnkwgz8GMIlx6XXgP5s8QIxcuMLZ2TRhAyNiP/kKAA=',
   },
   shoes: {
-    width: 864,
-    height: 1152,
-    srcSet: [[shoes480, 480], [shoes800, 800], [shoes864, 864]],
+    width: 1280,
+    height: 719,
+    srcSet: [[shoes480, 480], [shoes800, 800], [shoes1280, 1280]],
     placeholder:
-      'data:image/webp;base64,UklGRv4AAABXRUJQVlA4IPIAAAAQBgCdASoYACAAPu1irFAppSQisBgIATAdiWQAsRugSvHzSVh+jNs6kY3dihUeCACMXrV51QjjLxAA5MHthuPVrvazcRtGOw4s0x4VEoEssbqKi2VhTCB++c2imgQtphvK03D3/Bl84zxboAj4R0zzz0Xj+6BhuYnhfWKHCv21RLh0+jjupvFFHZlDrnfadijqg/aIboGqqbZUvNxqRaDiM+VqnVqOIJvdq2pipzttLYmj8IjAsRnOpA/fX2Lz56Et6p4mCN/TR25NoQntQBx5KRp00f7H8NQb4/zfXYWEMox2Zehn+0ABR1dosGy0IiwAAA==',
+      'data:image/webp;base64,UklGRqwAAABXRUJQVlA4IKAAAABwBACdASoYAA0APu1kqU2ppaOiMAgBMB2JQBadMYdcul+AVkkbW0jYdX+oQAD9b5D5ta6E8svoakrGWhbM1A/Ugnc5vZwqT8d2DNHJAgpyXnt9RNraiswscDOLKfcLldJMUP1AKjx9TbZh2kmyGJbbdZqjucakJd6v9mfgXhI7ZDzqldv9UY1uQoG5U+L04hPwisjI27oEwZsbSiGZXeAA',
+  },
+  class1: {
+    width: 1280,
+    height: 719,
+    srcSet: [[class1480, 480], [class1800, 800], [class11280, 1280]],
+    placeholder:
+      'data:image/webp;base64,UklGRrwAAABXRUJQVlA4ILAAAABQBACdASoYAA0APu1iqU2ppaQiMAgBMB2JZACdMoAlxBXDH1O8BkNvH0bAAP7T2+ExH4ScuaMycXEW03bbkLCXUJZGYTf0FsGTKXfPh5nHDTfLOksNn7/dvpV12GgfJ029+ZDPxsx+8DO17ok+EZSOK8e/r788uRJm53I+lqdvCYA/a05a+X5l/n7w8vMkDDwsAHCIFoXu67LpJja1OEUtAhzDYh2Pj7/dOZhv22uAAA==',
+  },
+  class2: {
+    width: 1280,
+    height: 719,
+    srcSet: [[class2480, 480], [class2800, 800], [class21280, 1280]],
+    placeholder:
+      'data:image/webp;base64,UklGRqgAAABXRUJQVlA4IJwAAABwBACdASoYAA0APu1iqU2ppaOiMAgBMB2JYwCsACBYQgos27/eCzqDC091gAD+zGlE5SbqAmp1XpcjLvjYgsYxhqgS+1G5CT80Bao0ModizM7j034/F3MAh/HKcyzF3okuf+yT2lR8+IZOpffBD7GCPgERCdmFSlSAv08BcUkFiZsHE2fJqnyJxb1alXg7AaHdoDTJOoIlwPCLgAA=',
+  },
+  class3: {
+    width: 1280,
+    height: 719,
+    srcSet: [[class3480, 480], [class3800, 800], [class31280, 1280]],
+    placeholder:
+      'data:image/webp;base64,UklGRqAAAABXRUJQVlA4IJQAAACQAwCdASoYAA0APu1iqk4ppaQiMAgBMB2JagCzgBgP3qDymrYAAOJ8G5sdBK7uk+jsJn54U3xhgL6Dm3wOp5TvNsrO/5olVvX3af0F2G1QohCMalgOYpuh9sF/8T92NOsb254ncTndqFaexxeO8gjCnZ/9fS7y8jwuqYNmMzOWaZvRKiNmDhS/tTjl3WOOKkfPGoAA',
+  },
+  class4: {
+    width: 1280,
+    height: 719,
+    srcSet: [[class4480, 480], [class4800, 800], [class41280, 1280]],
+    placeholder:
+      'data:image/webp;base64,UklGRrYAAABXRUJQVlA4IKoAAACwAwCdASoYAA0APu1iqk2ppaQiMAgBMB2JQBdgA2tqKHvC/gNM6AD9k3m7pSUuaJumo3Ra8hwfjbQZEmDPt21ZBDvYL6M4OA28B6oyaB2FHEbPfdZiKIuz+roCyQV82QhY8BR3F1sJPDHUmCjynEgqoMXfMRzqSerxMmGjRuDSm9RDzvhZfndrDuVFBt4U0GSdd68rkr6ziHRAMKz/G89WKc3eVr01kswAAA==',
+  },
+  class5: {
+    width: 1280,
+    height: 719,
+    srcSet: [[class5480, 480], [class5800, 800], [class51280, 1280]],
+    placeholder:
+      'data:image/webp;base64,UklGRqwAAABXRUJQVlA4IKAAAAAwBACdASoYAA0APu1iqU2ppaOiMAgBMB2JQBdgMZFaueAgrlXuWEJJRPAA/jv8Ljuc8vd3xoNpl+EY+nvDk+x1IIEqc1n6sWClA73C6tbjjw9rjzJGzgra5GHpWoGMmn4cdB4EAzvnkKZWKi1GlQD7c9ZWy4cYJbYG3izH0BGOzD9LaIF44s8mWFwCzczJ2/U11jfeGN+L9RB/KKu21wAA',
+  },
+  class6: {
+    width: 1280,
+    height: 719,
+    srcSet: [[class6480, 480], [class6800, 800], [class61280, 1280]],
+    placeholder:
+      'data:image/webp;base64,UklGRqwAAABXRUJQVlA4IKAAAABwBACdASoYAA0APu1iqU2ppaOiMAgBMB2JQBbZMYdcijjlukTOU7Wr1WO9AAD+O/uMFJY2Hmio8wqE3FsTdcc09bUQY1QIpmL2wXpk0/+atvnkpO9nGYOr+U/2mqsvHuajypJjMG6nM7pNau+6dSj3/HXoUBC+9Vo3ZQdixpWZY59S1GLXWs+rjtiNDFerrv6ClkNinK8j2SZhcJrPoAAA',
   },
 };

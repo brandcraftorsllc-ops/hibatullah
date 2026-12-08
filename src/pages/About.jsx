@@ -26,7 +26,7 @@ export default function About() {
         }
         lead={`A fully residential home for orphaned children in Cumilla, Bangladesh.`}
         image="hands"
-        imageAlt="A caregiver holding a child's hand"
+        imageAlt="A teacher at the blackboard with students in class"
       />
       <AboutStory />
       <MissionVision />

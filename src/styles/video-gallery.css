@@ -1,46 +1,49 @@
 /* =========================================================
-   "Meet our children" editorial video gallery
+   Life at Hibatullah — cinema stage + filmstrip
+   Immersive editorial (no card wall). Click-to-play.
    ========================================================= */
 .vgallery {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  padding-block: clamp(3rem, 6vw, 5rem);
+  padding-block: clamp(3rem, 6vw, 5.5rem);
   background:
-    radial-gradient(60% 55% at 50% 0%, rgb(var(--white) / 0.75), transparent 70%),
-    linear-gradient(180deg, rgb(var(--mist) / 0.32), rgb(var(--mist) / 0.14));
+    radial-gradient(55% 50% at 12% 0%, rgb(var(--mist) / 0.55), transparent 70%),
+    radial-gradient(45% 40% at 88% 18%, rgb(var(--sky) / 0.22), transparent 65%),
+    linear-gradient(180deg, rgb(var(--white)), rgb(var(--mist) / 0.28));
 }
 .vgallery__pattern { color: rgb(var(--sky)); }
 
-/* Heading ---------------------------------------------- */
+/* Heading ------------------------------------------------ */
 .vgallery__head {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  text-align: center;
+  align-items: flex-start;
+  text-align: left;
+  max-width: 40rem;
 }
 .vgallery__eyebrow {
   display: flex;
   align-items: center;
-  gap: 1rem;
+  gap: 0.85rem;
   font-size: 0.82rem;
   font-weight: 800;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: rgb(var(--blue));
 }
-.vgallery__eyebrow::before,
 .vgallery__eyebrow::after {
   content: '';
-  width: clamp(1.75rem, 8vw, 4.5rem);
+  width: clamp(2rem, 10vw, 5rem);
   height: 1px;
   background: rgb(var(--blue) / 0.45);
 }
 .vgallery__title {
-  margin-top: 0.6rem;
-  font-size: clamp(2.2rem, 5.2vw, 3.6rem);
+  margin-top: 0.65rem;
+  font-size: clamp(2.15rem, 5vw, 3.5rem);
   line-height: 1.05;
   color: rgb(var(--navy));
+  text-wrap: balance;
 }
 .vgallery__title em {
   font-family: var(--font-heading);
@@ -49,51 +52,42 @@
 }
 .vgallery__intro {
   margin-top: 0.85rem;
-  max-width: 52ch;
+  max-width: 48ch;
   font-family: var(--font-heading);
   font-size: clamp(1.02rem, 1.6vw, 1.2rem);
   line-height: 1.5;
   color: rgb(var(--navy) / 0.88);
 }
 
-/* Layout -------------------------------------------------- */
-.vgallery__grid {
+/* Stage layout ------------------------------------------- */
+.vgallery__stage-wrap {
   margin-top: clamp(1.75rem, 4vw, 2.75rem);
-  display: grid;
-  gap: 1rem;
 }
-.vgallery__stories {
+.vgallery__stage-layout {
   display: grid;
-  gap: 1rem;
-  min-width: 0;
+  gap: 1.25rem;
+  align-items: end;
 }
 
-/* Status pill (shared) ----------------------------------- */
-.vg-status {
-  display: inline-flex;
-  flex-shrink: 0;
-  align-items: center;
-  gap: 0.4rem;
-  min-height: 2.25rem;
-  padding: 0.35rem 0.85rem;
-  border-radius: 9999px;
-  background: rgb(var(--white));
-  color: rgb(var(--navy));
-  font-size: 0.82rem;
-  font-weight: 800;
-  line-height: 1;
-  white-space: nowrap;
-  box-shadow: 0 6px 18px -10px rgb(var(--navy) / 0.55);
+.vg-stage {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  border-radius: 4px 28px 4px 28px;
+  background: rgb(var(--navy));
+  animation: vg-stage-in 480ms var(--ease-out) both;
 }
-.vg-status svg { width: 1rem; height: 1rem; color: rgb(var(--blue)); }
-.vg-status--play {
-  background: rgb(var(--blue));
-  color: rgb(var(--white));
-  cursor: pointer;
-  transition: background-color var(--dur-fast) var(--ease);
+.vg-stage.is-playing { aspect-ratio: 16 / 9; }
+.vg-stage__img img { object-position: center 42%; }
+.vg-stage__shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(120deg, rgb(var(--navy) / 0.28), transparent 45%),
+    linear-gradient(to top, rgb(var(--navy) / 0.45), transparent 42%);
+  pointer-events: none;
 }
-.vg-status--play svg { color: rgb(var(--white)); fill: currentColor; }
-.vg-status--play:hover { background: rgb(var(--navy)); }
 
 .vg-media {
   position: absolute;
@@ -101,117 +95,286 @@
   width: 100%;
   height: 100%;
   border: 0;
-  object-fit: cover;
+  object-fit: contain;
   background: rgb(var(--navy));
 }
 
-/* Featured video ------------------------------------------ */
-.vg-featured {
-  position: relative;
-  min-width: 0;
-  overflow: hidden;
-  aspect-ratio: 4 / 3;
-  border-radius: 22px;
-  background: rgb(var(--mist));
-  box-shadow: 0 22px 48px -30px rgb(var(--navy) / 0.55);
-}
-.vg-featured__img { object-position: center; }
-.vg-featured__img img { object-position: center 60%; }
-.vg-featured__shade {
+/* Center play control (44px+ touch) ---------------------- */
+.vg-play {
   position: absolute;
-  inset: 0;
-  background: linear-gradient(to top, rgb(var(--navy) / 0.9) 0%, rgb(var(--navy) / 0.55) 30%, rgb(var(--navy) / 0) 58%);
+  inset: 50% auto auto 50%;
+  translate: -50% -50%;
+  display: grid;
+  place-items: center;
+  width: 4.25rem;
+  height: 4.25rem;
+  border-radius: 50%;
+  background: rgb(var(--white) / 0.94);
+  color: rgb(var(--navy));
+  cursor: pointer;
+  transition: transform var(--dur) var(--ease), background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
 }
-.vg-featured__copy {
+.vg-play svg {
+  width: 1.35rem;
+  height: 1.35rem;
+  margin-left: 0.15rem;
+  fill: currentColor;
+}
+.vg-play__ring {
   position: absolute;
-  inset: auto 0 0 0;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 0.85rem 1.25rem;
-  padding: 1.1rem 1.1rem 1.2rem;
+  inset: -0.45rem;
+  border-radius: 50%;
+  border: 1px solid rgb(var(--white) / 0.55);
+  animation: vg-ring 2.4s var(--ease) infinite;
 }
-.vg-featured__title {
-  font-size: clamp(1.3rem, 2.5vw, 1.95rem);
-  line-height: 1.15;
+.vg-play:hover {
+  transform: scale(1.06);
+  background: rgb(var(--blue));
   color: rgb(var(--white));
 }
-.vg-featured__caption {
-  margin-top: 0.4rem;
-  max-width: 44ch;
-  font-family: var(--font-heading);
-  font-size: clamp(0.95rem, 1.4vw, 1.05rem);
-  line-height: 1.45;
-  color: rgb(var(--white) / 0.92);
+.vg-play:focus-visible {
+  outline: 3px solid rgb(var(--sky));
+  outline-offset: 4px;
+}
+.vg-play:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
 }
 
-/* Story previews ----------------------------------------- */
-.vg-story {
-  display: grid;
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-  align-items: center;
-  gap: 0.9rem;
+/* Meta column -------------------------------------------- */
+.vgallery__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
   min-width: 0;
-  padding: 0.55rem;
-  border-radius: 18px;
-  background: rgb(var(--white));
-  box-shadow: 0 14px 34px -26px rgb(var(--navy) / 0.6);
+  padding-bottom: 0.15rem;
 }
-.vg-story__thumb {
-  position: relative;
-  overflow: hidden;
-  aspect-ratio: 16 / 11;
-  border-radius: 12px;
-  background: rgb(var(--mist));
+.vgallery__index {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgb(var(--blue));
 }
-.vg-story__thumb .vg-status {
-  position: absolute;
-  left: 0.5rem;
-  bottom: 0.5rem;
-  min-height: 1.9rem;
-  padding: 0.3rem 0.65rem;
-  font-size: 0.74rem;
+.vgallery__index-num { color: rgb(var(--navy)); }
+.vgallery__index-sep {
+  width: 1.5rem;
+  height: 1px;
+  background: rgb(var(--blue) / 0.45);
 }
-.vg-story__thumb .vg-status svg { width: 0.9rem; height: 0.9rem; }
-.vg-story__copy { min-width: 0; padding-right: 0.4rem; }
-.vg-story__title {
-  font-size: clamp(1.05rem, 1.6vw, 1.3rem);
-  line-height: 1.2;
+.vgallery__meta-title {
+  font-size: clamp(1.55rem, 3vw, 2.15rem);
+  line-height: 1.12;
   color: rgb(var(--navy));
+  text-wrap: balance;
 }
-.vg-story__caption {
-  margin-top: 0.35rem;
+.vgallery__meta-caption {
+  max-width: 36ch;
   font-family: var(--font-heading);
-  font-size: 0.95rem;
-  line-height: 1.45;
+  font-size: clamp(1rem, 1.5vw, 1.12rem);
+  line-height: 1.5;
   color: rgb(var(--text));
 }
-
-/* Tablet ------------------------------------------------- */
-@media (min-width: 640px) {
-  .vg-featured { aspect-ratio: 16 / 9; }
-  .vg-featured__copy { padding: 1.5rem 1.6rem 1.6rem; }
-  .vg-story { grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr); gap: 1.25rem; padding: 0.65rem; }
+.vgallery__nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+  margin-top: 0.55rem;
+}
+.vg-nav-btn {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 10px;
+  border: 1px solid rgb(var(--navy) / 0.18);
+  background: rgb(var(--white));
+  color: rgb(var(--navy));
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+}
+.vg-nav-btn svg { width: 1.2rem; height: 1.2rem; }
+.vg-nav-btn:hover {
+  border-color: rgb(var(--blue));
+  color: rgb(var(--blue));
+}
+.vg-nav-btn:focus-visible {
+  outline: 3px solid rgb(var(--sky));
+  outline-offset: 2px;
+}
+.vg-watch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 2.75rem;
+  padding: 0.45rem 1.15rem;
+  border-radius: 10px;
+  background: rgb(var(--blue));
+  color: rgb(var(--white));
+  font-size: 0.92rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
+}
+.vg-watch svg {
+  width: 0.95rem;
+  height: 0.95rem;
+  fill: currentColor;
+}
+.vg-watch:hover { background: rgb(var(--navy)); }
+.vg-watch:focus-visible {
+  outline: 3px solid rgb(var(--sky));
+  outline-offset: 2px;
 }
 
-/* Desktop: featured left, three stacked stories right ---- */
-@media (min-width: 1024px) {
-  .vgallery__grid {
-    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
-    gap: 1.25rem;
+/* Filmstrip ---------------------------------------------- */
+.vgallery__strip-wrap {
+  margin-top: clamp(1.75rem, 3.5vw, 2.5rem);
+}
+.vgallery__strip-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.85rem;
+}
+.vgallery__strip-label {
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgb(var(--navy));
+}
+.vgallery__strip-hint {
+  font-size: 0.88rem;
+  color: rgb(var(--navy) / 0.65);
+}
+.vgallery__strip {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(9.5rem, 11.5rem);
+  gap: 0.85rem;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 0.25rem;
+  padding-block: 0.35rem 0.75rem;
+  padding-inline: 0.15rem;
+  outline: none;
+  scrollbar-width: thin;
+  scrollbar-color: rgb(var(--blue) / 0.45) transparent;
+}
+.vgallery__strip:focus-visible {
+  outline: 3px solid rgb(var(--sky));
+  outline-offset: 4px;
+}
+
+.vg-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  scroll-snap-align: start;
+  animation: vg-tile-in 420ms var(--ease-out) both;
+  animation-delay: calc(var(--tile-i, 0) * 28ms);
+}
+.vg-tile__media {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  border-radius: 4px 16px 4px 16px;
+  background: rgb(var(--mist));
+  box-shadow: inset 0 0 0 1px rgb(var(--navy) / 0.08);
+  transition: box-shadow var(--dur) var(--ease), transform var(--dur) var(--ease);
+}
+.vg-tile__media img {
+  transition: transform 700ms var(--ease);
+}
+.vg-tile__label {
+  font-size: 0.92rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: rgb(var(--navy) / 0.82);
+  transition: color var(--dur-fast) var(--ease);
+}
+.vg-tile:hover .vg-tile__media img { transform: scale(1.04); }
+.vg-tile:hover .vg-tile__label { color: rgb(var(--navy)); }
+.vg-tile.is-active .vg-tile__media {
+  box-shadow:
+    inset 0 0 0 2px rgb(var(--blue)),
+    0 14px 28px -20px rgb(var(--navy) / 0.55);
+  transform: translateY(-2px);
+}
+.vg-tile.is-active .vg-tile__label { color: rgb(var(--blue)); }
+.vg-tile:focus-visible {
+  outline: none;
+}
+.vg-tile:focus-visible .vg-tile__media {
+  box-shadow:
+    inset 0 0 0 2px rgb(var(--blue)),
+    0 0 0 3px rgb(var(--sky) / 0.55);
+}
+
+/* Motion ------------------------------------------------- */
+@keyframes vg-stage-in {
+  from { opacity: 0; transform: translateY(10px) scale(0.985); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes vg-tile-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes vg-ring {
+  0%, 100% { opacity: 0.55; transform: scale(1); }
+  50% { opacity: 0.15; transform: scale(1.08); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vg-stage,
+  .vg-tile,
+  .vg-play__ring { animation: none; }
+  .vg-tile__media img,
+  .vg-play { transition: none; }
+}
+
+/* Desktop: cinema left, meta right ----------------------- */
+@media (min-width: 900px) {
+  .vgallery__stage-layout {
+    grid-template-columns: minmax(0, 1.7fr) minmax(15rem, 0.85fr);
+    gap: clamp(1.5rem, 3vw, 2.5rem);
     align-items: stretch;
   }
-  .vg-featured { aspect-ratio: auto; min-height: 30rem; }
-  .vg-featured__copy { padding: 1.75rem 2rem 2rem; }
-  .vgallery__stories { grid-template-rows: repeat(3, minmax(0, 1fr)); }
-  .vg-story { grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); }
-  .vg-story__thumb { aspect-ratio: auto; height: 100%; min-height: 8.5rem; }
+  .vg-stage {
+    aspect-ratio: auto;
+    min-height: 28rem;
+    height: 100%;
+  }
+  .vgallery__meta {
+    justify-content: center;
+    padding-block: 1rem;
+  }
+  .vgallery__strip {
+    grid-auto-columns: minmax(10.5rem, 12.5rem);
+    gap: 1rem;
+  }
 }
 
-/* Small phones: keep the status pill from crowding the caption */
+@media (min-width: 640px) and (max-width: 899px) {
+  .vg-stage { aspect-ratio: 16 / 9; }
+}
+
 @media (max-width: 419px) {
-  .vg-featured { aspect-ratio: 4 / 3.6; }
-  .vg-story__thumb .vg-status { left: 0.35rem; bottom: 0.35rem; padding: 0.25rem 0.5rem; font-size: 0.68rem; gap: 0.25rem; }
-  .vg-story__caption { font-size: 0.9rem; }
+  .vg-play { width: 3.75rem; height: 3.75rem; }
+  .vgallery__strip { grid-auto-columns: minmax(8.5rem, 9.75rem); }
 }

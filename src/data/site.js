@@ -163,7 +163,7 @@ export const giveOptions = [
     per: 'a month',
     line: 'Fully covers one child: education, full boarding and three meals a day.',
     image: 'writing',
-    alt: "A child's hands writing in a notebook at a wooden desk",
+    alt: 'Boys practicing writing on slates during class at Hibatullah',
     cta: 'Sponsor a child',
   },
   {
@@ -173,7 +173,7 @@ export const giveOptions = [
     per: 'a month',
     line: "Covers one child's three meals a day. A single meal is $4.",
     image: 'meal',
-    alt: 'Children sharing a meal on a woven mat, seen from behind',
+    alt: 'A teacher guiding students through a lesson at Hibatullah',
     cta: 'Feed a child',
   },
   {
@@ -183,7 +183,7 @@ export const giveOptions = [
     per: 'or any amount',
     line: 'Choose $4, $30, $60, $120 or your own amount.',
     image: 'quran',
-    alt: "A child's hands resting on an open Quran",
+    alt: 'Children reading the Quran on wooden book stands',
     cta: 'Give once',
   },
   {
@@ -194,7 +194,7 @@ export const giveOptions = [
     per: '',
     line: 'Give your Zakat to the orphans in our care.',
     image: 'hands',
-    alt: "A caretaker's hand holding a child's hand",
+    alt: 'A teacher at the blackboard with students in class',
     cta: 'Give Zakat',
   },
   {
@@ -205,7 +205,7 @@ export const giveOptions = [
     per: '',
     line: 'Ongoing charity that keeps caring for the children.',
     image: 'dorm',
-    alt: 'A simple, clean dormitory with neatly made beds',
+    alt: 'Students seated in rows during a classroom lesson',
     cta: 'Give Sadaqah',
   },
 ];
@@ -227,17 +227,21 @@ export const charityFacts = [
 
 export const gallery = [
   // `focus` = CSS object-position used when the photo is cropped to the gallery's 16:10 tiles.
-  { image: 'writing', alt: "A child's hands writing in a notebook", caption: 'Morning lessons', focus: '55% 50%' },
-  { image: 'quran', alt: 'Hands resting on an open Quran', caption: 'Quran class', focus: '50% 52%' },
-  { image: 'meal', alt: 'Children sharing a meal on a woven mat', caption: 'Mealtime', focus: '50% 40%' },
-  { image: 'shoes', alt: 'School bags and shoes lined up at a doorway', caption: 'Bags away, shoes off', focus: '50% 62%' },
-  { image: 'dorm', alt: 'A tidy dormitory with neatly made beds', caption: 'Our dormitory', focus: '50% 55%' },
-  { image: 'hands', alt: "A caretaker's hand holding a child's hand", caption: 'Never alone', focus: '50% 45%' },
+  { image: 'writing', alt: 'Boys writing on slates at low wooden desks', caption: 'Morning lessons', focus: '50% 45%' },
+  { image: 'quran', alt: 'Children reading the Quran on wooden book stands', caption: 'Quran class', focus: '50% 45%' },
+  { image: 'class1', alt: 'Students in white attire seated across the classroom', caption: 'Our classroom', focus: '50% 40%' },
+  { image: 'class3', alt: 'Boys studying with a teacher at the front of the room', caption: 'Hifz circle', focus: '50% 45%' },
+  { image: 'class2', alt: 'Students focused on books while a teacher watches', caption: 'Focused study', focus: '50% 40%' },
+  { image: 'hands', alt: 'A teacher at the blackboard with students listening', caption: 'With their teachers', focus: '45% 40%' },
+  { image: 'meal', alt: 'A teacher guiding two students through a lesson', caption: 'One-to-one care', focus: '50% 40%' },
+  { image: 'class4', alt: 'Boys reading at long desks in the main hall', caption: 'Daily learning', focus: '50% 45%' },
+  { image: 'dorm', alt: 'A full classroom of students during lesson time', caption: 'Learning together', focus: '50% 40%' },
+  { image: 'class5', alt: 'Rows of students studying with books open', caption: 'Never alone', focus: '50% 45%' },
+  { image: 'shoes', alt: 'Students and teachers gathered in the classroom', caption: 'Everyday life', focus: '50% 40%' },
+  { image: 'class6', alt: 'Children and teachers sharing the classroom space', caption: 'Our home', focus: '50% 40%' },
 ];
 
-// Home hero background (full-width, center-cropped, decorative). Needs a wide landscape photo.
-// TODO(client photo): replace with a wide photograph of the madrasa building in Cumilla:
-// add it to reference/images/original, run scripts/optimize-images.cjs, then set its key here.
+// Home hero background (full-width, center-cropped, decorative).
 export const heroBackground = { image: 'hero' };
 
 // Voices. The section stays hidden while both lists are empty.

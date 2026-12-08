@@ -31,7 +31,7 @@ export default function SponsorAnOrphan() {
         }
         lead={`A fully residential home in Cumilla, Bangladesh where children live, learn and are cared for.`}
         image="meal"
-        imageAlt="Children sharing a meal together, seen from behind"
+        imageAlt="A teacher guiding students through a lesson at Hibatullah"
       >
         <DonateLink className="btn btn--primary">
           <Icon name="heart" />

@@ -17,9 +17,9 @@ export default function OurChildren() {
         }
         lead="70 resident orphaned children, ages 5 to 16, live and learn together in Cumilla, Bangladesh."
         image="hero"
-        imageAlt="Children walking together toward school"
+        imageAlt="Students seated together during class at Hibatullah Orphanage"
       />
-      <VideoGallery intro="A look at everyday life in the orphanage. Videos will appear here when the client provides consent-cleared footage." />
+      <VideoGallery intro="Everyday moments from the classrooms and home in Cumilla — filmed with the children." />
       <ChildrenLife />
       <ProgressStrip className="sec--pale" />
       <ReminderCard reminder={reminderOfTheWeek} />
