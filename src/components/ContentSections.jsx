@@ -17,6 +17,7 @@ import {
   residentialPoints,
   securityItems,
   site,
+  specialProject,
   sponsorCovers,
   sponsorHadith,
   sponsorPlans,
@@ -180,6 +181,57 @@ export function ResidentialSection() {
               </ScrollReveal>
             ))}
           </ul>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/** Featured special project (e.g. third-floor extension). Hidden when inactive. */
+export function SpecialProject({ className = '' }) {
+  if (!specialProject.active) return null;
+
+  return (
+    <section id="project" className={`project section--anchor ${className}`.trim()} aria-labelledby="project-title">
+      <div className="wrap project__grid">
+        <ScrollReveal className="project__media">
+          <figure className="project__photo">
+            <Img
+              name={specialProject.image}
+              alt={specialProject.imageAlt}
+              className="img--fill"
+              sizes="(min-width: 900px) 44vw, 100vw"
+            />
+          </figure>
+        </ScrollReveal>
+        <div className="project__body">
+          <p className="project__status">{specialProject.badge}</p>
+          <p className="project__eyebrow">{specialProject.eyebrow}</p>
+          <h2 id="project-title" className="project__title">
+            {specialProject.title} <em>{specialProject.titleAccent}</em>
+          </h2>
+          <p className="project__lead">{specialProject.lead}</p>
+          <p className="project__copy">{specialProject.body}</p>
+          <ul className="project__needs">
+            {specialProject.needs.map((need, index) => (
+              <ScrollReveal as="li" key={need.title} delay={index * 70} className="project__need">
+                <span className="project__need-icon" aria-hidden="true">
+                  <Icon name={need.icon} strokeWidth={1.7} />
+                </span>
+                <div>
+                  <h3 className="project__need-title">{need.title}</h3>
+                  <p className="project__need-line">{need.line}</p>
+                </div>
+              </ScrollReveal>
+            ))}
+          </ul>
+          <ScrollReveal className="project__actions">
+            <DonateLink className="btn btn--primary">
+              <Icon name="heart" />
+              {specialProject.cta}
+            </DonateLink>
+            <p className="project__note">{specialProject.note}</p>
+          </ScrollReveal>
         </div>
       </div>
     </section>

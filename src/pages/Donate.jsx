@@ -6,6 +6,7 @@ import {
   GivingSteps,
   PageHero,
   RegisteredCharity,
+  SpecialProject,
   WaysToGiveSection,
 } from '../components/ContentSections.jsx';
 import FaqSection from '../components/FaqSection.jsx';
@@ -32,6 +33,7 @@ export default function Donate() {
           Donate Now
         </DonateLink>
       </PageHero>
+      <SpecialProject />
       <WaysToGiveSection />
       <GivingSteps />
       <RegisteredCharity className="sec--pale" />

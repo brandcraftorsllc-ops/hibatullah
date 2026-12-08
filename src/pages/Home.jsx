@@ -15,6 +15,7 @@ import {
   RegisteredCharity,
   ResidentialSection,
   SecuritySection,
+  SpecialProject,
   WaysToGiveSection,
   Voices,
   VideoGallery,
@@ -30,6 +31,7 @@ export default function Home() {
       <QuickGive />
       <NumbersStrip />
       <ResidentialSection />
+      <SpecialProject />
       <VideoGallery />
       <ProgressStrip />
       <EducationSection />

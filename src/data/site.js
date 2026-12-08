@@ -225,6 +225,29 @@ export const givingSteps = [
   { title: 'Your gift reaches the children', line: `It cares for the ${facts.children} children living at our home in ${site.locationShort}.` },
 ];
 
+/**
+ * Featured madrasa project spotlight. Set `active: false` to hide the section site-wide.
+ * Keep claims lean — no invented dollar goals or percentages.
+ */
+export const specialProject = {
+  active: true,
+  badge: 'Active project',
+  eyebrow: 'Building for more children',
+  title: 'Third-floor extension',
+  titleAccent: 'underway',
+  lead: `More children are now part of the Hibatullah family. We are extending a new third floor so every child has room to live, learn and rest with dignity.`,
+  body: 'This is a special project running at our madrasa — separate from monthly sponsorship. Your gift helps build the space our growing family needs.',
+  needs: [
+    { icon: 'house', title: 'More beds & rooms', line: 'Safe sleeping space as our family grows.' },
+    { icon: 'book', title: 'Learning space', line: 'Room for Qur’an class and daily lessons.' },
+    { icon: 'users', title: 'Room to welcome', line: 'Capacity for children still waiting for a home.' },
+  ],
+  note: 'On the donation form, mention “Third-floor extension” so we can direct your gift to this project.',
+  cta: 'Donate to this project',
+  image: 'dorm',
+  imageAlt: 'Students learning together in the classroom at Hibatullah Orphanage',
+};
+
 export const charityFacts = [
   { label: 'Legal status', value: `U.S. ${site.status}` },
   { label: 'EIN', value: site.ein },
