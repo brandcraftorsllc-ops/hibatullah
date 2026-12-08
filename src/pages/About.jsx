@@ -23,7 +23,7 @@ export default function About() {
             About <em>Hibatullah</em>
           </>
         }
-        lead="Caring for orphaned and destitute children in rural Bangladesh — with Qur’an, Tarbiyah and modern education."
+        lead="For 70 orphaned and vulnerable children in Bangladesh, Hibatullah is the family they lost, the home they deserve, and the foundation for a brighter future."
         image="hands"
         imageAlt="A teacher at the blackboard with students in class"
       />

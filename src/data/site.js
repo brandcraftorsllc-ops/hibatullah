@@ -286,8 +286,8 @@ export const faqs = [
 
 // ---------- About ----------
 export const story = [
-  `Every orphan is an Amanah from Allah. At ${site.fullName} in ${site.location}, orphaned and destitute children find a safe home, nutritious meals, Qur’an memorization, Islamic Tarbiyah, and modern education.`,
-  `By Allah’s mercy, more than ${facts.children} children aged ${facts.ages} are in our care. We believe no child should be defined by what they have lost — they should be known for what they can become.`,
+  `For ${facts.children} orphaned and vulnerable children in Bangladesh, Hibatullah is more than an orphanage. It is the family they lost, the home they deserve, and the foundation for a brighter future.`,
+  'In a safe and nurturing environment, children are raised with the values of Islam, guided by the teachings of the Qur’an, provided with modern academic education, and cared for with the love and dignity every child deserves. Here, they develop strong Imaan, beneficial knowledge, noble character, and the skills to thrive in both Deen and Dunya.',
 ];
 
 export const founderNote = {

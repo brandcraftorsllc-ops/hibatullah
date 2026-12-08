@@ -581,7 +581,7 @@ export function AboutStory() {
             eyebrow="Our story"
             title={
               <>
-                Every orphan is an <em>Amanah</em> from Allah.
+                More than an <em>orphanage</em>
               </>
             }
           />
