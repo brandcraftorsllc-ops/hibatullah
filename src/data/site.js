@@ -113,10 +113,10 @@ export const quickGiveTrust = ['Tax-deductible', 'Secure payment', 'Receipt by e
 
 // ---------- Home ----------
 export const numbers = [
-  { value: '70+', label: 'Children in our care', note: `ages ${facts.ages}` },
-  { value: '10', label: 'Teachers and caregivers' },
-  { value: '3', label: 'Meals a day' },
-  { value: `$${facts.sponsorMonthly}`, label: 'A month sponsors one child' },
+  { value: '70+', label: `resident children, ages ${facts.ages}` },
+  { value: '10', label: 'teachers and caregivers' },
+  { value: '3', label: 'meals a day' },
+  { value: `$${facts.sponsorMonthly}`, label: 'a month sponsors one child' },
 ];
 
 export const residentialPoints = [

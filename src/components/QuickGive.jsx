@@ -1,42 +1,74 @@
 import { useEffect, useRef, useState } from 'react';
 import DonateLink from './DonateLink.jsx';
 import Icon from './Icon.jsx';
-import { quickGiveAmounts, quickGiveMessage, quickGiveTrust } from '../data/site.js';
+import Img from './Img.jsx';
+import Logo from './Logo.jsx';
+import { facts, quickGiveAmounts, quickGiveMessage, quickGiveTrust } from '../data/site.js';
 import '../styles/quick-give.css';
 
 const formatAmount = (n) => (Number.isInteger(n) ? String(n) : n.toFixed(2));
 
+const TRUST_ICONS = {
+  'Tax-deductible': 'shieldCheck',
+  'Secure payment': 'lock',
+  'Receipt by email': 'mail',
+};
+
 /**
- * Full-width Quick Give bar under the hero.
- * Row 1: heading + frequency toggle, amount pills (incl. custom), Give Now.
- * Row 2: sponsorship description + trust indicators.
- * Zeffy cannot be prefilled, so the selection only shapes the button label
- * and the announcement; the button always opens the Zeffy form.
+ * Quick Give panel under the hero: photo + donation controls.
+ * Zeffy cannot be prefilled, so the selection only shapes the button label.
  */
 export default function QuickGive() {
   const [monthly, setMonthly] = useState(true);
-  const [amount, setAmount] = useState(30);
+  const [amount, setAmount] = useState(facts.sponsorMonthly);
   const [custom, setCustom] = useState('');
   const customRef = useRef(null);
   const isCustom = amount === 'custom';
   const selectedAmount = isCustom ? Number(custom) || 0 : amount;
 
-  // Move focus to the custom amount field when "Custom" is chosen.
   useEffect(() => {
     if (isCustom) customRef.current?.focus();
   }, [isCustom]);
 
   const ctaLabel =
-    selectedAmount > 0 ? `Give $${formatAmount(selectedAmount)} ${monthly ? 'monthly' : 'now'}` : 'Give Now';
+    selectedAmount > 0
+      ? `Give $${formatAmount(selectedAmount)} ${monthly ? 'Monthly' : 'Now'}`
+      : 'Give Now';
 
   return (
     <section className="quick-give" aria-labelledby="quick-give-title">
       <div className="wrap">
-        <div className="quick-give__row">
-          <div className="quick-give__lead">
+        <div className="quick-give__panel">
+          <div className="quick-give__visual">
+            <Img
+              name="class1"
+              alt="Children learning together at Hibatullah Orphanage"
+              className="img--fill quick-give__photo"
+              sizes="(min-width: 900px) 40vw, 100vw"
+            />
+            <div className="quick-give__visual-shade" aria-hidden="true" />
+            <p className="quick-give__caption">
+              Together We Can Make A <em>Difference</em>
+            </p>
+          </div>
+
+          <div className="quick-give__form">
+            <div className="quick-give__hearts" aria-hidden="true">
+              <Icon name="heart" className="quick-give__heart quick-give__heart--a" />
+              <Icon name="heart" className="quick-give__heart quick-give__heart--b" />
+            </div>
+
+            <div className="quick-give__brand">
+              <Logo markSize={30} />
+            </div>
+
             <h2 id="quick-give-title" className="quick-give__title">
               Quick Give
             </h2>
+            <p className="quick-give__tagline">
+              Small Act. Big <span>Impact.</span>
+            </p>
+
             <div className="quick-give__toggle" role="group" aria-label="Gift frequency">
               <button type="button" aria-pressed={monthly} className={monthly ? 'is-selected' : ''} onClick={() => setMonthly(true)}>
                 Monthly
@@ -45,28 +77,30 @@ export default function QuickGive() {
                 One-time
               </button>
             </div>
-          </div>
 
-          <div className="quick-give__amounts" role="group" aria-label="Choose an amount">
-            {quickGiveAmounts.map((value) => (
+            <div className="quick-give__amounts" role="group" aria-label="Choose an amount">
+              {quickGiveAmounts.map((value) => (
+                <button
+                  type="button"
+                  key={value}
+                  aria-pressed={amount === value}
+                  className={`quick-give__chip${amount === value ? ' is-selected' : ''}`}
+                  onClick={() => setAmount(value)}
+                >
+                  ${value}
+                </button>
+              ))}
               <button
                 type="button"
-                key={value}
-                aria-pressed={amount === value}
-                className={`quick-give__chip${amount === value ? ' is-selected' : ''}`}
-                onClick={() => setAmount(value)}
+                aria-pressed={isCustom}
+                className={`quick-give__chip quick-give__chip--custom${isCustom ? ' is-selected' : ''}`}
+                onClick={() => setAmount('custom')}
               >
-                ${value}
+                <Icon name="pencil" className="i-4" />
+                Custom
               </button>
-            ))}
-            <button
-              type="button"
-              aria-pressed={isCustom}
-              className={`quick-give__chip quick-give__chip--custom${isCustom ? ' is-selected' : ''}`}
-              onClick={() => setAmount('custom')}
-            >
-              Custom
-            </button>
+            </div>
+
             {isCustom && (
               <label className="quick-give__custom">
                 <span className="sr-only">Custom gift amount in dollars</span>
@@ -83,31 +117,28 @@ export default function QuickGive() {
                 />
               </label>
             )}
+
+            <DonateLink className="quick-give__cta" aria-label={`${ctaLabel} on Zeffy, our secure donation form`}>
+              <Icon name="heart" />
+              <span>{ctaLabel}</span>
+              <Icon name="arrowRight" />
+            </DonateLink>
+
+            <ul className="quick-give__trust" aria-label="Giving assurances">
+              {quickGiveTrust.map((item, index) => (
+                <li key={item}>
+                  {index > 0 && <span className="quick-give__trust-sep" aria-hidden="true" />}
+                  <Icon name={TRUST_ICONS[item] || 'check'} className="quick-give__trust-icon" />
+                  {item}
+                </li>
+              ))}
+            </ul>
+
+            <p className="sr-only" aria-live="polite">
+              {quickGiveMessage(selectedAmount, monthly)}
+            </p>
           </div>
-
-          <DonateLink
-            className="btn btn--primary quick-give__cta"
-            aria-label={`${ctaLabel} on Zeffy, our secure donation form`}
-          >
-            {ctaLabel}
-          </DonateLink>
         </div>
-
-        <div className="quick-give__meta">
-          <p className="quick-give__description">$35 a month fully sponsors one child. $4 is one meal.</p>
-          <ul className="quick-give__trust" aria-label="Giving assurances">
-            {quickGiveTrust.map((item) => (
-              <li key={item}>
-                <Icon name="check" className="quick-give__check" />
-                {item}
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <p className="sr-only" aria-live="polite">
-          {quickGiveMessage(selectedAmount, monthly)}
-        </p>
       </div>
     </section>
   );

@@ -94,31 +94,43 @@ export function StepsSection({ eyebrow, title, steps, children, className = 'sec
    ------------------------------------------------------------------ */
 
 export function NumbersStrip() {
-  const icons = ['users', 'heartHandshake', 'utensils', 'heart'];
+  const icons = ['users', 'graduation', 'utensils', 'heart'];
   const stats = numbers.map((stat, index) => ({
     ...stat,
     icon: icons[index] || 'sparkles',
-    detail: stat.note || null,
   }));
   return (
     <section id="impact" className="impact" aria-labelledby="impact-title">
-      <Pattern className="bg-layer bg-layer--back impact__pattern" opacity={0.12} variant="star" />
+      <div className="impact__hearts" aria-hidden="true">
+        <Icon name="heart" className="impact__heart impact__heart--tl" />
+        <Icon name="heart" className="impact__heart impact__heart--tr" />
+        <Icon name="heart" className="impact__heart impact__heart--bl" />
+        <Icon name="heart" className="impact__heart impact__heart--br" />
+      </div>
       <div className="wrap">
         <header className="impact__head">
-          <p className="impact__eyebrow">Our impact, by Allah’s mercy</p>
-          <h2 id="impact-title" className="impact__title">
-            Care you can <em>measure</em>.
-          </h2>
+          <div className="impact__title-row">
+            <span className="impact__rule" aria-hidden="true" />
+            <h2 id="impact-title" className="impact__title">
+              Your Support In Action
+            </h2>
+            <span className="impact__rule" aria-hidden="true" />
+          </div>
+          <p className="impact__intro">Making A Real Difference In The Lives Of Our Children</p>
         </header>
         <ul className="impact__grid">
           {stats.map((stat, index) => (
-            <ScrollReveal as="li" key={stat.label} delay={index * 70} className="impact__item">
+            <ScrollReveal
+              as="li"
+              key={stat.label}
+              delay={index * 70}
+              className={`impact__item${index % 2 === 0 ? ' impact__item--soft' : ' impact__item--plain'}`}
+            >
               <span className="impact__icon" aria-hidden="true">
-                <Icon name={stat.icon} strokeWidth={1.7} />
+                <Icon name={stat.icon} strokeWidth={1.65} />
               </span>
               <strong className="impact__value">{stat.value}</strong>
               <span className="impact__label">{stat.label}</span>
-              {stat.detail && <span className="impact__note">{stat.detail}</span>}
             </ScrollReveal>
           ))}
         </ul>

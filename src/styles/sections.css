@@ -173,88 +173,130 @@
   .split--reverse .split__media { order: 2; }
 }
 
-/* ---------- Impact numbers (editorial proof band) ---------- */
+/* ---------- Impact numbers ("Your Support In Action") ---------- */
 .impact {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  padding-block: clamp(2.75rem, 5.5vw, 4.25rem);
+  padding-block: clamp(3rem, 6vw, 4.75rem);
   background:
-    radial-gradient(55% 80% at 8% 0%, rgb(var(--mist) / 0.55), transparent 70%),
-    linear-gradient(180deg, rgb(var(--mist) / 0.28), rgb(var(--white)));
+    radial-gradient(50% 60% at 50% 0%, rgb(var(--mist) / 0.35), transparent 70%),
+    linear-gradient(180deg, rgb(var(--white)), rgb(var(--mist) / 0.22));
 }
-.impact__pattern { color: rgb(var(--sky)); }
+.impact__hearts {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+.impact__heart {
+  position: absolute;
+  color: rgb(var(--sky) / 0.28);
+  width: clamp(4.5rem, 12vw, 8rem);
+  height: clamp(4.5rem, 12vw, 8rem);
+}
+.impact__heart--tl { top: 6%; left: 3%; transform: rotate(-18deg); }
+.impact__heart--tr { top: 4%; right: 4%; transform: rotate(16deg); width: clamp(3.5rem, 9vw, 6rem); height: clamp(3.5rem, 9vw, 6rem); }
+.impact__heart--bl { bottom: 8%; left: 8%; transform: rotate(12deg); width: clamp(3rem, 8vw, 5.5rem); height: clamp(3rem, 8vw, 5.5rem); opacity: 0.7; }
+.impact__heart--br { bottom: 10%; right: 6%; transform: rotate(-10deg); opacity: 0.75; }
 .impact__head {
-  max-width: 32rem;
-  margin-bottom: clamp(1.5rem, 3vw, 2.25rem);
-}
-.impact__eyebrow {
-  font-size: 0.8rem;
-  font-weight: 800;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: rgb(var(--blue));
-}
-.impact__title {
-  margin-top: 0.55rem;
-  font-size: clamp(1.7rem, 3.4vw, 2.35rem);
-  line-height: 1.12;
-  color: rgb(var(--navy));
-}
-.impact__title em {
-  font-family: var(--font-heading);
-  font-style: italic;
-  color: rgb(var(--blue));
-}
-.impact__grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.15rem;
-}
-.impact__item {
   position: relative;
+  z-index: 1;
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  gap: 0.35rem;
-  min-width: 0;
-  padding: 1.15rem 1.1rem 1.2rem;
-  border-radius: 4px 22px 4px 22px;
-  background: rgb(var(--white) / 0.72);
-  box-shadow: inset 0 0 0 1px rgb(var(--navy) / 0.06);
+  align-items: center;
+  text-align: center;
+  margin-bottom: clamp(1.75rem, 3.5vw, 2.5rem);
 }
+.impact__title-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.75rem, 2vw, 1.35rem);
+  width: min(100%, 52rem);
+}
+.impact__rule {
+  flex: 1 1 2rem;
+  max-width: 7rem;
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent, rgb(var(--blue) / 0.55), transparent);
+}
+.impact__title {
+  flex: 0 1 auto;
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: clamp(1.85rem, 4vw, 2.65rem);
+  font-weight: 700;
+  line-height: 1.15;
+  color: rgb(var(--navy));
+  text-wrap: balance;
+}
+.impact__intro {
+  margin-top: 0.7rem;
+  max-width: 42ch;
+  font-size: clamp(0.95rem, 1.5vw, 1.08rem);
+  font-weight: 600;
+  line-height: 1.45;
+  color: rgb(var(--blue));
+  text-wrap: balance;
+}
+.impact__grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+.impact__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.45rem;
+  min-width: 0;
+  padding: 1.45rem 1rem 1.5rem;
+  border-radius: 18px;
+  transition: transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+}
+.impact__item--soft {
+  background: rgb(var(--mist) / 0.55);
+}
+.impact__item--plain {
+  background: rgb(var(--white));
+  box-shadow: inset 0 0 0 1px rgb(var(--sky) / 0.45);
+}
+.impact__item:hover { transform: translateY(-3px); }
 .impact__icon {
   display: inline-flex;
-  color: rgb(var(--blue));
+  color: rgb(var(--navy));
   margin-bottom: 0.15rem;
 }
-.impact__icon svg { width: 1.2rem; height: 1.2rem; }
+.impact__icon svg { width: 1.75rem; height: 1.75rem; }
 .impact__value {
   font-family: var(--font-heading);
-  font-size: clamp(2.35rem, 5vw, 3.35rem);
-  font-weight: 600;
-  line-height: 0.95;
+  font-size: clamp(2.4rem, 5vw, 3.2rem);
+  font-weight: 700;
+  line-height: 1;
   color: rgb(var(--navy));
   letter-spacing: -0.02em;
 }
 .impact__label {
   max-width: 16ch;
-  font-size: 0.98rem;
-  font-weight: 700;
-  line-height: 1.3;
-  color: rgb(var(--navy) / 0.9);
-}
-.impact__note {
-  font-size: 0.86rem;
+  font-size: 0.95rem;
+  font-weight: 600;
   line-height: 1.35;
-  color: rgb(var(--text));
+  color: rgb(var(--navy) / 0.88);
 }
 @media (min-width: 900px) {
   .impact__grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 1rem;
+    gap: 1.15rem;
   }
-  .impact__item { padding: 1.35rem 1.25rem 1.4rem; min-height: 11.5rem; }
+  .impact__item { padding: 1.75rem 1.15rem 1.85rem; min-height: 13.5rem; justify-content: center; }
+  .impact__label { max-width: 14ch; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .impact__item:hover { transform: none; }
 }
 
 /* ---------- Residential home (asymmetric editorial) ---------- */
