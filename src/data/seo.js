@@ -35,6 +35,42 @@ export const pages = {
     ogDescription: `Life, learning and care at ${site.name} in ${site.locationShort}.`,
     breadcrumb: 'Our Children',
   },
+  '/education': {
+    title: `Education | ${site.locationShort} | 501(c)(3) Charity`,
+    description: `Qur’an memorization, Islamic Tarbiyah and modern education at ${site.name} in ${site.locationShort}.`,
+    ogTitle: 'Building leaders for Deen and Dunya',
+    ogDescription: `Hifz, Islamic studies and modern academics for orphaned children at ${site.name}.`,
+    breadcrumb: 'Education',
+  },
+  '/founders-message': {
+    title: `Founder’s Message | ${site.name}`,
+    description: `A message from Shahnewaz Hossain, Founder & President of ${site.fullName}.`,
+    ogTitle: 'A gift from Allah',
+    ogDescription: `Why ${site.name} was founded — and an invitation to join this mission.`,
+    breadcrumb: "Founder's Message",
+  },
+  '/trust': {
+    title: `Trust & Accountability | ${site.name}`,
+    description: `${site.name} is a U.S. 501(c)(3) public charity (EIN ${site.ein}). Give with confidence.`,
+    ogTitle: 'Give with confidence',
+    ogDescription: `Registered nonprofit status, tax-deductible giving and transparent stewardship at ${site.name}.`,
+    breadcrumb: 'Trust & Accountability',
+  },
+  '/donate': {
+    title: `Donate | ${site.locationShort} | 501(c)(3) Charity`,
+    description: `Donate to ${site.name}. $${facts.sponsorMonthly} a month sponsors one child. Tax-deductible gifts processed securely.`,
+    ogTitle: 'Be the reason a child smiles today',
+    ogDescription: `Sponsor a child for $${facts.sponsorMonthly} a month or give any amount to ${site.name}.`,
+    breadcrumb: 'Donate',
+    faqs,
+  },
+  '/contact': {
+    title: `Contact | ${site.name}`,
+    description: `Contact ${site.contactName} at ${site.name}. Call ${site.phoneDisplay} or email ${site.email}.`,
+    ogTitle: 'Contact Hibatullah Orphanage',
+    ogDescription: `Get in touch about sponsorship, volunteering or questions about ${site.name}.`,
+    breadcrumb: 'Contact',
+  },
 };
 
 export const notFound = {

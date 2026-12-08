@@ -879,6 +879,55 @@
 .story__founder { margin-top: 1.35rem; }
 .story__note { margin-top: 1.25rem; font-style: italic; }
 
+/* ---------- Founder letter page ---------- */
+.founder-letter {
+  display: grid;
+  gap: clamp(1.75rem, 4vw, 3rem);
+  align-items: start;
+}
+.founder-letter__photo {
+  width: min(100%, 22rem);
+  margin-inline: auto;
+}
+.founder-letter__headline {
+  margin: 0.55rem 0 1.15rem;
+  font-family: var(--font-heading);
+  font-size: clamp(1.55rem, 3vw, 2.15rem);
+  font-style: italic;
+  line-height: 1.25;
+  color: rgb(var(--navy));
+  text-wrap: balance;
+}
+.founder-letter__text {
+  margin-top: 0.9rem;
+  font-size: 1.02rem;
+  line-height: 1.7;
+  color: rgb(var(--navy) / 0.9);
+}
+.founder-letter__closing {
+  margin-top: 1.35rem;
+  font-family: var(--font-heading);
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: rgb(var(--blue));
+}
+.founder-letter__sign {
+  margin-top: 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  font-size: 0.98rem;
+  color: rgb(var(--navy));
+}
+.founder-letter__sign span { color: rgb(var(--text)); }
+@media (min-width: 900px) {
+  .founder-letter {
+    grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
+    align-items: center;
+  }
+  .founder-letter__photo { margin-inline: 0; width: min(100%, 24rem); }
+}
+
 /* ---------- About: mission & vision ---------- */
 .mv-grid { display: grid; gap: 1.25rem; }
 .mv-grid > li { display: flex; }

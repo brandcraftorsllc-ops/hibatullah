@@ -4,6 +4,7 @@ import {
   charityFacts,
   educationDivisions,
   facts,
+  founderMessage,
   founderNote,
   gallery,
   giveOptions,
@@ -22,6 +23,7 @@ import {
   story,
   studentProgress,
   studentVoices,
+  trustPoints,
   values,
 } from '../data/site.js';
 import DonateLink from './DonateLink.jsx';
@@ -597,6 +599,69 @@ export function AboutStory() {
             </figure>
           </ScrollReveal>
         </div>
+      </div>
+    </section>
+  );
+}
+
+/** Dedicated founder letter used on /founders-message. */
+export function FounderLetter() {
+  return (
+    <section className="sec sec--white">
+      <div className="wrap founder-letter">
+        <ScrollReveal className="founder-letter__media">
+          <figure className="photo-frame photo-frame--arch founder-letter__photo">
+            <Img
+              name="hands"
+              alt="A teacher with students at Hibatullah Orphanage"
+              className="img--fill"
+              sizes="(min-width: 900px) 28vw, 80vw"
+            />
+          </figure>
+        </ScrollReveal>
+        <ScrollReveal delay={80} className="founder-letter__body">
+          <p className="sh__eyebrow sh__eyebrow--start">Founder’s message</p>
+          <h2 className="founder-letter__headline">“{founderMessage.headline}”</h2>
+          {founderMessage.paragraphs.map((paragraph) => (
+            <p key={paragraph.slice(0, 32)} className="founder-letter__text">
+              {paragraph}
+            </p>
+          ))}
+          <p className="founder-letter__closing">{founderMessage.closing}</p>
+          <p className="founder-letter__sign">
+            <strong>{founderMessage.name}</strong>
+            <span>{founderMessage.role}</span>
+          </p>
+        </ScrollReveal>
+      </div>
+    </section>
+  );
+}
+
+export function TrustPoints() {
+  return (
+    <section className="sec sec--white">
+      <div className="wrap">
+        <SectionHead
+          eyebrow="Give with confidence"
+          title={
+            <>
+              Trust and <em>accountability</em>.
+            </>
+          }
+          intro={`${site.fullName} is a registered 501(c)(3) nonprofit supporting orphaned children in Bangladesh.`}
+        />
+        <ul className="cover-grid">
+          {trustPoints.map((item, index) => (
+            <ScrollReveal as="li" key={item.title} delay={index * 70} className="cover-card">
+              <span className="icon-badge icon-badge--lg" aria-hidden="true">
+                <Icon name={item.icon} strokeWidth={1.6} />
+              </span>
+              <h3 className="cover-card__title">{item.title}</h3>
+              <p className="cover-card__line">{item.line}</p>
+            </ScrollReveal>
+          ))}
+        </ul>
       </div>
     </section>
   );

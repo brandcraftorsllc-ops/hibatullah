@@ -8,7 +8,16 @@ import { ToastProvider } from './context/ToastContext.jsx';
 const About = lazy(() => import('./pages/About.jsx'));
 const SponsorAnOrphan = lazy(() => import('./pages/SponsorAnOrphan.jsx'));
 const OurChildren = lazy(() => import('./pages/OurChildren.jsx'));
+const Education = lazy(() => import('./pages/Education.jsx'));
+const FoundersMessage = lazy(() => import('./pages/FoundersMessage.jsx'));
+const Trust = lazy(() => import('./pages/Trust.jsx'));
+const Donate = lazy(() => import('./pages/Donate.jsx'));
+const Contact = lazy(() => import('./pages/Contact.jsx'));
 const NotFound = lazy(() => import('./pages/NotFound.jsx'));
+
+function LazyPage({ children }) {
+  return <Suspense fallback={<div className="page-fallback" />}>{children}</Suspense>;
+}
 
 export default function App() {
   return (
@@ -16,40 +25,16 @@ export default function App() {
       <Routes>
         <Route element={<SiteLayout />}>
           <Route index element={<Home />} />
-          <Route
-            path="about"
-            element={
-              <Suspense fallback={<div className="page-fallback" />}>
-                <About />
-              </Suspense>
-            }
-          />
-          <Route
-            path="sponsor-an-orphan"
-            element={
-              <Suspense fallback={<div className="page-fallback" />}>
-                <SponsorAnOrphan />
-              </Suspense>
-            }
-          />
-          <Route
-            path="our-children"
-            element={
-              <Suspense fallback={<div className="page-fallback" />}>
-                <OurChildren />
-              </Suspense>
-            }
-          />
+          <Route path="about" element={<LazyPage><About /></LazyPage>} />
+          <Route path="sponsor-an-orphan" element={<LazyPage><SponsorAnOrphan /></LazyPage>} />
+          <Route path="our-children" element={<LazyPage><OurChildren /></LazyPage>} />
+          <Route path="education" element={<LazyPage><Education /></LazyPage>} />
+          <Route path="founders-message" element={<LazyPage><FoundersMessage /></LazyPage>} />
+          <Route path="trust" element={<LazyPage><Trust /></LazyPage>} />
+          <Route path="donate" element={<LazyPage><Donate /></LazyPage>} />
+          <Route path="contact" element={<LazyPage><Contact /></LazyPage>} />
         </Route>
-        {/* Like the reference, the 404 screen renders without the site chrome. */}
-        <Route
-          path="*"
-          element={
-            <Suspense fallback={<div className="page-fallback" />}>
-              <NotFound />
-            </Suspense>
-          }
-        />
+        <Route path="*" element={<LazyPage><NotFound /></LazyPage>} />
       </Routes>
     </ToastProvider>
   );

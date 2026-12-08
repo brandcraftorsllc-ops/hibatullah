@@ -44,28 +44,28 @@ export const nav = [
   { label: 'Home', to: '/' },
   { label: 'About Us', to: '/about' },
   { label: 'Our Children', to: '/our-children' },
-  { label: 'Education', to: '/', hash: 'education' },
+  { label: 'Education', to: '/education' },
   { label: 'Sponsor a Child', to: '/sponsor-an-orphan' },
-  { label: "Founder's Message", to: '/about', hash: 'founder' },
-  { label: 'Trust & Accountability', to: '/', hash: 'trust' },
-  { label: 'Donate', donate: true },
-  { label: 'Contact', to: '/', hash: 'contact' },
+  { label: "Founder's Message", to: '/founders-message' },
+  { label: 'Trust & Accountability', to: '/trust' },
+  { label: 'Donate', to: '/donate' },
+  { label: 'Contact', to: '/contact' },
 ];
 export const navPrimary = nav.slice(0, 5);
 export const navMore = nav.slice(5);
 
 export const footerGive = [
-  { label: 'Donate', zeffy: true },
-  { label: 'Sponsor an Orphan', to: '/sponsor-an-orphan' },
-  { label: 'Feed a child', zeffy: true },
-  { label: 'Ways to Give', to: '/', hash: 'give' },
+  { label: 'Donate', to: '/donate' },
+  { label: 'Sponsor a Child', to: '/sponsor-an-orphan' },
+  { label: 'Ways to Give', to: '/donate' },
+  { label: 'Contact', to: '/contact' },
 ];
 export const footerAbout = [
-  { label: 'About us', to: '/about' },
+  { label: 'About Us', to: '/about' },
   { label: 'Our Children', to: '/our-children' },
-  { label: 'Our Impact', to: '/', hash: 'impact' },
-  { label: 'Life at Hibatullah', to: '/', hash: 'life' },
-  { label: 'Volunteer', to: '/', hash: 'contact' },
+  { label: 'Education', to: '/education' },
+  { label: "Founder's Message", to: '/founders-message' },
+  { label: 'Trust & Accountability', to: '/trust' },
 ];
 export const socials = [
   { label: 'Facebook', href: 'https://www.facebook.com/', icon: 'facebook' },
@@ -295,6 +295,25 @@ export const founderNote = {
   name: 'Shahnewaz Hossain',
   role: 'Founder & President',
 };
+
+export const founderMessage = {
+  headline: 'Every child deserves the opportunity to learn, believe, and thrive.',
+  paragraphs: [
+    'Having lived, studied, and worked internationally, I have witnessed both opportunity and hardship. Yet whenever I returned to my homeland, one reality continued to weigh heavily on my heart: children growing up without the love, protection, and opportunities every child deserves.',
+    'This conviction led to the establishment of Hibatullah Orphanage & Markajul Ulum Islamia Madrasa. Today, by the mercy of Allah, we provide care, education, and guidance to more than 70 orphaned and vulnerable children between the ages of 5 and 16.',
+    'The name “Hibatullah” means “Gift from Allah.” We view every child entrusted to our care as exactly that — a precious gift and an Amanah. I invite you to join us in this mission.',
+  ],
+  closing: 'Jazakum Allahu Khairan.',
+  name: 'Shahnewaz Hossain',
+  role: 'Founder & President',
+};
+
+export const trustPoints = [
+  { icon: 'badgeCheck', title: 'Registered U.S. nonprofit', line: `501(c)(3) public charity in Illinois, EIN ${site.ein}.` },
+  { icon: 'receipt', title: 'Tax-deductible donations', line: 'Contributions are deductible to the extent allowed by law.' },
+  { icon: 'shieldCheck', title: 'Transparent stewardship', line: 'Gifts are used for the children in our care with accountability.' },
+  { icon: 'heartHandshake', title: 'Direct impact', line: 'Boarding, meals, Qur’an and modern education in Cumilla.' },
+];
 
 export const missionVision = [
   {
