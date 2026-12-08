@@ -1,5 +1,5 @@
 import usePresence from '../hooks/usePresence.js';
-import AppLink from './AppLink.jsx';
+import NavItem from './NavItem.jsx';
 import DonateLink from './DonateLink.jsx';
 import Icon from './Icon.jsx';
 import { nav, site } from '../data/site.js';
@@ -13,9 +13,7 @@ export default function MobileMenu({ open, onNavigate }) {
       <div className="wrap">
         <div className="mobile-menu__panel">
           {nav.map((item) => (
-            <AppLink key={item.label} to={item.to} hash={item.hash} onClick={onNavigate} className="mobile-menu__link">
-              {item.label}
-            </AppLink>
+            <NavItem key={item.label} item={item} onClick={onNavigate} className="mobile-menu__link" />
           ))}
           <div className="mobile-menu__actions">
             <DonateLink className="btn btn--primary">Donate Now</DonateLink>

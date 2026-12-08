@@ -208,7 +208,7 @@ export function ProgressStrip({ className = 'sec--white' }) {
 /** Education: five divisions shown as numbered pillar cards. */
 export function EducationSection() {
   return (
-    <section className="edu" aria-labelledby="edu-title">
+    <section id="education" className="edu section--anchor" aria-labelledby="edu-title">
       <Pattern className="bg-layer bg-layer--back edu__pattern" opacity={0.18} variant="lattice" />
       <div className="wrap">
         <header className="edu__head">
@@ -366,7 +366,7 @@ export function GivingSteps() {
 
 export function RegisteredCharity({ className = 'sec--white' }) {
   return (
-    <section className={`sec ${className}`}>
+    <section id="trust" className={`sec ${className} section--anchor`}>
       <Pattern className="bg-layer bg-layer--back" opacity={0.14} variant="lattice" />
       <div className="wrap">
         <ScrollReveal className="trust-panel">
@@ -554,7 +554,7 @@ export function GetInvolved() {
 
 export function AboutStory() {
   return (
-    <section className="sec sec--white">
+    <section id="founder" className="sec sec--white section--anchor">
       <div className="wrap split">
         <ScrollReveal className="split__media">
           <figure className="photo-frame photo-frame--arch">

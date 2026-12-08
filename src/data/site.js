@@ -39,14 +39,20 @@ export const tickerItems = [
   { text: 'So as for the orphan, do not oppress him.', source: 'Quran 93:9' },
 ];
 
+// Full site menu. Desktop shows the first 5; the rest open under the ⋯ menu.
 export const nav = [
-  { label: 'About', to: '/about' },
-  { label: 'Sponsor an Orphan', to: '/sponsor-an-orphan' },
+  { label: 'Home', to: '/' },
+  { label: 'About Us', to: '/about' },
   { label: 'Our Children', to: '/our-children' },
-  { label: 'Ways to Give', to: '/', hash: 'give' },
-  { label: 'Our Impact', to: '/', hash: 'impact' },
+  { label: 'Education', to: '/', hash: 'education' },
+  { label: 'Sponsor a Child', to: '/sponsor-an-orphan' },
+  { label: "Founder's Message", to: '/about', hash: 'founder' },
+  { label: 'Trust & Accountability', to: '/', hash: 'trust' },
+  { label: 'Donate', donate: true },
   { label: 'Contact', to: '/', hash: 'contact' },
 ];
+export const navPrimary = nav.slice(0, 5);
+export const navMore = nav.slice(5);
 
 export const footerGive = [
   { label: 'Donate', zeffy: true },

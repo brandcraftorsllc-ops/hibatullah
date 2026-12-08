@@ -50,6 +50,7 @@ const nodes = {
   mathGrid: [['rect', { x: 3, y: 3, width: 8, height: 8, rx: 1.5 }], ['rect', { x: 13, y: 3, width: 8, height: 8, rx: 1.5 }], ['rect', { x: 3, y: 13, width: 8, height: 8, rx: 1.5 }], ['rect', { x: 13, y: 13, width: 8, height: 8, rx: 1.5 }], ['path', { d: 'M7 5.5v3M5.5 7h3' }], ['path', { d: 'M15.5 7h3' }], ['path', { d: 'm5.8 15.8 2.4 2.4M8.2 15.8l-2.4 2.4' }], ['path', { d: 'M15.5 17h3M17 15.2h.01M17 18.8h.01' }]],
   laptop: [['path', { d: 'M20 16V7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9m16 0H4m16 0 1.28 2.55a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45L4 16' }]],
   fileText: [['path', { d: 'M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z' }], ['path', { d: 'M14 2v4a2 2 0 0 0 2 2h4' }], ['path', { d: 'M10 9H8' }], ['path', { d: 'M16 13H8' }], ['path', { d: 'M16 17H8' }]],
+  moreHorizontal: [['circle', { cx: 12, cy: 12, r: 1 }], ['circle', { cx: 19, cy: 12, r: 1 }], ['circle', { cx: 5, cy: 12, r: 1 }]],
 };
 
 export default function Icon({ name, className, strokeWidth = 2, ...rest }) {
