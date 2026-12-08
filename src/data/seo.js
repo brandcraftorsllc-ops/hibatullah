@@ -1,38 +1,38 @@
 // Route metadata shared by the runtime SEO component and the prerender script.
-import { site, faqs } from './site.js';
+import { site, facts, faqs } from './site.js';
 
 export const OG_IMAGE = '/icons/og-image.jpg';
 
-const description = `Hibatullah Orphanage is a 501(c)(3) public charity caring for orphaned children in ${site.location}.`;
+const description = `${site.name} is a 501(c)(3) public charity caring for orphaned children in ${site.locationShort}.`;
 
 export const pages = {
   '/': {
-    title: 'Hibatullah Orphanage | Cumilla, Bangladesh | 501(c)(3) Charity',
-    description: `${description} Sponsor a child for $30 a month or give a one-time gift.`,
-    ogTitle: 'Every child is a gift. Help us give them a home.',
+    title: `${site.name} | ${site.locationShort} | 501(c)(3) Charity`,
+    description: `${description} Sponsor a child for $${facts.sponsorMonthly} a month or give a one-time gift.`,
+    ogTitle: 'A child is waiting for someone like you.',
     ogDescription: `${description} Donations are tax-deductible to the extent allowed by law.`,
     faqs,
   },
   '/about': {
-    title: 'About Hibatullah Orphanage | Cumilla, Bangladesh | 501(c)(3)',
-    description: `Learn about Hibatullah Orphanage, a 501(c)(3) public charity and fully residential home in ${site.location}.`,
-    ogTitle: 'About Hibatullah Orphanage',
-    ogDescription: `Our story, mission, values and daily life in ${site.location}.`,
+    title: `About ${site.name} | ${site.locationShort} | 501(c)(3)`,
+    description: `Learn about ${site.fullName}, a 501(c)(3) public charity caring for orphans in ${site.location}.`,
+    ogTitle: `About ${site.name}`,
+    ogDescription: `Our story, mission, values and daily life in ${site.locationShort}.`,
     breadcrumb: 'About',
   },
   '/sponsor-an-orphan': {
-    title: 'Sponsor an Orphan | Cumilla, Bangladesh | 501(c)(3) Charity',
-    description: `Sponsor a child for $30 a month at Hibatullah Orphanage in ${site.location}, a 501(c)(3) public charity (EIN ${site.ein}).`,
-    ogTitle: 'Sponsor a child for $30 a month',
-    ogDescription: `Help provide boarding, meals and education at Hibatullah Orphanage in ${site.location}.`,
+    title: `Sponsor an Orphan | ${site.locationShort} | 501(c)(3) Charity`,
+    description: `Sponsor a child for $${facts.sponsorMonthly} a month at ${site.name} in ${site.locationShort}, a 501(c)(3) public charity (EIN ${site.ein}).`,
+    ogTitle: `Sponsor a child for $${facts.sponsorMonthly} a month`,
+    ogDescription: `Help provide boarding, meals and education at ${site.name} in ${site.locationShort}.`,
     breadcrumb: 'Sponsor an Orphan',
     faqs,
   },
   '/our-children': {
-    title: 'Our Children | Cumilla, Bangladesh | 501(c)(3) Charity',
-    description: `Meet the 70 resident children at Hibatullah Orphanage in ${site.location}, a 501(c)(3) public charity.`,
+    title: `Our Children | ${site.locationShort} | 501(c)(3) Charity`,
+    description: `Meet the ${facts.children}+ resident children at ${site.name} in ${site.locationShort}, a 501(c)(3) public charity.`,
     ogTitle: 'Meet our children',
-    ogDescription: `Life, learning and care at Hibatullah Orphanage in ${site.location}.`,
+    ogDescription: `Life, learning and care at ${site.name} in ${site.locationShort}.`,
     breadcrumb: 'Our Children',
   },
 };

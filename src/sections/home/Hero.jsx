@@ -32,13 +32,12 @@ export default function Hero() {
     >
       <div className="hero__overlay" aria-hidden="true" />
       <div className="wrap hero__content">
-        <p className="hero__salam">Assalamu Alaikum</p>
         <h1 className="hero__title h-display">
-          Every child is <em>a gift.</em> Help us give them a home.
+          A child is waiting for <em>someone like you.</em>
         </h1>
         <p className="hero__lead">
-          A fully residential home in {site.location} where {facts.children} orphaned children live, learn the
-          Quran, and are fed three meals a day.
+          At Hibatullah in {site.locationShort}, {facts.children}+ orphaned and destitute children find a safe home,
+          Qur’an memorization, Tarbiyah, and modern education — for ${facts.sponsorMonthly} a month.
         </p>
         <div className="hero__actions">
           <DonateLink className="btn btn--primary">
@@ -46,7 +45,7 @@ export default function Hero() {
             Donate Now
           </DonateLink>
           <Link to="/sponsor-an-orphan" className="btn btn--secondary">
-            Sponsor an Orphan
+            Sponsor a Child
           </Link>
         </div>
         {SHOW_CONFIRMED_OPTIONAL_GIVING && <DonateLink className="text-link hero__zakat">Give Zakat</DonateLink>}

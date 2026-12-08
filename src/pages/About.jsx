@@ -17,14 +17,13 @@ export default function About() {
     <>
       <Seo path="/about" />
       <PageHero
-        welcome
         eyebrow="About us"
         title={
           <>
-            About <em>Hibatullah Orphanage</em>
+            About <em>Hibatullah</em>
           </>
         }
-        lead={`A fully residential home for orphaned children in Cumilla, Bangladesh.`}
+        lead="Caring for orphaned and destitute children in rural Bangladesh — with Qur’an, Tarbiyah and modern education."
         image="hands"
         imageAlt="A teacher at the blackboard with students in class"
       />

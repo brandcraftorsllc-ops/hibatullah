@@ -4,12 +4,14 @@ import {
   charityFacts,
   educationDivisions,
   facts,
+  founderNote,
   gallery,
   giveOptions,
   givingSteps,
   meals,
   missionVision,
   neighborVoices,
+  numbers,
   residentialLife,
   residentialPoints,
   securityItems,
@@ -17,6 +19,7 @@ import {
   sponsorCovers,
   sponsorHadith,
   sponsorPlans,
+  story,
   studentProgress,
   studentVoices,
   values,
@@ -91,24 +94,31 @@ export function StepsSection({ eyebrow, title, steps, children, className = 'sec
    ------------------------------------------------------------------ */
 
 export function NumbersStrip() {
-  const stats = [
-    { value: facts.children, label: `resident children, ages ${facts.ages}`, icon: 'users' },
-    { value: facts.staff, label: 'teachers and caregivers', icon: 'heartHandshake' },
-    { value: facts.mealsPerDay, label: 'meals a day', icon: 'utensils' },
-    { value: `$${facts.sponsorMonthly}`, label: 'a month sponsors one child', icon: 'heart' },
-  ];
+  const icons = ['users', 'heartHandshake', 'utensils', 'heart'];
+  const stats = numbers.map((stat, index) => ({
+    ...stat,
+    icon: icons[index] || 'sparkles',
+    detail: stat.note || null,
+  }));
   return (
     <section id="impact" className="impact" aria-labelledby="impact-title">
-      <h2 id="impact-title" className="sr-only">Our impact</h2>
+      <Pattern className="bg-layer bg-layer--back impact__pattern" opacity={0.12} variant="star" />
       <div className="wrap">
+        <header className="impact__head">
+          <p className="impact__eyebrow">Our impact, by Allah’s mercy</p>
+          <h2 id="impact-title" className="impact__title">
+            Care you can <em>measure</em>.
+          </h2>
+        </header>
         <ul className="impact__grid">
           {stats.map((stat, index) => (
-            <ScrollReveal as="li" key={stat.label} delay={index * 80} className="impact__item">
+            <ScrollReveal as="li" key={stat.label} delay={index * 70} className="impact__item">
               <span className="impact__icon" aria-hidden="true">
                 <Icon name={stat.icon} strokeWidth={1.7} />
               </span>
               <strong className="impact__value">{stat.value}</strong>
               <span className="impact__label">{stat.label}</span>
+              {stat.detail && <span className="impact__note">{stat.detail}</span>}
             </ScrollReveal>
           ))}
         </ul>
@@ -119,33 +129,39 @@ export function NumbersStrip() {
 
 export function ResidentialSection() {
   return (
-    <section className="sec sec--white">
-      <div className="wrap split">
-        <ScrollReveal className="split__media">
-          <figure className="photo-frame photo-frame--arch">
-            <Img name="dorm" alt="Students learning together in the classroom at Hibatullah Orphanage" className="img--fill" sizes="(min-width: 900px) 44vw, 100vw" />
+    <section className="reside" aria-labelledby="reside-title">
+      <div className="wrap reside__grid">
+        <ScrollReveal className="reside__media">
+          <figure className="reside__photo">
+            <Img
+              name="class1"
+              alt="Students learning together in the classroom at Hibatullah Orphanage"
+              className="img--fill"
+              sizes="(min-width: 900px) 46vw, 100vw"
+            />
           </figure>
+          <p className="reside__caption">
+            <Icon name="mapPin" className="i-4" />
+            {site.locationShort}
+          </p>
         </ScrollReveal>
-        <div className="split__body">
-          <SectionHead
-            align="start"
-            eyebrow="A fully residential home"
-            title={
-              <>
-                A place to live, learn and <em>grow together</em>.
-              </>
-            }
-            intro={`In ${site.location}, children have a home, caring adults nearby and a place to learn.`}
-          />
-          <ul className="feature-grid">
+        <div className="reside__body">
+          <p className="reside__eyebrow">A fully residential home</p>
+          <h2 id="reside-title" className="reside__title">
+            A place to live, learn and <em>grow together</em>.
+          </h2>
+          <p className="reside__intro">
+            Orphaned and destitute children find a home, meals, Qur’an and modern education — under one roof.
+          </p>
+          <ul className="reside__list">
             {residentialPoints.map((point, index) => (
-              <ScrollReveal as="li" key={point.title} delay={index * 80} className="feature">
-                <span className="icon-badge" aria-hidden="true">
+              <ScrollReveal as="li" key={point.title} delay={index * 70} className="reside__item">
+                <span className="reside__icon" aria-hidden="true">
                   <Icon name={point.icon} strokeWidth={1.7} />
                 </span>
                 <div>
-                  <h3 className="feature__title">{point.title}</h3>
-                  <p className="feature__line">{point.line}</p>
+                  <h3 className="reside__item-title">{point.title}</h3>
+                  <p className="reside__item-line">{point.line}</p>
                 </div>
               </ScrollReveal>
             ))}
@@ -391,7 +407,7 @@ export function LifeGallery() {
           <h2 id="life-title" className="life__title">
             Everyday moments, shared with <em>care</em>.
           </h2>
-          <p className="life__intro">These existing site photos are placeholders until current, consent-cleared photos are provided.</p>
+          <p className="life__intro">Real moments from the classrooms and home in {site.locationShort}.</p>
         </header>
         <ul className="life__grid">
           {gallery.map((item) => (
@@ -411,7 +427,7 @@ export function LifeGallery() {
         </ul>
         <div className="life__cta">
           <DonateLink className="btn btn--primary life__cta-btn">
-            Sponsor a child for $30 a month
+            Sponsor a child for ${facts.sponsorMonthly} a month
             <Icon name="arrowRight" />
           </DonateLink>
         </div>
@@ -551,15 +567,22 @@ export function AboutStory() {
             eyebrow="Our story"
             title={
               <>
-                A home where children can <em>grow</em>.
+                Every orphan is an <em>Amanah</em> from Allah.
               </>
             }
           />
           <ScrollReveal className="story">
-            <p className="story__lead">
-              Hibatullah Orphanage is a fully residential madrasa in Cumilla, Bangladesh. It is a place for children to live, learn, share meals and grow up together.
-            </p>
-            <p className="note story__note">This warm introduction is a placeholder for the client’s founding story.</p>
+            {story.map((paragraph, index) => (
+              <p key={paragraph.slice(0, 24)} className={index === 0 ? 'story__lead' : undefined}>
+                {paragraph}
+              </p>
+            ))}
+            <figure className="quote quote--light story__founder">
+              <blockquote className="quote__text">“{founderNote.quote}”</blockquote>
+              <figcaption className="quote__source">
+                {founderNote.name}, {founderNote.role}
+              </figcaption>
+            </figure>
           </ScrollReveal>
         </div>
       </div>
@@ -755,7 +778,7 @@ export function SponsorCovers() {
     <section className="sec sec--white">
       <div className="wrap">
         <SectionHead
-          eyebrow="What your $30 covers"
+          eyebrow={`What your $${facts.sponsorMonthly} covers`}
           title={
             <>
               One monthly gift. A child's home, meals and <em>education</em>.
@@ -778,7 +801,7 @@ export function SponsorCovers() {
   );
 }
 
-const PLAN_CTA = { one: 'Sponsor a child', meals: 'Give for meals' };
+const PLAN_CTA = { one: 'Sponsor a child', three: 'Sponsor three' };
 
 export function SponsorPlans() {
   return (
@@ -839,13 +862,12 @@ export function TrustRow({ items }) {
    ------------------------------------------------------------------ */
 
 /** Inner-page hero (About, Sponsor, Our Children). Put the accent in <em> inside `title`. */
-export function PageHero({ eyebrow, title, lead, image, imageAlt, children, welcome = false }) {
+export function PageHero({ eyebrow, title, lead, image, imageAlt, children }) {
   return (
     <section className="page-hero">
       <Pattern className="bg-layer bg-layer--back" opacity={0.16} variant="star" />
       <div className="wrap page-hero__grid">
         <div className="page-hero__copy">
-          {welcome && <p className="page-hero__salam">Assalamu Alaikum</p>}
           <p className="sh__eyebrow sh__eyebrow--start">{eyebrow}</p>
           <h1 className="page-hero__title">{title}</h1>
           <p className="page-hero__lead">{lead}</p>
@@ -881,7 +903,7 @@ export function ClosingBand({
       <div className="wrap closing__inner">
         <ScrollReveal>
           <h2 className="closing__title">{title}</h2>
-          <p className="closing__text">Help care for children at Hibatullah Orphanage in {site.location}.</p>
+          <p className="closing__text">Help care for children at {site.name} in {site.locationShort}.</p>
           <div className="closing__actions">
             <DonateLink className="btn btn--light">
               <Icon name="heart" />

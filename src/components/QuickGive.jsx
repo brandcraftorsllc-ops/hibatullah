@@ -94,7 +94,7 @@ export default function QuickGive() {
         </div>
 
         <div className="quick-give__meta">
-          <p className="quick-give__description">$30 a month fully sponsors one child. $4 is one meal.</p>
+          <p className="quick-give__description">$35 a month fully sponsors one child. $4 is one meal.</p>
           <ul className="quick-give__trust" aria-label="Giving assurances">
             {quickGiveTrust.map((item) => (
               <li key={item}>

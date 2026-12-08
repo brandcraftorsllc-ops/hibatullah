@@ -1,16 +1,18 @@
-// All editable site content. Use only facts confirmed by the client.
-// Do not add statistics, quotes or claims that have not been confirmed.
+// All editable site content. Sourced from the client brief (HIBATULLAH ORPHANAGE-v2).
+// Keep copy short; do not invent unconfirmed claims.
 
 export const site = {
   name: 'Hibatullah Orphanage',
-  tagline: 'Every child is a gift.',
+  fullName: 'Hibatullah Orphanage & Markajul Ulum Islamia Madrasa',
+  tagline: 'Serving Orphans. Preserving Faith. Building Futures.',
   contactName: 'Shahnewaz Hossain',
   phoneDisplay: '(312) 622-0383',
   phoneHref: 'tel:+13126220383',
   phoneE164: '+13126220383',
   email: 'shahnewazh6@gmail.com',
   emailHref: 'mailto:shahnewazh6@gmail.com',
-  location: 'Cumilla, Bangladesh',
+  location: 'Fenua, Barura, Cumilla, Bangladesh',
+  locationShort: 'Cumilla, Bangladesh',
   usBase: 'Evanston, Illinois',
   ein: '41-3708137',
   status: '501(c)(3) public charity',
@@ -24,7 +26,7 @@ export const facts = {
   ages: '5 to 16',
   staff: 10,
   mealsPerDay: 3,
-  sponsorMonthly: 30,
+  sponsorMonthly: 35,
   mealsMonthly: 22,
   mealPrice: 4,
 };
@@ -77,7 +79,7 @@ export const legal = {
   policy: {
     title: 'Donation Policy',
     body: [
-      `Hibatullah Orphanage is a U.S. ${site.status} (EIN ${site.ein}). Donations are tax-deductible to the extent allowed by law.`,
+      `${site.name} is a U.S. ${site.status} (EIN ${site.ein}). Donations are tax-deductible to the extent allowed by law.`,
       'Gifts are processed securely on Zeffy, which emails you a receipt. Zeffy charges nonprofits no platform fees.',
       'Monthly gifts can be paused or cancelled at any time.',
       `Your gifts care for the ${facts.children} children who live at our home in ${site.location}: their boarding, meals and education.`,
@@ -86,14 +88,15 @@ export const legal = {
 };
 
 // ---------- Quick Give ----------
-export const quickGiveAmounts = [4, 22, 30, 60, 120];
+export const quickGiveAmounts = [4, 22, 35, 70, 105];
 /** Message shown for the selected amount. Only statements derived from confirmed prices. */
 export function quickGiveMessage(amount, monthly) {
   switch (amount) {
     case 4: return '$4 is one meal.';
     case 22:
       return monthly ? "$22 a month covers one child's meals." : "$22 gift selected.";
-    case 30: return monthly ? '$30 a month fully sponsors one child.' : '$30 gift selected.';
+    case 35: return monthly ? '$35 a month fully sponsors one child.' : '$35 gift selected.';
+    case 105: return monthly ? '$105 a month sponsors three children.' : '$105 gift selected.';
     default:
       return amount > 0
         ? `$${amount}${monthly ? ' a month' : ''} gift selected.`
@@ -104,41 +107,41 @@ export const quickGiveTrust = ['Tax-deductible', 'Secure payment', 'Receipt by e
 
 // ---------- Home ----------
 export const numbers = [
-  { value: '70', label: 'Resident children', note: 'ages 5 to 16' },
+  { value: '70+', label: 'Children in our care', note: `ages ${facts.ages}` },
   { value: '10', label: 'Teachers and caregivers' },
   { value: '3', label: 'Meals a day' },
-  { value: '$30', label: 'A month sponsors one child' },
+  { value: `$${facts.sponsorMonthly}`, label: 'A month sponsors one child' },
 ];
 
 export const residentialPoints = [
   {
     icon: 'shieldCheck',
-    title: 'Safe, day and night',
-    line: 'Cameras inside and outside, and adults nearby around the clock.',
+    title: 'Safe home',
+    line: 'Shelter and adults nearby for orphaned and destitute children.',
   },
   {
     icon: 'book',
-    title: 'Islamic learning',
-    line: 'Hifz, Nazera and Noorani classes alongside general school subjects.',
+    title: 'Qur’an & Tarbiyah',
+    line: 'Hifz and authentic Tarbiyah according to the Sunnah of Rasulullah ﷺ.',
   },
   {
     icon: 'utensils',
-    title: 'Three meals a day',
-    line: 'Every child eats three meals a day, every day.',
+    title: 'Nutritious meals',
+    line: 'Every child is fed three meals a day.',
   },
   {
-    icon: 'heartHandshake',
-    title: 'Growing up together',
-    line: '70 children aged 5 to 16 live and learn together with 10 teachers and caregivers.',
+    icon: 'graduation',
+    title: 'Deen and Dunya',
+    line: 'Islamic learning with modern education for both worlds.',
   },
 ];
 
 export const educationDivisions = [
-  { name: 'Hifz', line: 'Memorizing the Quran.', icon: 'quranStand' },
-  { name: 'Nazera', line: 'Reading the Quran.', icon: 'bookOpenText' },
-  { name: 'Noorani', line: 'The first steps in reading.', icon: 'bookLetter' },
-  { name: 'General subjects', line: 'Bangla, English and mathematics.', icon: 'mathGrid' },
-  { name: 'Computer', line: 'Computer classes.', icon: 'laptop' },
+  { name: 'Hifz', line: 'Full Qur’an memorization.', icon: 'quranStand' },
+  { name: 'Islamic studies', line: 'Scholarship, Arabic and Tarbiyah.', icon: 'bookOpenText' },
+  { name: 'English', line: 'Language for school and beyond.', icon: 'bookLetter' },
+  { name: 'Math & science', line: 'Core academics for future careers.', icon: 'mathGrid' },
+  { name: 'Technology', line: 'Computer and modern skills.', icon: 'laptop' },
 ];
 
 export const meals = [
@@ -159,9 +162,9 @@ export const giveOptions = [
   {
     id: 'sponsor',
     title: 'Sponsor a child',
-    price: '$30',
+    price: `$${facts.sponsorMonthly}`,
     per: 'a month',
-    line: 'Fully covers one child: education, full boarding and three meals a day.',
+    line: 'Accommodation, food, education, healthcare, Islamic upbringing and hope for one child.',
     image: 'writing',
     alt: 'Boys practicing writing on slates during class at Hibatullah',
     cta: 'Sponsor a child',
@@ -179,9 +182,9 @@ export const giveOptions = [
   {
     id: 'once',
     title: 'Give once',
-    price: '$4 to $120',
+    price: '$4 to $105',
     per: 'or any amount',
-    line: 'Choose $4, $30, $60, $120 or your own amount.',
+    line: 'Choose $4, $35, $70, $105 or your own amount.',
     image: 'quran',
     alt: 'Children reading the Quran on wooden book stands',
     cta: 'Give once',
@@ -192,7 +195,7 @@ export const giveOptions = [
     title: 'Zakat',
     price: '',
     per: '',
-    line: 'Give your Zakat to the orphans in our care.',
+    line: 'Zakat-eligible support for the orphans in our care.',
     image: 'hands',
     alt: 'A teacher at the blackboard with students in class',
     cta: 'Give Zakat',
@@ -211,9 +214,9 @@ export const giveOptions = [
 ];
 
 export const givingSteps = [
-  { title: 'Pick an amount', line: '$30 a month sponsors a child, $22 feeds one, or give any amount once.' },
+  { title: 'Pick an amount', line: `$${facts.sponsorMonthly} a month sponsors a child, $22 feeds one, or give any amount once.` },
   { title: 'Give securely on Zeffy', line: 'Pay by card, ACH, Apple Pay or Google Pay. Zeffy emails your receipt.' },
-  { title: 'Your gift reaches the children', line: `It cares for the ${facts.children} children living at our home in ${site.location}.` },
+  { title: 'Your gift reaches the children', line: `It cares for the ${facts.children} children living at our home in ${site.locationShort}.` },
 ];
 
 export const charityFacts = [
@@ -222,13 +225,12 @@ export const charityFacts = [
   { label: 'Incorporated', value: `Illinois on ${site.incorporated}` },
   { label: 'IRS determination', value: site.irsDetermination },
   { label: 'Home', value: site.location },
-  { label: 'In our care', value: `${facts.children} resident children, ${facts.staff} staff` },
+  { label: 'In our care', value: `${facts.children}+ orphaned and vulnerable children, ages ${facts.ages}` },
 ];
 
 export const gallery = [
-  // `focus` = CSS object-position used when the photo is cropped to the gallery's 16:10 tiles.
   { image: 'writing', alt: 'Boys writing on slates at low wooden desks', caption: 'Morning lessons', focus: '50% 45%' },
-  { image: 'quran', alt: 'Children reading the Quran on wooden book stands', caption: 'Quran class', focus: '50% 45%' },
+  { image: 'quran', alt: 'Children reading the Quran on wooden book stands', caption: 'Qur’an class', focus: '50% 45%' },
   { image: 'class1', alt: 'Students in white attire seated across the classroom', caption: 'Our classroom', focus: '50% 40%' },
   { image: 'class3', alt: 'Boys studying with a teacher at the front of the room', caption: 'Hifz circle', focus: '50% 45%' },
   { image: 'class2', alt: 'Students focused on books while a teacher watches', caption: 'Focused study', focus: '50% 40%' },
@@ -241,35 +243,30 @@ export const gallery = [
   { image: 'class6', alt: 'Children and teachers sharing the classroom space', caption: 'Our home', focus: '50% 40%' },
 ];
 
-// Home hero background (full-width, center-cropped, decorative).
 export const heroBackground = { image: 'hero' };
 
-// Voices. The section stays hidden while both lists are empty.
-// Add only real words, with permission, e.g. { quote: '...', name: 'Student, age 12' }.
 export const studentVoices = [];
 export const neighborVoices = [];
 
-// Get involved
 export const volunteerOptions = ['Fundraise', 'Share on social media', 'Visit or volunteer', 'Professional skills'];
-export const shareText = 'Help orphaned children in Cumilla, Bangladesh: a home, three meals a day and the Quran.';
+export const shareText = `Help orphaned children in ${site.locationShort}: a home, three meals a day and the Qur’an.`;
 
-// FAQ (Home and Sponsor pages)
 export const faqs = [
   {
-    q: 'What does $30 a month cover?',
-    a: 'Full boarding, three healthy meals a day, and education (Hifz and general school), with books and supplies. One sponsor at $30 a month fully covers one child.',
+    q: `What does $${facts.sponsorMonthly} a month cover?`,
+    a: `Safe accommodation, nutritious meals, Qur’an memorization, Islamic Tarbiyah, modern education, healthcare support, and books. One sponsor at $${facts.sponsorMonthly} a month fully covers one child.`,
   },
   {
-    q: 'What if I can give less than $30?',
+    q: `What if I can give less than $${facts.sponsorMonthly}?`,
     a: 'Any amount helps and is pooled across sponsors. $22 a month feeds one child three meals a day.',
   },
   {
     q: 'Can I give just once?',
-    a: 'Yes. One-time presets are $4, $30, $60, $120, or custom.',
+    a: 'Yes. One-time presets are $4, $35, $70, $105, or custom.',
   },
   {
     q: 'Is my donation tax-deductible?',
-    a: 'Yes. Hibatullah Orphanage is a 501(c)(3) public charity (EIN 41-3708137). Donations are deductible to the extent allowed by law, and Zeffy emails a receipt.',
+    a: `Yes. ${site.name} is a 501(c)(3) public charity (EIN ${site.ein}). Donations are deductible to the extent allowed by law, and Zeffy emails a receipt.`,
   },
   {
     q: 'How do I pay, and can I stop a monthly gift?',
@@ -282,34 +279,42 @@ export const faqs = [
 ];
 
 // ---------- About ----------
-// Our Story: warm placeholder paragraphs the client can edit.
 export const story = [
-  `Hibatullah Orphanage is a fully residential madrasa in ${site.location}. Orphaned children have a place to live, learn, share meals and grow up together.`,
-  `Today ${facts.children} children aged ${facts.ages} share this home with ${facts.staff} teachers and caregivers. They eat three meals a day, study the Quran and general subjects, and are never far from an adult who cares for them.`,
+  `Every orphan is an Amanah from Allah. At ${site.fullName} in ${site.location}, orphaned and destitute children find a safe home, nutritious meals, Qur’an memorization, Islamic Tarbiyah, and modern education.`,
+  `By Allah’s mercy, more than ${facts.children} children aged ${facts.ages} are in our care. We believe no child should be defined by what they have lost — they should be known for what they can become.`,
 ];
+
+export const founderNote = {
+  quote: 'Every child deserves the opportunity to learn, believe, and thrive.',
+  name: 'Shahnewaz Hossain',
+  role: 'Founder & President',
+};
+
 export const missionVision = [
   {
     title: 'Our Mission',
-    body: 'To give every orphaned child in our care a safe home, a full education and a living faith, so that they grow up knowing they are loved, capable and never alone.',
+    body: 'To give orphaned and vulnerable children a safe home, Qur’an and Islamic learning, and modern education — so they grow with faith, dignity and hope.',
   },
   {
     title: 'Our Vision',
-    body: 'A community where no orphan is left without care, where charity reaches the children who need it, and where every child grows into an adult who gives back.',
+    body: 'A generation of Huffaz, scholars, professionals and leaders who serve Allah, benefit humanity and strengthen society.',
   },
 ];
+
 export const values = [
   { name: 'Amanah', meaning: 'Trust', line: 'Every gift and every child is held in trust, and we answer for both.', icon: 'shieldCheck' },
   { name: 'Rahmah', meaning: 'Mercy', line: 'We care for each child the way a family would, with patience and tenderness.', icon: 'heartHandshake' },
-  { name: 'Ilm', meaning: 'Knowledge', line: 'Islamic learning and school subjects open the future for every child.', icon: 'book' },
+  { name: 'Ilm', meaning: 'Knowledge', line: 'Qur’an, Tarbiyah and school subjects open the future for every child.', icon: 'book' },
   { name: 'Ihsan', meaning: 'Excellence', line: 'Clean rooms, regular meals and careful teaching, done to the best of our ability.', icon: 'sparkles' },
   { name: 'Sadaqah', meaning: 'Charity', line: 'We give freely, and we invite others to share in that giving.', icon: 'handCoins' },
 ];
+
 export const residentialLife = [
-  { title: 'Three meals a day', line: 'Breakfast, lunch and dinner.' },
-  { title: 'Islamic studies', line: 'Hifz, Nazera and Noorani classes for every level.' },
-  { title: 'General school', line: 'Bangla, English, mathematics and computer classes.' },
-  { title: 'Supervised evening study', line: 'Homework and revision with an adult in the room.' },
-  { title: 'A safe home', line: 'Cameras inside and outside, and adults nearby day and night.' },
+  { title: 'Safe accommodation', line: 'A home for orphaned and destitute children.' },
+  { title: 'Three meals a day', line: 'Nutritious breakfast, lunch and dinner.' },
+  { title: 'Qur’an & Tarbiyah', line: 'Hifz and upbringing according to the Sunnah.' },
+  { title: 'Modern education', line: 'English, mathematics, science and technology.' },
+  { title: 'Care nearby', line: 'Teachers and caregivers close by, day and night.' },
 ];
 
 // ---------- Sponsor an Orphan ----------
@@ -318,43 +323,43 @@ export const sponsorHadith = {
   source: 'The Prophet ﷺ, Sahih al-Bukhari 6005',
 };
 export const sponsorCovers = [
-  { icon: 'house', title: 'Full boarding', line: 'A bed, a roof and a safe home, day and night.' },
-  { icon: 'utensils', title: 'Three meals a day', line: 'Breakfast, lunch and dinner, every day.' },
-  { icon: 'book', title: 'Hifz and general education', line: 'Quran classes plus Bangla, English, mathematics and computer.' },
-  { icon: 'pencil', title: 'Books and supplies', line: 'Everything a child needs for class.' },
+  { icon: 'house', title: 'Safe accommodation', line: 'A bed, a roof and a home, day and night.' },
+  { icon: 'utensils', title: 'Nutritious meals', line: 'Breakfast, lunch and dinner, every day.' },
+  { icon: 'book', title: 'Qur’an & Tarbiyah', line: 'Hifz, Islamic studies and character formation.' },
+  { icon: 'graduation', title: 'Modern education', line: 'English, math, science and technology.' },
+  { icon: 'heartPulse', title: 'Healthcare & wellbeing', line: 'Care for the child’s health and growth.' },
+  { icon: 'pencil', title: 'Books & supplies', line: 'Learning resources for class every day.' },
 ];
 export const sponsorPlans = [
-  { id: 'one', label: 'One child', price: '$30', per: 'a month', line: 'Fully covers one child: education, full boarding and three meals a day.', featured: true },
-  { id: 'meals', label: 'Meals only', price: '$22', per: 'a month', line: "Covers one child's three meals a day." },
-  { id: 'once', label: 'One-time gift', price: 'Any amount', per: 'once', line: 'Give $4, $30, $60, $120 or your own amount.' },
+  { id: 'one', label: 'One child', price: `$${facts.sponsorMonthly}`, per: 'a month', line: 'Accommodation, food, education, healthcare and Islamic upbringing for one child.', featured: true },
+  { id: 'three', label: 'Three children', price: '$105', per: 'a month', line: 'Multiply your impact across three children.' },
+  { id: 'once', label: 'One-time gift', price: 'Any amount', per: 'once', line: 'Give $4, $35, $70, $105 or your own amount.' },
 ];
 export const sponsorSteps = [
-  { title: 'Choose your gift', line: '$30 a month sponsors one child. $22 a month covers meals.' },
+  { title: 'Choose your gift', line: `$${facts.sponsorMonthly} a month sponsors one child. $105 sponsors three.` },
   { title: 'Give securely on Zeffy', line: 'Card, ACH, Apple Pay or Google Pay. A receipt arrives by email.' },
-  { title: 'A child is cared for', line: `Your gift supports a child at our home in ${site.location}.` },
+  { title: 'A child is cared for', line: `Your gift supports a child at our home in ${site.locationShort}.` },
 ];
 export const sponsorTrust = [
   { icon: 'receipt', title: 'Tax-deductible', line: `501(c)(3) public charity, EIN ${site.ein}.` },
   { icon: 'shieldCheck', title: 'Secure payment', line: 'Processed on Zeffy: card, ACH, Apple Pay, Google Pay.' },
   { icon: 'circleX', title: 'Cancel anytime', line: 'Pause or cancel a monthly gift at any time.' },
 ];
-export const updatesTrustItem = { icon: 'fileText', title: 'Regular updates', line: 'News of the children and how gifts are used.' };
+export const updatesTrustItem = { icon: 'fileText', title: 'Transparent stewardship', line: 'Your gift reaches children with care and accountability.' };
 
 // ---------- Our Children ----------
 export const childrenRoutine = [
-  { title: 'Quran classes', line: 'Each child studies in Hifz, Nazera or Noorani, according to their level.' },
-  { title: 'General school', line: 'Bangla, English, mathematics and computer classes.' },
+  { title: 'Qur’an classes', line: 'Hifz and Islamic learning according to each child’s level.' },
+  { title: 'Modern school', line: 'English, mathematics, science and technology.' },
   { title: 'Three meals', line: 'Breakfast, lunch and dinner together, every day.' },
   { title: 'Evening study', line: 'Supervised study and revision in the evening.' },
   { title: 'Rest, safe at home', line: 'Adults stay nearby through the night.' },
 ];
-// Client: replace with the latest monthly / quarterly exam news.
 export const studentProgress = {
   title: 'Student progress',
   intro: 'Monthly and quarterly exam results will be shared here as they come in.',
   updates: [],
 };
-// Client: change this each week (one ayah or Hadith with its source).
 export const reminderOfTheWeek = {
   text: 'Seeking knowledge is an obligation upon every Muslim.',
   source: 'Sunan Ibn Majah 224',

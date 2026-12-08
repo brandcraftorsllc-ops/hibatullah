@@ -173,56 +173,212 @@
   .split--reverse .split__media { order: 2; }
 }
 
-/* ---------- Impact numbers ---------- */
+/* ---------- Impact numbers (editorial proof band) ---------- */
 .impact {
-  padding-block: clamp(2.5rem, 5vw, 3.5rem);
-  background: rgb(var(--white));
-  border-bottom: 1px solid rgb(var(--mist) / 0.7);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding-block: clamp(2.75rem, 5.5vw, 4.25rem);
+  background:
+    radial-gradient(55% 80% at 8% 0%, rgb(var(--mist) / 0.55), transparent 70%),
+    linear-gradient(180deg, rgb(var(--mist) / 0.28), rgb(var(--white)));
+}
+.impact__pattern { color: rgb(var(--sky)); }
+.impact__head {
+  max-width: 32rem;
+  margin-bottom: clamp(1.5rem, 3vw, 2.25rem);
+}
+.impact__eyebrow {
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgb(var(--blue));
+}
+.impact__title {
+  margin-top: 0.55rem;
+  font-size: clamp(1.7rem, 3.4vw, 2.35rem);
+  line-height: 1.12;
+  color: rgb(var(--navy));
+}
+.impact__title em {
+  font-family: var(--font-heading);
+  font-style: italic;
+  color: rgb(var(--blue));
 }
 .impact__grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.75rem 1rem;
+  gap: 1.15rem;
 }
 .impact__item {
+  position: relative;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  text-align: center;
+  align-items: flex-start;
+  gap: 0.35rem;
+  min-width: 0;
+  padding: 1.15rem 1.1rem 1.2rem;
+  border-radius: 4px 22px 4px 22px;
+  background: rgb(var(--white) / 0.72);
+  box-shadow: inset 0 0 0 1px rgb(var(--navy) / 0.06);
 }
 .impact__icon {
   display: inline-flex;
-  width: 3rem;
-  height: 3rem;
-  align-items: center;
-  justify-content: center;
-  border-radius: 9999px;
-  background: rgb(var(--mist) / 0.55);
   color: rgb(var(--blue));
+  margin-bottom: 0.15rem;
 }
-.impact__icon svg { width: 1.35rem; height: 1.35rem; }
+.impact__icon svg { width: 1.2rem; height: 1.2rem; }
 .impact__value {
-  margin-top: 0.7rem;
   font-family: var(--font-heading);
-  font-size: clamp(2.4rem, 5vw, 3.4rem);
+  font-size: clamp(2.35rem, 5vw, 3.35rem);
   font-weight: 600;
-  line-height: 1;
-  color: rgb(var(--blue));
+  line-height: 0.95;
+  color: rgb(var(--navy));
+  letter-spacing: -0.02em;
 }
 .impact__label {
-  margin-top: 0.45rem;
-  max-width: 18ch;
+  max-width: 16ch;
   font-size: 0.98rem;
-  font-weight: 600;
-  line-height: 1.35;
-  color: rgb(var(--navy));
+  font-weight: 700;
+  line-height: 1.3;
+  color: rgb(var(--navy) / 0.9);
 }
-@media (min-width: 768px) {
-  .impact__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; }
-  .impact__item + .impact__item { border-left: 1px solid rgb(var(--sky) / 0.45); }
+.impact__note {
+  font-size: 0.86rem;
+  line-height: 1.35;
+  color: rgb(var(--text));
+}
+@media (min-width: 900px) {
+  .impact__grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+  }
+  .impact__item { padding: 1.35rem 1.25rem 1.4rem; min-height: 11.5rem; }
 }
 
-/* ---------- Residential features ---------- */
+/* ---------- Residential home (asymmetric editorial) ---------- */
+.reside {
+  position: relative;
+  padding-block: clamp(3rem, 6vw, 5rem);
+  background: rgb(var(--white));
+}
+.reside__grid {
+  display: grid;
+  gap: clamp(1.75rem, 4vw, 3rem);
+  align-items: center;
+}
+.reside__media {
+  position: relative;
+  min-width: 0;
+}
+.reside__photo {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 5 / 4;
+  border-radius: 4px 36px 4px 36px;
+  background: rgb(var(--mist));
+  box-shadow: 0 28px 56px -36px rgb(var(--navy) / 0.55);
+}
+.reside__photo img {
+  transition: transform 900ms var(--ease);
+}
+.reside__photo:hover img { transform: scale(1.035); }
+.reside__caption {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.85rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: rgb(var(--navy) / 0.78);
+}
+.reside__caption svg { color: rgb(var(--blue)); }
+.reside__body { min-width: 0; }
+.reside__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgb(var(--blue));
+}
+.reside__eyebrow::after {
+  content: '';
+  width: clamp(2rem, 8vw, 4.5rem);
+  height: 1px;
+  background: rgb(var(--blue) / 0.45);
+}
+.reside__title {
+  margin-top: 0.65rem;
+  max-width: 16ch;
+  font-size: clamp(1.9rem, 4vw, 2.85rem);
+  line-height: 1.1;
+  color: rgb(var(--navy));
+  text-wrap: balance;
+}
+.reside__title em {
+  font-family: var(--font-heading);
+  font-style: italic;
+  color: rgb(var(--blue));
+}
+.reside__intro {
+  margin-top: 0.85rem;
+  max-width: 42ch;
+  font-family: var(--font-heading);
+  font-size: clamp(1.02rem, 1.5vw, 1.15rem);
+  line-height: 1.5;
+  color: rgb(var(--navy) / 0.88);
+}
+.reside__list {
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0;
+  border-top: 1px solid rgb(var(--mist) / 0.95);
+}
+.reside__item {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.95rem;
+  align-items: start;
+  padding: 1.05rem 0;
+  border-bottom: 1px solid rgb(var(--mist) / 0.95);
+}
+.reside__icon {
+  display: inline-flex;
+  width: 2.5rem;
+  height: 2.5rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  background: rgb(var(--mist) / 0.45);
+  color: rgb(var(--blue));
+}
+.reside__icon svg { width: 1.2rem; height: 1.2rem; }
+.reside__item-title {
+  font-size: 1.08rem;
+  line-height: 1.25;
+  color: rgb(var(--navy));
+}
+.reside__item-line {
+  margin-top: 0.2rem;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: rgb(var(--text));
+}
+@media (min-width: 900px) {
+  .reside__grid {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: clamp(2rem, 4vw, 3.5rem);
+  }
+  .reside__photo { aspect-ratio: 4 / 4.6; min-height: 28rem; }
+}
+
+/* Shared feature card styles (other sections) ---------- */
 .feature-grid {
   display: grid;
   gap: 0.9rem;
@@ -677,6 +833,8 @@
   line-height: 1.75;
   color: rgb(var(--navy) / 0.92);
 }
+.story p + p { margin-top: 0.9rem; }
+.story__founder { margin-top: 1.35rem; }
 .story__note { margin-top: 1.25rem; font-style: italic; }
 
 /* ---------- About: mission & vision ---------- */

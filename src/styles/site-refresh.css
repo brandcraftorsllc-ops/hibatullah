@@ -4,7 +4,7 @@
 /* The page-wide shared chrome. */
 .site-header { background: rgb(var(--white)); }
 .site-header__link { color: rgb(var(--navy)); }
-.ticker { min-height: 2rem; }
+.ticker { min-height: 2.35rem; }
 .charity-bar { background: rgb(var(--mist)); color: rgb(var(--navy)); }
 .site-footer { position: relative; overflow: hidden; background: rgb(var(--navy)); color: rgb(var(--white)); }
 .site-footer__inner { position: relative; }

@@ -22,7 +22,7 @@ export default function Footer() {
           <div>
             <Logo tone="white" markSize={36} />
             <p className="site-footer__tagline">
-              {site.tagline} A fully residential home for orphaned children in {site.location}.
+              {site.tagline} Caring for orphaned children in {site.locationShort}.
             </p>
           </div>
 

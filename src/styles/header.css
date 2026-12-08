@@ -3,8 +3,8 @@
   overflow: hidden;
   background-color: rgb(var(--navy));
   color: rgb(var(--white));
-  font-size: 13px;
-  line-height: 1.4;
+  font-size: 15px;
+  line-height: 1.45;
 }
 .ticker__track {
   display: flex;
@@ -21,13 +21,18 @@
 .ticker__item {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  padding: 0.45rem 1.5rem 0.45rem 0;
+  gap: 0.55rem;
+  padding: 0.55rem 1.5rem 0.55rem 0;
   white-space: nowrap;
 }
-.ticker__star { color: rgb(var(--sky)); font-size: 11px; }
-.ticker__text { font-style: italic; }
-.ticker__source { color: rgb(var(--mist)); font-weight: 600; }
+.ticker__star { color: rgb(var(--sky)); font-size: 13px; }
+.ticker__text {
+  font-family: var(--font-heading);
+  font-style: italic;
+  font-size: 1.05em;
+  font-weight: 700;
+}
+.ticker__source { color: rgb(var(--mist)); font-weight: 700; }
 .ticker__phone {
   display: inline-flex;
   align-items: center;

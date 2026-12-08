@@ -35,16 +35,9 @@
   align-items: center;
   text-align: center;
 }
-.hero__salam {
-  font-size: 1.05rem;
-  font-weight: 800;
-  letter-spacing: 0.02em;
-  color: rgb(var(--blue));
-}
 .hero__title {
-  margin-top: 0.85rem;
-  max-width: 17ch;
-  font-size: clamp(2.35rem, 6.4vw, 4.75rem);
+  max-width: 18ch;
+  font-size: clamp(2.2rem, 5.8vw, 4.4rem);
   line-height: 1.05;
   color: rgb(var(--navy));
   text-wrap: balance;
