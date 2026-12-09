@@ -123,22 +123,27 @@ export const residentialPoints = [
   {
     icon: 'shieldCheck',
     title: 'Safe home',
-    line: 'Shelter and adults nearby for orphaned and destitute children.',
+    line: '24-hour CCTV across the establishment, with monitoring and supervision by trained staff.',
   },
   {
     icon: 'book',
-    title: 'Qur’an & Tarbiyah',
-    line: 'Hifz and authentic Tarbiyah according to the Sunnah of Rasulullah ﷺ.',
+    title: 'Qur’an',
+    line: 'Hifz and daily Qur’an learning for every child.',
+  },
+  {
+    icon: 'heartHandshake',
+    title: 'Islamic Tarbiyah',
+    line: 'Daily life according to the Sunnah of Rasulullah ﷺ, as commanded by Allah ﷻ.',
+  },
+  {
+    icon: 'graduation',
+    title: 'Modern secular education',
+    line: 'English, mathematics, science and technology for school and future careers.',
   },
   {
     icon: 'utensils',
     title: 'Nutritious meals',
     line: 'Every child is fed three meals a day.',
-  },
-  {
-    icon: 'graduation',
-    title: 'Deen and Dunya',
-    line: 'Islamic learning with modern education for both worlds.',
   },
 ];
 
@@ -157,9 +162,9 @@ export const meals = [
 ];
 
 export const securityItems = [
-  { icon: 'camera', title: 'Cameras inside and outside', line: 'The building and grounds are covered by cameras.' },
+  { icon: 'camera', title: '24-hour CCTV', line: 'Cameras cover the establishment inside and outside, day and night.' },
   { icon: 'eye', title: 'Camera signs', line: 'Signs at the entrance and in every class make it clear the home is watched.' },
-  { icon: 'users', title: 'Adults nearby', line: 'Teachers and caregivers are close by, day and night.' },
+  { icon: 'users', title: 'Trained staff', line: 'Monitoring and supervision by trained teachers and caregivers, day and night.' },
   { icon: 'bookOpenCheck', title: 'Supervised evening study', line: 'Evening study time is always supervised.' },
 ];
 
@@ -358,11 +363,11 @@ export const values = [
 ];
 
 export const residentialLife = [
-  { title: 'Safe accommodation', line: 'A home for orphaned and destitute children.' },
+  { title: 'Safe home', line: '24-hour CCTV across the establishment, with trained staff supervising.' },
   { title: 'Three meals a day', line: 'Nutritious breakfast, lunch and dinner.' },
-  { title: 'Qur’an & Tarbiyah', line: 'Hifz and upbringing according to the Sunnah.' },
-  { title: 'Modern education', line: 'English, mathematics, science and technology.' },
-  { title: 'Care nearby', line: 'Teachers and caregivers close by, day and night.' },
+  { title: 'Qur’an', line: 'Hifz and daily Qur’an learning.' },
+  { title: 'Islamic Tarbiyah', line: 'Daily life according to the Sunnah of Rasulullah ﷺ.' },
+  { title: 'Modern secular education', line: 'English, mathematics, science and technology.' },
 ];
 
 // ---------- Sponsor an Orphan ----------
@@ -371,10 +376,11 @@ export const sponsorHadith = {
   source: 'The Prophet ﷺ, Sahih al-Bukhari 6005',
 };
 export const sponsorCovers = [
-  { icon: 'house', title: 'Safe accommodation', line: 'A bed, a roof and a home, day and night.' },
+  { icon: 'house', title: 'Safe home', line: 'A bed and a roof, with 24-hour CCTV and trained staff.' },
   { icon: 'utensils', title: 'Nutritious meals', line: 'Breakfast, lunch and dinner, every day.' },
-  { icon: 'book', title: 'Qur’an & Tarbiyah', line: 'Hifz, Islamic studies and character formation.' },
-  { icon: 'graduation', title: 'Modern education', line: 'English, math, science and technology.' },
+  { icon: 'book', title: 'Qur’an', line: 'Hifz and daily Qur’an learning.' },
+  { icon: 'heartHandshake', title: 'Islamic Tarbiyah', line: 'Daily life according to the Sunnah of Rasulullah ﷺ.' },
+  { icon: 'graduation', title: 'Modern secular education', line: 'English, math, science and technology.' },
   { icon: 'heartPulse', title: 'Healthcare & wellbeing', line: 'Care for the child’s health and growth.' },
   { icon: 'pencil', title: 'Books & supplies', line: 'Learning resources for class every day.' },
 ];
