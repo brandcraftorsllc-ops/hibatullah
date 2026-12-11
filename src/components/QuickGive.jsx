@@ -41,8 +41,8 @@ export default function QuickGive() {
         <div className="quick-give__panel">
           <div className="quick-give__visual">
             <Img
-              name="class1"
-              alt="Children learning together at Hibatullah Orphanage"
+              name="quran"
+              alt="Children memorizing the Qur’an at Hibatullah Orphanage"
               className="img--fill quick-give__photo"
               sizes="(min-width: 900px) 40vw, 100vw"
             />
