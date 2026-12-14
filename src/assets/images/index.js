@@ -44,21 +44,23 @@ import class51280 from './class5-1280.webp';
 import class6480 from './class6-480.webp';
 import class6800 from './class6-800.webp';
 import class61280 from './class6-1280.webp';
-import reside480 from './reside-480.webp';
-import reside800 from './reside-800.webp';
-import reside848 from './reside-848.webp';
 import living480 from './living-480.webp';
 import living800 from './living-800.webp';
 import living1280 from './living-1280.webp';
 import quranClass480 from './quranClass-480.webp';
 import quranClass800 from './quranClass-800.webp';
 import quranClass1280 from './quranClass-1280.webp';
+import reside480 from './reside-480.webp';
+import reside800 from './reside-800.webp';
+import reside848 from './reside-848.webp';
 import eyecheck480 from './eyecheck-480.webp';
 import eyecheck800 from './eyecheck-800.webp';
 import eyecheck848 from './eyecheck-848.webp';
 import construction480 from './construction-480.webp';
-import construction800 from './construction-800.webp';
-import construction848 from './construction-848.webp';
+import construction680 from './construction-680.webp';
+import independence480 from './independence-480.webp';
+import independence800 from './independence-800.webp';
+import independence1024 from './independence-1024.webp';
 
 export const images = {
   hero: {
@@ -159,13 +161,6 @@ export const images = {
     placeholder:
       'data:image/webp;base64,UklGRqwAAABXRUJQVlA4IKAAAABwBACdASoYAA0APu1iqU2ppaOiMAgBMB2JQBbZMYdcijjlukTOU7Wr1WO9AAD+O/uMFJY2Hmio8wqE3FsTdcc09bUQY1QIpmL2wXpk0/+atvnkpO9nGYOr+U/2mqsvHuajypJjMG6nM7pNau+6dSj3/HXoUBC+9Vo3ZQdixpWZY59S1GLXWs+rjtiNDFerrv6ClkNinK8j2SZhcJrPoAAA',
   },
-  reside: {
-    width: 848,
-    height: 480,
-    srcSet: [[reside480, 480], [reside800, 800], [reside848, 848]],
-    placeholder:
-      'data:image/webp;base64,UklGRqQAAABXRUJQVlA4IJgAAABQBACdASoYAA4APu1iqU2ppaOiMAgBMB2JQBdgZYAxBzfYvzzPY7L3ppwAAP0iANptT7QDfFw9KKWymSPujWcALzu38OUNDoL4NWx66MFM9WgXkJXQuB8tUluZ22/Sx2LBm+p+M8GLbmR50li0nSuG8mW74htGYbXRq2Yd8pPqoxC2KoIaZx+DN40Kc9iJzIxDyDP95SNAAA==',
-  },
   living: {
     width: 1280,
     height: 719,
@@ -180,6 +175,13 @@ export const images = {
     placeholder:
       'data:image/webp;base64,UklGRqAAAABXRUJQVlA4IJQAAADwAwCdASoYAA0APu1iqk2ppaQiMAgBMB2JbACdABuUkNXmIlo5+hbAAPqOfOj5b8QnbTjskcb1IKxKB4aWVZKBk1OkJTRIDwb4JUZcqM5atiKEk3J9fmFwjuxNy4uCqzvDJgWLpuazyGLzwqiRAn6q1lPN/76jz68eVHJbnrZSVwtGHIDkeyOTXS7AE0GI59aVOAAA',
   },
+  reside: {
+    width: 848,
+    height: 480,
+    srcSet: [[reside480, 480], [reside800, 800], [reside848, 848]],
+    placeholder:
+      'data:image/webp;base64,UklGRqQAAABXRUJQVlA4IJgAAABQBACdASoYAA4APu1iqU2ppaOiMAgBMB2JQBdgZYAxBzfYvzzPY7L3ppwAAP0iANptT7QDfFw9KKWymSPujWcALzu38OUNDoL4NWx66MFM9WgXkJXQuB8tUluZ22/Sx2LBm+p+M8GLbmR50li0nSuG8mW74htGYbXRq2Yd8pPqoxC2KoIaZx+DN40Kc9iJzIxDyDP95SNAAA==',
+  },
   eyecheck: {
     width: 848,
     height: 480,
@@ -188,10 +190,17 @@ export const images = {
       'data:image/webp;base64,UklGRrgAAABXRUJQVlA4IKwAAABQBACdASoYAA4APu1iqU2ppaOiMAgBMB2JZgC7AYzGqMeOUeoAHyYNDwdQAPlneHn89a5sATPhsV34Ml4I9hVKbbtabHNMHQBM7s6eMCJ0KtahvEOftOHxlN9sfvJS8cBqQgPt31MiqBDF43Nl3Q05uuKr93bMYYDA+Mv4awUYlP89wvcWtyr9AfA+dhbPRe5V8/Pzxkd8QMJpXq3lnKAV8mIYD378DHBHeEAA',
   },
   construction: {
-    width: 848,
-    height: 480,
-    srcSet: [[construction480, 480], [construction800, 800], [construction848, 848]],
+    width: 680,
+    height: 544,
+    srcSet: [[construction480, 480], [construction680, 680]],
     placeholder:
-      'data:image/webp;base64,UklGRqgAAABXRUJQVlA4IJwAAAAQBACdASoYAA4APu1iqU2ppaOiMAgBMB2JZQCsAdwAalPtXWmXMcKzwAD+hojB5M1qcGlIOP5p/pMNfK6x6IqlRftwL+aAouyO1Sg85k+oeqFADhOxoRkTqUZWiE/dH9VTaUlPsvjehkUqY8JiRmLciRi4tprHYnMOP67642Na/kCl50maUqZejZBwtKy5TpBzJI5bKq3blTUAAAA=',
+      'data:image/webp;base64,UklGRugAAABXRUJQVlA4INwAAAAQBQCdASoYABMAPu1sq1EppaOiqAqpMB2JQBajasHAALjiHdW/R7GpZiwgEARvyr4oAOHuh6sHv+swaDeg7xszoOp0glkyBmECJWZDBHuAS5cIz+st5HKqnWSfkFKXTVob0a8ejPdJV1+hNdLkPij5vAqpBgQUhLwBgN+dcRXi6FyNqkfoQQgK2hF/dLgrY2EVmcHZspmQgFbqH39sMDm/62RBqwdb6kSshxu88dsiLiqKnNKa/FvU0AuhqswyEkAUVInwhDkrWj9dteTQl86hh1W4VoRER56R0AAA',
+  },
+  independence: {
+    width: 1024,
+    height: 768,
+    srcSet: [[independence480, 480], [independence800, 800], [independence1024, 1024]],
+    placeholder:
+      'data:image/webp;base64,UklGRtAAAABXRUJQVlA4IMQAAACQBQCdASoYABIAPu1ur1IppiQiqAgBMB2JYwDGgagAttVzexcv5dWL41q0ZatrDjJm3mhXgAD+sN1Q0roaU0L+De2xVv50YRwRaMJAAqBZSahNgMdEra+PLdwXB46NxCqJGittlAUIGlNLv0OBIsFuA3Pz/5iY5mghmIthJL+ebUu9BFSF5H+dm6UdfmI9sEdxA01FmUUXGdre7t9Ysa1l9bgzMyGHRmNbH0+HheEegeMkrS3jlw3fYKme0HsPbV6dggAA',
   },
 };

@@ -251,7 +251,7 @@ export const specialProject = {
   note: 'Choose “Donate to this project” and we will direct your gift to the third-floor build.',
   cta: 'Donate to this project',
   image: 'construction',
-  imageAlt: 'Third-floor construction underway at Hibatullah Orphanage',
+  imageAlt: 'Hibatullah Madrasa and Orphanage building with the third floor under construction',
   donationNote: 'Third-floor extension',
 };
 
@@ -265,8 +265,15 @@ export const charityFacts = [
 ];
 
 export const gallery = [
+  {
+    image: 'independence',
+    alt: 'Students and teachers celebrating Bangladesh Independence Day with flags at Hibatullah',
+    caption: 'Independence Day',
+    focus: '50% 35%',
+  },
   { image: 'writing', alt: 'Boys writing on slates at low wooden desks', caption: 'Morning lessons', focus: '50% 45%' },
   { image: 'quran', alt: 'Children reading the Quran on wooden book stands', caption: 'Qur’an class', focus: '50% 45%' },
+  { image: 'construction', alt: 'Hibatullah building with the third floor under construction', caption: 'Building our third floor', focus: '50% 40%' },
   { image: 'class1', alt: 'Students in white attire seated across the classroom', caption: 'Our classroom', focus: '50% 40%' },
   { image: 'class3', alt: 'Boys studying with a teacher at the front of the room', caption: 'Hifz circle', focus: '50% 45%' },
   { image: 'class2', alt: 'Students focused on books while a teacher watches', caption: 'Focused study', focus: '50% 40%' },
@@ -275,8 +282,6 @@ export const gallery = [
   { image: 'class4', alt: 'Boys reading at long desks in the main hall', caption: 'Daily learning', focus: '50% 45%' },
   { image: 'dorm', alt: 'A full classroom of students during lesson time', caption: 'Learning together', focus: '50% 40%' },
   { image: 'class5', alt: 'Rows of students studying with books open', caption: 'Never alone', focus: '50% 45%' },
-  { image: 'shoes', alt: 'Students and teachers gathered in the classroom', caption: 'Everyday life', focus: '50% 40%' },
-  { image: 'class6', alt: 'Children and teachers sharing the classroom space', caption: 'Our home', focus: '50% 40%' },
 ];
 
 export const heroBackground = { image: 'hero' };

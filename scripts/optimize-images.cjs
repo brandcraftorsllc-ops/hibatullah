@@ -34,7 +34,10 @@ const SOURCES = {
   // Stills pulled from client videos (ffmpeg extracts in new_images/)
   reside: 'home-exterior-source.jpg',
   eyecheck: 'eye-check-source.jpg',
-  construction: 'construction-source.jpg',
+  // Third-floor build — exterior of the madrasa with upper floor under construction
+  construction: 'third-floor-building.png',
+  // Students & teachers celebrating Bangladesh Independence Day
+  independence: 'independence-day-1.jpg',
 };
 
 (async () => {

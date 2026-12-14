@@ -69,6 +69,13 @@ export const childrenCategories = [
     blurb: 'Safe living space — trunks, rest areas and the home they share.',
     items: [
       {
+        title: 'Independence Day',
+        caption: 'Students and teachers celebrating Bangladesh Independence Day together.',
+        poster: 'independence',
+        posterAlt: 'Students and teachers celebrating Bangladesh Independence Day with flags',
+        videoUrl: null,
+      },
+      {
         title: 'Living arrangements',
         caption: 'Boarding trunks and rest space beside the study hall.',
         poster: 'living',
