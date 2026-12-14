@@ -27,6 +27,14 @@ const SOURCES = {
   class4: 'WhatsApp Image 2026-12-08 at 3.57.27 AM (10).jpeg',
   class5: 'WhatsApp Image 2026-12-08 at 3.57.15 AM (1).jpeg',
   class6: 'WhatsApp Image 2026-12-08 at 3.57.17 AM.jpeg',
+  // Living / boarding arrangements (trunks, bedding cues)
+  living: 'WhatsApp Image 2026-12-08 at 3.57.27 AM (42).jpeg',
+  // Quran floor class for Meet Our Children
+  quranClass: 'WhatsApp Image 2026-12-08 at 3.57.27 AM (24).jpeg',
+  // Stills pulled from client videos (ffmpeg extracts in new_images/)
+  reside: 'home-exterior-source.jpg',
+  eyecheck: 'eye-check-source.jpg',
+  construction: 'construction-source.jpg',
 };
 
 (async () => {

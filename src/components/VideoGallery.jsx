@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useId, useRef, useState } from 'react';
+import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
 import Img from './Img.jsx';
 import Icon from './Icon.jsx';
 import Pattern from './Pattern.jsx';
@@ -8,115 +8,95 @@ import '../styles/site-refresh.css';
 import '../styles/video-gallery.css';
 
 /**
- * Videos for "Meet our children".
- * Real client footage from src/assets/videos.
- * `poster` is a photo key from src/assets/images; `posterAlt` describes it.
+ * Categorized media for "Meet our children".
+ * Video indices match src/assets/videos/index.js (0-based).
  */
-export const videos = [
+export const childrenCategories = [
   {
-    title: 'Life at Hibatullah',
-    caption: 'A look at everyday life with the children.',
-    poster: 'hero',
-    posterAlt: 'Students seated together during class at Hibatullah Orphanage',
-    videoUrl: videoFiles[0],
+    id: 'quran',
+    label: 'Quran Recitation',
+    blurb: 'Children reciting and memorizing the Qur’an with their teachers.',
+    items: [
+      {
+        title: 'Qur’an on rehals',
+        caption: 'Boys seated with open mushafs during daily recitation.',
+        poster: 'quranClass',
+        posterAlt: 'Children seated in rows with Qurans on wooden rehals',
+        videoUrl: videoFiles[2],
+      },
+      {
+        title: 'One-to-one recitation',
+        caption: 'A teacher listens as a student recites from the Qur’an.',
+        poster: 'meal',
+        posterAlt: 'Teacher and students studying open Qurans at a low desk',
+        videoUrl: videoFiles[3],
+      },
+      {
+        title: 'Floor class',
+        caption: 'Rows of students facing their teacher for Hifz class.',
+        poster: 'football',
+        posterAlt: 'Children seated for Quran study facing their teacher',
+        videoUrl: videoFiles[6],
+      },
+      {
+        title: 'Bright study hall',
+        caption: 'Daily Qur’an learning in the residential hall.',
+        poster: 'quran',
+        posterAlt: 'Children reading the Quran on wooden book stands',
+        videoUrl: videoFiles[4],
+      },
+      {
+        title: 'Surah on the board',
+        caption: 'A teacher guides the class through the verses.',
+        poster: 'hands',
+        posterAlt: 'A teacher at the blackboard with students in class',
+        videoUrl: videoFiles[0],
+      },
+    ],
   },
   {
-    title: 'In the classroom',
-    caption: 'Boys learning together with their teachers.',
-    poster: 'writing',
-    posterAlt: 'Boys practicing writing on slates during class',
-    videoUrl: videoFiles[1],
+    id: 'meals',
+    label: 'Food & Meals',
+    blurb: 'Children sharing nutritious meals together every day.',
+    // Client mealtime photos/videos not yet in the asset set — items stay empty until supplied.
+    items: [],
+    pending:
+      'Mealtime photos and videos will appear here once new footage from the dining hall is added.',
   },
   {
-    title: 'Quran study',
-    caption: 'Daily Quran lessons are part of life here.',
-    poster: 'quran',
-    posterAlt: 'Children reading the Quran on wooden book stands',
-    videoUrl: videoFiles[2],
+    id: 'living',
+    label: 'Comfort & Sleeping',
+    blurb: 'Safe living space — trunks, rest areas and the home they share.',
+    items: [
+      {
+        title: 'Living arrangements',
+        caption: 'Boarding trunks and rest space beside the study hall.',
+        poster: 'living',
+        posterAlt: 'Residential living space with boarding trunks beside the study area',
+        videoUrl: videoFiles[4],
+      },
+      {
+        title: 'Our home in Cumilla',
+        caption: 'The orphanage grounds where the children live and grow.',
+        poster: 'reside',
+        posterAlt: 'The Hibatullah home and grounds in Fenua, Barura, Cumilla',
+        videoUrl: videoFiles[7],
+      },
+    ],
   },
   {
-    title: 'With their teachers',
-    caption: 'Adults stay close while the children learn.',
-    poster: 'hands',
-    posterAlt: 'A teacher at the blackboard with students in class',
-    videoUrl: videoFiles[3],
-  },
-  {
-    title: 'Morning lessons',
-    caption: 'Books open, desks filled, the day begins.',
-    poster: 'class1',
-    posterAlt: 'Students in white attire seated across the classroom',
-    videoUrl: videoFiles[4],
-  },
-  {
-    title: 'Focused study',
-    caption: 'Quiet concentration in the study hall.',
-    poster: 'class2',
-    posterAlt: 'Students focused on books while a teacher watches',
-    videoUrl: videoFiles[5],
-  },
-  {
-    title: 'Hifz circle',
-    caption: 'Memorizing and reciting together.',
-    poster: 'class3',
-    posterAlt: 'Boys studying with a teacher at the front of the room',
-    videoUrl: videoFiles[6],
-  },
-  {
-    title: 'Growing together',
-    caption: 'Seventy children share this home and its routines.',
-    poster: 'dorm',
-    posterAlt: 'A full classroom of students during lesson time',
-    videoUrl: videoFiles[7],
-  },
-  {
-    title: 'A day in class',
-    caption: 'From desks to Quran stands, learning fills the day.',
-    poster: 'class4',
-    posterAlt: 'Boys reading at long desks in the main hall',
-    videoUrl: videoFiles[8],
-  },
-  {
-    title: 'Care and guidance',
-    caption: 'Teachers sit close and guide each child.',
-    poster: 'meal',
-    posterAlt: 'A teacher guiding two students through a lesson',
-    videoUrl: videoFiles[9],
-  },
-  {
-    title: 'Our children',
-    caption: 'Faces and voices from the orphanage.',
-    poster: 'football',
-    posterAlt: 'Children seated for Quran study facing their teacher',
-    videoUrl: videoFiles[10],
-  },
-  {
-    title: 'Shared learning',
-    caption: 'Rows of students, one shared purpose.',
-    poster: 'class5',
-    posterAlt: 'Rows of students studying with books open',
-    videoUrl: videoFiles[11],
-  },
-  {
-    title: 'At home in Cumilla',
-    caption: 'The classrooms where they live and learn.',
-    poster: 'shoes',
-    posterAlt: 'Students and teachers gathered in the classroom',
-    videoUrl: videoFiles[12],
-  },
-  {
-    title: 'Evening study',
-    caption: 'Supervised study continues into the evening.',
-    poster: 'class6',
-    posterAlt: 'Children and teachers sharing the classroom space',
-    videoUrl: videoFiles[13],
-  },
-  {
-    title: 'Together each day',
-    caption: 'Learning, meals and rest under one roof.',
-    poster: 'hero',
-    posterAlt: 'Students seated together during class at Hibatullah Orphanage',
-    videoUrl: videoFiles[14],
+    id: 'eyecheck',
+    label: 'Madrasa student eye check',
+    blurb: 'Vision screening so every student can learn and recite with clear sight.',
+    items: [
+      {
+        title: 'Eye examination',
+        caption: 'A clinician checks a student’s eyes during a madrasa health visit.',
+        poster: 'eyecheck',
+        posterAlt: 'Madrasa student receiving an eye examination',
+        videoUrl: videoFiles[5],
+      },
+    ],
   },
 ];
 
@@ -163,8 +143,7 @@ function VideoPlayer({ item, source }) {
 }
 
 /**
- * Immersive cinema stage + filmstrip (not a card wall).
- * One active story fills the stage; the rest live in a scrollable strip below.
+ * Immersive cinema stage + filmstrip, filtered by life category.
  */
 export default function VideoGallery({
   title = (
@@ -177,13 +156,26 @@ export default function VideoGallery({
 }) {
   const labelId = useId();
   const stripRef = useRef(null);
+  const [categoryId, setCategoryId] = useState(childrenCategories[0].id);
   const [activeIndex, setActiveIndex] = useState(0);
   const [playing, setPlaying] = useState(false);
   const [stageKey, setStageKey] = useState(0);
 
-  const active = videos[activeIndex];
+  const category = useMemo(
+    () => childrenCategories.find((c) => c.id === categoryId) || childrenCategories[0],
+    [categoryId],
+  );
+  const videos = category.items;
+  const active = videos[activeIndex] || null;
   const source = mediaSource(active?.videoUrl);
   const showPlayer = playing && source;
+
+  const selectCategory = useCallback((id) => {
+    setCategoryId(id);
+    setActiveIndex(0);
+    setPlaying(false);
+    setStageKey((k) => k + 1);
+  }, []);
 
   const selectVideo = useCallback((index) => {
     setActiveIndex(index);
@@ -193,6 +185,7 @@ export default function VideoGallery({
 
   const step = useCallback(
     (delta) => {
+      if (!videos.length) return;
       const next = (activeIndex + delta + videos.length) % videos.length;
       selectVideo(next);
       const strip = stripRef.current;
@@ -200,7 +193,7 @@ export default function VideoGallery({
       const tile = strip.querySelector(`[data-vg-index="${next}"]`);
       tile?.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
     },
-    [activeIndex, selectVideo],
+    [activeIndex, selectVideo, videos.length],
   );
 
   useEffect(() => {
@@ -231,101 +224,130 @@ export default function VideoGallery({
           <p className="vgallery__intro">{intro}</p>
         </ScrollReveal>
 
-        <ScrollReveal delay={80} className="vgallery__stage-wrap">
-          <div className="vgallery__stage-layout">
-            <article
-              key={stageKey}
-              className={`vg-stage${showPlayer ? ' is-playing' : ''}`}
-              aria-labelledby={labelId}
-            >
-              {showPlayer ? (
-                <VideoPlayer item={active} source={source} />
-              ) : (
-                <>
-                  <Img
-                    name={active.poster}
-                    alt={active.posterAlt}
-                    className="img--fill vg-stage__img"
-                    sizes="(min-width: 1024px) 70vw, 100vw"
-                    priority
-                  />
-                  <div className="vg-stage__shade" aria-hidden="true" />
-                  <button
-                    type="button"
-                    className="vg-play"
-                    onClick={() => source && setPlaying(true)}
-                    disabled={!source}
-                    aria-label={source ? `Play video: ${active.title}` : `${active.title} video unavailable`}
-                  >
-                    <span className="vg-play__ring" aria-hidden="true" />
-                    <Icon name="play" />
-                  </button>
-                </>
-              )}
-            </article>
-
-            <div className="vgallery__meta">
-              <p className="vgallery__index">
-                <span className="vgallery__index-num">{String(activeIndex + 1).padStart(2, '0')}</span>
-                <span className="vgallery__index-sep" aria-hidden="true" />
-                <span>{String(videos.length).padStart(2, '0')}</span>
-              </p>
-              <h3 id={labelId} className="vgallery__meta-title">
-                {active.title}
-              </h3>
-              <p className="vgallery__meta-caption">{active.caption}</p>
-              <div className="vgallery__nav">
-                <button type="button" className="vg-nav-btn" onClick={() => step(-1)} aria-label="Previous video">
-                  <Icon name="chevronLeft" />
-                </button>
-                <button type="button" className="vg-nav-btn" onClick={() => step(1)} aria-label="Next video">
-                  <Icon name="chevronRight" />
-                </button>
-                {source && !showPlayer && (
-                  <button type="button" className="vg-watch" onClick={() => setPlaying(true)}>
-                    <Icon name="play" />
-                    Watch
-                  </button>
-                )}
-              </div>
-            </div>
-          </div>
-        </ScrollReveal>
-
-        <ScrollReveal delay={140} className="vgallery__strip-wrap">
-          <div className="vgallery__strip-head">
-            <p className="vgallery__strip-label">More moments</p>
-            <p className="vgallery__strip-hint">Scroll or use the arrows</p>
-          </div>
-          <div
-            ref={stripRef}
-            className="vgallery__strip"
-            role="listbox"
-            aria-label="Choose a video"
-            tabIndex={0}
-          >
-            {videos.map((item, index) => {
-              const selected = index === activeIndex;
+        <ScrollReveal delay={40} className="vgallery__cats-wrap">
+          <div className="vgallery__cats" role="tablist" aria-label="Life categories">
+            {childrenCategories.map((cat) => {
+              const selected = cat.id === categoryId;
               return (
                 <button
-                  key={`${item.title}-${index}`}
+                  key={cat.id}
                   type="button"
-                  role="option"
+                  role="tab"
                   aria-selected={selected}
-                  data-vg-index={index}
-                  className={`vg-tile${selected ? ' is-active' : ''}`}
-                  onClick={() => selectVideo(index)}
-                  style={{ '--tile-i': index }}
+                  className={`vgallery__cat${selected ? ' is-selected' : ''}`}
+                  onClick={() => selectCategory(cat.id)}
                 >
-                  <span className="vg-tile__media">
-                    <Img name={item.poster} alt="" className="img--fill" sizes="180px" />
-                  </span>
-                  <span className="vg-tile__label">{item.title}</span>
+                  {cat.label}
                 </button>
               );
             })}
           </div>
+          <p className="vgallery__cat-blurb">{category.blurb}</p>
         </ScrollReveal>
+
+        {!videos.length ? (
+          <ScrollReveal delay={80} className="vgallery__pending">
+            <p>{category.pending || 'Media for this category is coming soon.'}</p>
+          </ScrollReveal>
+        ) : (
+          <>
+            <ScrollReveal delay={80} className="vgallery__stage-wrap">
+              <div className="vgallery__stage-layout">
+                <article
+                  key={stageKey}
+                  className={`vg-stage${showPlayer ? ' is-playing' : ''}`}
+                  aria-labelledby={labelId}
+                >
+                  {showPlayer ? (
+                    <VideoPlayer item={active} source={source} />
+                  ) : (
+                    <>
+                      <Img
+                        name={active.poster}
+                        alt={active.posterAlt}
+                        className="img--fill vg-stage__img"
+                        sizes="(min-width: 1024px) 70vw, 100vw"
+                        priority
+                      />
+                      <div className="vg-stage__shade" aria-hidden="true" />
+                      <button
+                        type="button"
+                        className="vg-play"
+                        onClick={() => source && setPlaying(true)}
+                        disabled={!source}
+                        aria-label={source ? `Play video: ${active.title}` : `${active.title} video unavailable`}
+                      >
+                        <span className="vg-play__ring" aria-hidden="true" />
+                        <Icon name="play" />
+                      </button>
+                    </>
+                  )}
+                </article>
+
+                <div className="vgallery__meta">
+                  <p className="vgallery__index">
+                    <span className="vgallery__index-num">{String(activeIndex + 1).padStart(2, '0')}</span>
+                    <span className="vgallery__index-sep" aria-hidden="true" />
+                    <span>{String(videos.length).padStart(2, '0')}</span>
+                  </p>
+                  <h3 id={labelId} className="vgallery__meta-title">
+                    {active.title}
+                  </h3>
+                  <p className="vgallery__meta-caption">{active.caption}</p>
+                  <div className="vgallery__nav">
+                    <button type="button" className="vg-nav-btn" onClick={() => step(-1)} aria-label="Previous video">
+                      <Icon name="chevronLeft" />
+                    </button>
+                    <button type="button" className="vg-nav-btn" onClick={() => step(1)} aria-label="Next video">
+                      <Icon name="chevronRight" />
+                    </button>
+                    {source && !showPlayer && (
+                      <button type="button" className="vg-watch" onClick={() => setPlaying(true)}>
+                        <Icon name="play" />
+                        Watch
+                      </button>
+                    )}
+                  </div>
+                </div>
+              </div>
+            </ScrollReveal>
+
+            <ScrollReveal delay={140} className="vgallery__strip-wrap">
+              <div className="vgallery__strip-head">
+                <p className="vgallery__strip-label">More in this category</p>
+                <p className="vgallery__strip-hint">Scroll or use the arrows</p>
+              </div>
+              <div
+                ref={stripRef}
+                className="vgallery__strip"
+                role="listbox"
+                aria-label={`Choose a ${category.label} moment`}
+                tabIndex={0}
+              >
+                {videos.map((item, index) => {
+                  const selected = index === activeIndex;
+                  return (
+                    <button
+                      key={`${category.id}-${item.title}-${index}`}
+                      type="button"
+                      role="option"
+                      aria-selected={selected}
+                      data-vg-index={index}
+                      className={`vg-tile${selected ? ' is-active' : ''}`}
+                      onClick={() => selectVideo(index)}
+                      style={{ '--tile-i': index }}
+                    >
+                      <span className="vg-tile__media">
+                        <Img name={item.poster} alt="" className="img--fill" sizes="180px" />
+                      </span>
+                      <span className="vg-tile__label">{item.title}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </ScrollReveal>
+          </>
+        )}
       </div>
     </section>
   );

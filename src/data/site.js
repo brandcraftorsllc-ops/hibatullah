@@ -78,7 +78,7 @@ export const legal = {
     title: 'Privacy',
     body: [
       'We only keep the details you give us when you send us a message. We use them to reply to you and, if you ask, to send news about the children.',
-      'Donations are processed by Zeffy. Your card and bank details go directly to Zeffy and are never seen or stored by us.',
+      'Donations are processed securely by Stripe. Your card details go directly to Stripe and are never seen or stored by us.',
       `Write to ${site.email} at any time and we will remove your details.`,
     ],
   },
@@ -86,7 +86,7 @@ export const legal = {
     title: 'Donation Policy',
     body: [
       `${site.name} is a U.S. ${site.status} (EIN ${site.ein}). Donations are tax-deductible to the extent allowed by law.`,
-      'Gifts are processed securely on Zeffy, which emails you a receipt. Zeffy charges nonprofits no platform fees.',
+      'Gifts are processed securely by Stripe. Stripe emails a receipt for successful payments.',
       'Monthly gifts can be paused or cancelled at any time.',
       `Your gifts care for the ${facts.children} children who live at our home in ${site.location}: their boarding, meals and education.`,
     ],
@@ -94,15 +94,14 @@ export const legal = {
 };
 
 // ---------- Quick Give ----------
-export const quickGiveAmounts = [4, 22, 35, 70, 105];
+export const quickGiveAmounts = [5, 10, 25, 50];
 /** Message shown for the selected amount. Only statements derived from confirmed prices. */
 export function quickGiveMessage(amount, monthly) {
   switch (amount) {
-    case 4: return '$4 is one meal.';
-    case 22:
-      return monthly ? "$22 a month covers one child's meals." : "$22 gift selected.";
-    case 35: return monthly ? '$35 a month fully sponsors one child.' : '$35 gift selected.';
-    case 105: return monthly ? '$105 a month sponsors three children.' : '$105 gift selected.';
+    case 5: return monthly ? '$5 a month gift selected.' : '$5 gift selected.';
+    case 10: return monthly ? '$10 a month gift selected.' : '$10 gift selected.';
+    case 25: return monthly ? '$25 a month gift selected.' : '$25 gift selected.';
+    case 50: return monthly ? '$50 a month gift selected.' : '$50 gift selected.';
     default:
       return amount > 0
         ? `$${amount}${monthly ? ' a month' : ''} gift selected.`
@@ -195,7 +194,7 @@ export const giveOptions = [
     title: 'Give once',
     price: '$4 to $105',
     per: 'or any amount',
-    line: 'Choose $4, $35, $70, $105 or your own amount.',
+    line: 'Choose $5, $10, $25, $50 or your own amount.',
     image: 'quran',
     alt: 'Children reading the Quran on wooden book stands',
     cta: 'Give once',
@@ -226,7 +225,7 @@ export const giveOptions = [
 
 export const givingSteps = [
   { title: 'Pick an amount', line: `$${facts.sponsorMonthly} a month sponsors a child, $22 feeds one, or give any amount once.` },
-  { title: 'Give securely on Zeffy', line: 'Pay by card, ACH, Apple Pay or Google Pay. Zeffy emails your receipt.' },
+  { title: 'Give securely with Stripe', line: 'Pay by card on Stripe’s secure checkout. A receipt arrives by email.' },
   { title: 'Your gift reaches the children', line: `It cares for the ${facts.children} children living at our home in ${site.locationShort}.` },
 ];
 
@@ -238,19 +237,22 @@ export const specialProject = {
   active: true,
   badge: 'Active project',
   eyebrow: 'Building for more children',
-  title: 'Third-floor extension',
-  titleAccent: 'underway',
-  lead: `More children are now part of the Hibatullah family. We are extending a new third floor so every child has room to live, learn and rest with dignity.`,
-  body: 'This is a special project running at our madrasa — separate from monthly sponsorship. Your gift helps build the space our growing family needs.',
+  title: "With Your Help, We're Building",
+  titleAccent: 'Our Third Floor',
+  lead:
+    'Our family of children has grown. The third floor is under construction now — adding safe rooms so every boy has space to sleep, study and grow with dignity.',
+  body:
+    'This is a special building project at our madrasa in Cumilla, separate from monthly child sponsorship. Gifts marked for the third floor go directly toward finishing the structure: walls, rooms and the shelter our children need.',
   needs: [
-    { icon: 'house', title: 'More beds & rooms', line: 'Safe sleeping space as our family grows.' },
-    { icon: 'book', title: 'Learning space', line: 'Room for Qur’an class and daily lessons.' },
-    { icon: 'users', title: 'Room to welcome', line: 'Capacity for children still waiting for a home.' },
+    { icon: 'house', title: 'Safe rooms & beds', line: 'Finished space where growing numbers of children can rest.' },
+    { icon: 'book', title: 'Room to learn', line: 'Quiet places for Qur’an class and daily lessons.' },
+    { icon: 'users', title: 'Space to welcome', line: 'Capacity for orphaned children still waiting for a home.' },
   ],
-  note: 'On the donation form, mention “Third-floor extension” so we can direct your gift to this project.',
+  note: 'Choose “Donate to this project” and we will direct your gift to the third-floor build.',
   cta: 'Donate to this project',
-  image: 'dorm',
-  imageAlt: 'Students learning together in the classroom at Hibatullah Orphanage',
+  image: 'construction',
+  imageAlt: 'Third-floor construction underway at Hibatullah Orphanage',
+  donationNote: 'Third-floor extension',
 };
 
 export const charityFacts = [
@@ -296,19 +298,19 @@ export const faqs = [
   },
   {
     q: 'Can I give just once?',
-    a: 'Yes. One-time presets are $4, $35, $70, $105, or custom.',
+    a: 'Yes. One-time presets are $5, $10, $25, $50, or custom.',
   },
   {
     q: 'Is my donation tax-deductible?',
-    a: `Yes. ${site.name} is a 501(c)(3) public charity (EIN ${site.ein}). Donations are deductible to the extent allowed by law, and Zeffy emails a receipt.`,
+    a: `Yes. ${site.name} is a 501(c)(3) public charity (EIN ${site.ein}). Donations are deductible to the extent allowed by law, and Stripe emails a receipt.`,
   },
   {
     q: 'How do I pay, and can I stop a monthly gift?',
-    a: 'Card, ACH, Apple Pay, Google Pay. You can pause or cancel a monthly gift at any time.',
+    a: 'Pay securely by card through Stripe Checkout. You can pause or cancel a monthly gift at any time from the receipt email or by contacting us.',
   },
   {
-    q: 'Does Zeffy take a cut?',
-    a: 'No. Zeffy charges nonprofits no platform fees and is funded by optional donor tips, which can be set to $0.',
+    q: 'Is my card information safe?',
+    a: 'Yes. Payments are processed by Stripe. Your card details are entered on Stripe’s secure page and never touch our servers.',
   },
 ];
 
@@ -387,16 +389,16 @@ export const sponsorCovers = [
 export const sponsorPlans = [
   { id: 'one', label: 'One child', price: `$${facts.sponsorMonthly}`, per: 'a month', line: 'Accommodation, food, education, healthcare and Islamic upbringing for one child.', featured: true },
   { id: 'three', label: 'Three children', price: '$105', per: 'a month', line: 'Multiply your impact across three children.' },
-  { id: 'once', label: 'One-time gift', price: 'Any amount', per: 'once', line: 'Give $4, $35, $70, $105 or your own amount.' },
+  { id: 'once', label: 'One-time gift', price: 'Any amount', per: 'once', line: 'Give $5, $10, $25, $50 or your own amount.' },
 ];
 export const sponsorSteps = [
   { title: 'Choose your gift', line: `$${facts.sponsorMonthly} a month sponsors one child. $105 sponsors three.` },
-  { title: 'Give securely on Zeffy', line: 'Card, ACH, Apple Pay or Google Pay. A receipt arrives by email.' },
+  { title: 'Give securely with Stripe', line: 'Pay by card on Stripe’s secure checkout. A receipt arrives by email.' },
   { title: 'A child is cared for', line: `Your gift supports a child at our home in ${site.locationShort}.` },
 ];
 export const sponsorTrust = [
   { icon: 'receipt', title: 'Tax-deductible', line: `501(c)(3) public charity, EIN ${site.ein}.` },
-  { icon: 'shieldCheck', title: 'Secure payment', line: 'Processed on Zeffy: card, ACH, Apple Pay, Google Pay.' },
+  { icon: 'shieldCheck', title: 'Secure payment', line: 'Processed by Stripe — your card details never touch our site.' },
   { icon: 'circleX', title: 'Cancel anytime', line: 'Pause or cancel a monthly gift at any time.' },
 ];
 export const updatesTrustItem = { icon: 'fileText', title: 'Transparent stewardship', line: 'Your gift reaches children with care and accountability.' };

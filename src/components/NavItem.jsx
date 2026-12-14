@@ -1,7 +1,7 @@
 import AppLink from './AppLink.jsx';
 import DonateLink from './DonateLink.jsx';
 
-/** Renders a site nav entry (route/hash or Zeffy donate). */
+/** Renders a site nav entry (route/hash or Stripe donate). */
 export default function NavItem({ item, className, onClick }) {
   if (item.donate) {
     return (

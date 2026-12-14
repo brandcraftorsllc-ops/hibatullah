@@ -5,8 +5,7 @@ import path from 'node:path';
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { loadEnv } from './env.js';
-import donation from '../api/donation.js';
-import sponsorship from '../api/sponsorship.js';
+import createCheckoutSession from '../api/create-checkout-session.js';
 import message from '../api/message.js';
 
 loadEnv();
@@ -18,8 +17,7 @@ app.set('trust proxy', 1);
 app.use(express.json({ limit: '20kb' }));
 
 const wrap = (fn) => (req, res, next) => Promise.resolve(fn(req, res)).catch(next);
-app.all('/api/donation', wrap(donation));
-app.all('/api/sponsorship', wrap(sponsorship));
+app.all('/api/create-checkout-session', wrap(createCheckoutSession));
 app.all('/api/message', wrap(message));
 app.use('/api', (req, res) => res.status(404).json({ ok: false, error: 'Not found.' }));
 

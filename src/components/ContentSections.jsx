@@ -149,8 +149,8 @@ export function ResidentialSection() {
         <ScrollReveal className="reside__media">
           <figure className="reside__photo">
             <Img
-              name="class1"
-              alt="Students learning together in the classroom at Hibatullah Orphanage"
+              name="reside"
+              alt="The Hibatullah home and grounds in Fenua, Barura, Cumilla"
               className="img--fill"
               sizes="(min-width: 900px) 46vw, 100vw"
             />
@@ -226,7 +226,7 @@ export function SpecialProject({ className = '' }) {
             ))}
           </ul>
           <ScrollReveal className="project__actions">
-            <DonateLink className="btn btn--primary">
+            <DonateLink className="btn btn--primary" note={specialProject.donationNote || ''}>
               <Icon name="heart" />
               {specialProject.cta}
             </DonateLink>

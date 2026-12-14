@@ -274,17 +274,17 @@
 .impact__icon svg { width: 1.75rem; height: 1.75rem; }
 .impact__value {
   font-family: var(--font-heading);
-  font-size: clamp(2.4rem, 5vw, 3.2rem);
+  font-size: clamp(3.15rem, 6.5vw, 4.35rem);
   font-weight: 700;
-  line-height: 1;
+  line-height: 0.95;
   color: rgb(var(--navy));
-  letter-spacing: -0.02em;
+  letter-spacing: -0.03em;
 }
 .impact__label {
   max-width: 16ch;
-  font-size: 0.95rem;
+  font-size: 1.05rem;
   font-weight: 600;
-  line-height: 1.35;
+  line-height: 1.3;
   color: rgb(var(--navy) / 0.88);
 }
 @media (min-width: 900px) {

@@ -1,7 +1,10 @@
 // Site-wide switches and external links. Change values here, not in components.
 
-/** Every Donate / Sponsor / Give button opens this Zeffy donation form. */
-export const ZEFFY_URL = 'https://www.zeffy.com/en-US/donation-form/sponsor-an-orphan-for-dollar30-a-month';
+/**
+ * Default gift when a Donate button does not pass an amount (header, footer, CTAs).
+ * Quick Give uses its own selected amount instead.
+ */
+export const DEFAULT_DONATION_AMOUNT = 25;
 
 /**
  * HOLD until the client confirms both Zakat eligibility and any regular-update

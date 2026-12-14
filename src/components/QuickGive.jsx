@@ -3,7 +3,7 @@ import DonateLink from './DonateLink.jsx';
 import Icon from './Icon.jsx';
 import Img from './Img.jsx';
 import Logo from './Logo.jsx';
-import { facts, quickGiveAmounts, quickGiveMessage, quickGiveTrust } from '../data/site.js';
+import { quickGiveAmounts, quickGiveMessage, quickGiveTrust } from '../data/site.js';
 import '../styles/quick-give.css';
 
 const formatAmount = (n) => (Number.isInteger(n) ? String(n) : n.toFixed(2));
@@ -16,11 +16,11 @@ const TRUST_ICONS = {
 
 /**
  * Quick Give panel under the hero: photo + donation controls.
- * Zeffy cannot be prefilled, so the selection only shapes the button label.
+ * Selected amount and frequency are passed into Stripe Checkout.
  */
 export default function QuickGive() {
   const [monthly, setMonthly] = useState(true);
-  const [amount, setAmount] = useState(facts.sponsorMonthly);
+  const [amount, setAmount] = useState(quickGiveAmounts[2] ?? 25);
   const [custom, setCustom] = useState('');
   const customRef = useRef(null);
   const isCustom = amount === 'custom';
@@ -118,7 +118,12 @@ export default function QuickGive() {
               </label>
             )}
 
-            <DonateLink className="quick-give__cta" aria-label={`${ctaLabel} on Zeffy, our secure donation form`}>
+            <DonateLink
+              className="quick-give__cta"
+              amount={selectedAmount > 0 ? selectedAmount : undefined}
+              monthly={monthly}
+              aria-label={`${ctaLabel} via Stripe secure checkout`}
+            >
               <Icon name="heart" />
               <span>{ctaLabel}</span>
               <Icon name="arrowRight" />
