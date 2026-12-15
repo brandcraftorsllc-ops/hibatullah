@@ -39,9 +39,7 @@ export const facts = {
 
 // Slim scrolling bar at the very top of every page.
 export const tickerItems = [
-  { text: 'I and the one who looks after an orphan will be in Paradise like this.', source: 'The Prophet ﷺ' },
   { text: 'And they give food, despite their love for it, to the needy, the orphan, and the captive.', source: 'Quran 76:8' },
-  { text: 'Seeking knowledge is an obligation upon every Muslim.' },
   { text: 'So as for the orphan, do not oppress him.', source: 'Quran 93:9' },
 ];
 
