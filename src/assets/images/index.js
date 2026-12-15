@@ -61,6 +61,9 @@ import construction680 from './construction-680.webp';
 import independence480 from './independence-480.webp';
 import independence800 from './independence-800.webp';
 import independence1024 from './independence-1024.webp';
+import buildSite480 from './buildSite-480.webp';
+import buildSite800 from './buildSite-800.webp';
+import buildSite848 from './buildSite-848.webp';
 
 export const images = {
   hero: {
@@ -202,5 +205,12 @@ export const images = {
     srcSet: [[independence480, 480], [independence800, 800], [independence1024, 1024]],
     placeholder:
       'data:image/webp;base64,UklGRtAAAABXRUJQVlA4IMQAAACQBQCdASoYABIAPu1ur1IppiQiqAgBMB2JYwDGgagAttVzexcv5dWL41q0ZatrDjJm3mhXgAD+sN1Q0roaU0L+De2xVv50YRwRaMJAAqBZSahNgMdEra+PLdwXB46NxCqJGittlAUIGlNLv0OBIsFuA3Pz/5iY5mghmIthJL+ebUu9BFSF5H+dm6UdfmI9sEdxA01FmUUXGdre7t9Ysa1l9bgzMyGHRmNbH0+HheEegeMkrS3jlw3fYKme0HsPbV6dggAA',
+  },
+  buildSite: {
+    width: 848,
+    height: 480,
+    srcSet: [[buildSite480, 480], [buildSite800, 800], [buildSite848, 848]],
+    placeholder:
+      'data:image/webp;base64,UklGRqgAAABXRUJQVlA4IJwAAAAQBACdASoYAA4APu1iqU2ppaOiMAgBMB2JZQCsAdwAalPtXWmXMcKzwAD+hojB5M1qcGlIOP5p/pMNfK6x6IqlRftwL+aAouyO1Sg85k+oeqFADhOxoRkTqUZWiE/dH9VTaUlPsvjehkUqY8JiRmLciRi4tprHYnMOP67642Na/kCl50maUqZejZBwtKy5TpBzJI5bKq3blTUAAAA=',
   },
 };

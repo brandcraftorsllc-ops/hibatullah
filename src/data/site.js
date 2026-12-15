@@ -251,6 +251,11 @@ export const specialProject = {
     { icon: 'book', title: 'Room to learn', line: 'Quiet places for Qur’an class and daily lessons.' },
     { icon: 'users', title: 'Space to welcome', line: 'Capacity for orphaned children still waiting for a home.' },
   ],
+  ticker: [
+    'Purchasing 20 computers.',
+    'Providing breakfast for students.',
+    'Improving student facilities and accommodation.',
+  ],
   note: 'Choose “Donate to this project” and we will direct your gift to the third-floor build.',
   cta: 'Donate to this project',
   image: 'construction',

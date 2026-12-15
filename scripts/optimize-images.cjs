@@ -36,6 +36,8 @@ const SOURCES = {
   eyecheck: 'eye-check-source.jpg',
   // Third-floor build — exterior of the madrasa with upper floor under construction
   construction: 'third-floor-building.png',
+  // Third-floor work site — lumber / pillars on the deck
+  buildSite: 'construction-source.jpg',
   // Students & teachers celebrating Bangladesh Independence Day
   independence: 'independence-day-1.jpg',
 };

@@ -306,6 +306,56 @@
   background:
     linear-gradient(165deg, rgb(var(--page)) 0%, rgb(var(--mist) / 0.45) 48%, rgb(var(--page)) 100%);
 }
+.project-ticker {
+  overflow: hidden;
+  margin: 0 0 clamp(1.5rem, 3.5vw, 2.25rem);
+  background: rgb(var(--navy));
+  color: rgb(var(--white));
+}
+.project-ticker__track {
+  display: flex;
+  width: max-content;
+  animation: project-ticker-scroll 42s linear infinite;
+}
+.project-ticker:hover .project-ticker__track,
+.project-ticker:focus-within .project-ticker__track {
+  animation-play-state: paused;
+}
+.project-ticker__list {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.project-ticker__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.7rem 1.75rem 0.7rem 0;
+  white-space: nowrap;
+}
+.project-ticker__star {
+  color: rgb(var(--sky));
+  font-size: 0.8rem;
+}
+.project-ticker__text {
+  font-family: var(--font-heading);
+  font-size: clamp(0.95rem, 1.4vw, 1.08rem);
+  font-weight: 700;
+  font-style: italic;
+  letter-spacing: 0.01em;
+}
+@keyframes project-ticker-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .project-ticker { overflow-x: auto; }
+  .project-ticker__track { animation: none; }
+  .project-ticker__list[aria-hidden='true'] { display: none; }
+}
 .project__grid {
   display: grid;
   gap: clamp(1.75rem, 4vw, 3.25rem);
@@ -448,18 +498,27 @@
   padding-block: clamp(3rem, 6vw, 5rem);
   background: rgb(var(--white));
 }
+.reside__wrap {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.5rem, 3.5vw, 2.25rem);
+}
 .reside__grid {
   display: grid;
   gap: clamp(1.75rem, 4vw, 3rem);
-  align-items: center;
+  align-items: flex-start;
 }
-.reside__media {
-  position: relative;
+.reside__media,
+.reside__body {
   min-width: 0;
+  align-self: flex-start;
+  margin: 0;
+  padding: 0;
 }
 .reside__photo {
   position: relative;
   overflow: hidden;
+  margin: 0;
   aspect-ratio: 5 / 4;
   border-radius: 4px 36px 4px 36px;
   background: rgb(var(--mist));
@@ -470,7 +529,7 @@
 }
 .reside__photo:hover img { transform: scale(1.035); }
 .reside__map {
-  margin-top: 0.85rem;
+  width: 100%;
   overflow: hidden;
   border-radius: 4px 20px 4px 20px;
   border: 1px solid rgb(var(--sky) / 0.55);
@@ -480,7 +539,7 @@
 .reside__map-frame {
   display: block;
   width: 100%;
-  height: clamp(11.5rem, 28vw, 14.5rem);
+  height: clamp(14rem, 36vw, 22rem);
   border: 0;
 }
 .reside__map-link {
@@ -506,17 +565,17 @@
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  margin-top: 0.75rem;
+  margin: 0.75rem 0 0;
   font-size: 0.9rem;
   font-weight: 700;
   color: rgb(var(--navy) / 0.78);
 }
 .reside__caption svg { color: rgb(var(--blue)); }
-.reside__body { min-width: 0; }
 .reside__eyebrow {
   display: flex;
   align-items: center;
   gap: 0.85rem;
+  margin: 0;
   font-size: 0.8rem;
   font-weight: 800;
   letter-spacing: 0.14em;
@@ -530,7 +589,7 @@
   background: rgb(var(--blue) / 0.45);
 }
 .reside__title {
-  margin-top: 0.65rem;
+  margin: 0.65rem 0 0;
   max-width: 16ch;
   font-size: clamp(1.9rem, 4vw, 2.85rem);
   line-height: 1.1;
@@ -543,7 +602,7 @@
   color: rgb(var(--blue));
 }
 .reside__intro {
-  margin-top: 0.85rem;
+  margin: 0.85rem 0 0;
   max-width: 42ch;
   font-family: var(--font-heading);
   font-size: clamp(1.02rem, 1.5vw, 1.15rem);
@@ -592,8 +651,10 @@
   .reside__grid {
     grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
     gap: clamp(2rem, 4vw, 3.5rem);
+    align-items: flex-start;
   }
   .reside__photo { aspect-ratio: 4 / 4.6; min-height: 28rem; }
+  .reside__map-frame { height: clamp(16rem, 28vw, 24rem); }
 }
 
 /* Shared feature card styles (other sections) ---------- */

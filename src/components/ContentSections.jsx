@@ -149,59 +149,85 @@ export function ResidentialSection() {
 
   return (
     <section className="reside" aria-labelledby="reside-title">
-      <div className="wrap reside__grid">
-        <ScrollReveal className="reside__media">
-          <figure className="reside__photo">
-            <Img
-              name="construction"
-              alt="Hibatullah Markazul Ulum Islamia Madrasa and Orphanage building in Cumilla"
-              className="img--fill"
-              sizes="(min-width: 900px) 46vw, 100vw"
-            />
-          </figure>
-          <div className="reside__map">
-            <iframe
-              className="reside__map-frame"
-              title={`Map of ${site.location}`}
-              src={mapSrc}
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              allowFullScreen
-            />
-            <a className="reside__map-link" href={mapLink} target="_blank" rel="noopener noreferrer">
+      <div className="wrap reside__wrap">
+        <div className="reside__grid">
+          <div className="reside__media">
+            <figure className="reside__photo">
+              <Img
+                name="buildSite"
+                alt="Third-floor construction site with timber and pillars at Hibatullah Orphanage"
+                className="img--fill"
+                sizes="(min-width: 900px) 46vw, 100vw"
+              />
+            </figure>
+            <p className="reside__caption">
               <Icon name="mapPin" className="i-4" />
-              Open live map — {site.location}
-            </a>
+              {site.locationShort}
+            </p>
           </div>
-          <p className="reside__caption">
+          <div className="reside__body">
+            <p className="reside__eyebrow">A fully residential home</p>
+            <h2 id="reside-title" className="reside__title">
+              A place to live, learn and <em>grow together</em>.
+            </h2>
+            <p className="reside__intro">
+              Orphaned and destitute children find a home, meals, Qur’an and modern education — under one roof.
+            </p>
+            <ul className="reside__list">
+              {residentialPoints.map((point) => (
+                <li key={point.title} className="reside__item">
+                  <span className="reside__icon" aria-hidden="true">
+                    <Icon name={point.icon} strokeWidth={1.7} />
+                  </span>
+                  <div>
+                    <h3 className="reside__item-title">{point.title}</h3>
+                    <p className="reside__item-line">{point.line}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+        <div className="reside__map">
+          <iframe
+            className="reside__map-frame"
+            title={`Map of ${site.location}`}
+            src={mapSrc}
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            allowFullScreen
+          />
+          <a className="reside__map-link" href={mapLink} target="_blank" rel="noopener noreferrer">
             <Icon name="mapPin" className="i-4" />
-            {site.locationShort}
-          </p>
-        </ScrollReveal>
-        <div className="reside__body">
-          <p className="reside__eyebrow">A fully residential home</p>
-          <h2 id="reside-title" className="reside__title">
-            A place to live, learn and <em>grow together</em>.
-          </h2>
-          <p className="reside__intro">
-            Orphaned and destitute children find a home, meals, Qur’an and modern education — under one roof.
-          </p>
-          <ul className="reside__list">
-            {residentialPoints.map((point, index) => (
-              <ScrollReveal as="li" key={point.title} delay={index * 70} className="reside__item">
-                <span className="reside__icon" aria-hidden="true">
-                  <Icon name={point.icon} strokeWidth={1.7} />
-                </span>
-                <div>
-                  <h3 className="reside__item-title">{point.title}</h3>
-                  <p className="reside__item-line">{point.line}</p>
-                </div>
-              </ScrollReveal>
-            ))}
-          </ul>
+            Open live map — {site.location}
+          </a>
         </div>
       </div>
     </section>
+  );
+}
+
+function ProjectTicker({ items }) {
+  if (!items?.length) return null;
+  const renderList = (hidden = false) => (
+    <ul className="project-ticker__list" aria-hidden={hidden || undefined}>
+      {items.map((item) => (
+        <li key={`${hidden ? 'dup-' : ''}${item}`} className="project-ticker__item">
+          <span className="project-ticker__star" aria-hidden="true">
+            ✦
+          </span>
+          <span className="project-ticker__text">{item}</span>
+        </li>
+      ))}
+    </ul>
+  );
+  return (
+    <div className="project-ticker" role="region" aria-label="Current project priorities">
+      <div className="project-ticker__track">
+        {renderList()}
+        {renderList(true)}
+      </div>
+    </div>
   );
 }
 
@@ -211,6 +237,7 @@ export function SpecialProject({ className = '' }) {
 
   return (
     <section id="project" className={`project section--anchor ${className}`.trim()} aria-labelledby="project-title">
+      <ProjectTicker items={specialProject.ticker} />
       <div className="wrap project__grid">
         <ScrollReveal className="project__media">
           <figure className="project__photo">
