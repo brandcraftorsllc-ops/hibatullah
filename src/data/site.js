@@ -40,7 +40,6 @@ export const facts = {
 // Slim scrolling bar at the very top of every page.
 export const tickerItems = [
   { text: 'And they give food, despite their love for it, to the needy, the orphan, and the captive.', source: 'Quran 76:8' },
-  { text: 'So as for the orphan, do not oppress him.', source: 'Quran 93:9' },
 ];
 
 // Full site menu. Desktop shows the first 5; the rest open under the ⋯ menu.
