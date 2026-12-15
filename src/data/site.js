@@ -13,6 +13,12 @@ export const site = {
   emailHref: 'mailto:shahnewazh6@gmail.com',
   location: 'Fenua, Barura, Cumilla, Bangladesh',
   locationShort: 'Cumilla, Bangladesh',
+  /** Approximate map pin for Fenua, Barura, Cumilla (interactive embed). */
+  map: {
+    lat: 23.35,
+    lng: 91.07,
+    zoom: 14,
+  },
   usBase: 'Evanston, Illinois',
   ein: '41-3708137',
   status: '501(c)(3) public charity',
@@ -33,9 +39,9 @@ export const facts = {
 
 // Slim scrolling bar at the very top of every page.
 export const tickerItems = [
-  { text: 'I and the one who looks after an orphan will be in Paradise like this.', source: 'The Prophet ﷺ, Sahih al-Bukhari 6005' },
+  { text: 'I and the one who looks after an orphan will be in Paradise like this.', source: 'The Prophet ﷺ' },
   { text: 'And they give food, despite their love for it, to the needy, the orphan, and the captive.', source: 'Quran 76:8' },
-  { text: 'Seeking knowledge is an obligation upon every Muslim.', source: 'Sunan Ibn Majah 224' },
+  { text: 'Seeking knowledge is an obligation upon every Muslim.' },
   { text: 'So as for the orphan, do not oppress him.', source: 'Quran 93:9' },
 ];
 

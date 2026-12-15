@@ -143,18 +143,36 @@ export function NumbersStrip() {
 }
 
 export function ResidentialSection() {
+  const { lat, lng, zoom } = site.map;
+  const mapSrc = `https://www.openstreetmap.org/export/embed.html?bbox=${lng - 0.02}%2C${lat - 0.015}%2C${lng + 0.02}%2C${lat + 0.015}&layer=mapnik&marker=${lat}%2C${lng}`;
+  const mapLink = `https://www.openstreetmap.org/?mlat=${lat}&mlon=${lng}#map=${zoom}/${lat}/${lng}`;
+
   return (
     <section className="reside" aria-labelledby="reside-title">
       <div className="wrap reside__grid">
         <ScrollReveal className="reside__media">
           <figure className="reside__photo">
             <Img
-              name="reside"
-              alt="The Hibatullah home and grounds in Fenua, Barura, Cumilla"
+              name="construction"
+              alt="Hibatullah Markazul Ulum Islamia Madrasa and Orphanage building in Cumilla"
               className="img--fill"
               sizes="(min-width: 900px) 46vw, 100vw"
             />
           </figure>
+          <div className="reside__map">
+            <iframe
+              className="reside__map-frame"
+              title={`Map of ${site.location}`}
+              src={mapSrc}
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              allowFullScreen
+            />
+            <a className="reside__map-link" href={mapLink} target="_blank" rel="noopener noreferrer">
+              <Icon name="mapPin" className="i-4" />
+              Open live map — {site.location}
+            </a>
+          </div>
           <p className="reside__caption">
             <Icon name="mapPin" className="i-4" />
             {site.locationShort}

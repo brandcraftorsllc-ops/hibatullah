@@ -5,10 +5,10 @@ function TickerItems({ hidden = false }) {
   return (
     <ul className="ticker__list" aria-hidden={hidden || undefined}>
       {tickerItems.map((item) => (
-        <li key={item.source} className="ticker__item">
+        <li key={item.text} className="ticker__item">
           <span className="ticker__star" aria-hidden="true">✦</span>
           <q className="ticker__text">{item.text}</q>
-          <span className="ticker__source">({item.source})</span>
+          {item.source ? <span className="ticker__source">({item.source})</span> : null}
         </li>
       ))}
       <li className="ticker__item">

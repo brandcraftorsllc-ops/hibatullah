@@ -469,11 +469,44 @@
   transition: transform 900ms var(--ease);
 }
 .reside__photo:hover img { transform: scale(1.035); }
+.reside__map {
+  margin-top: 0.85rem;
+  overflow: hidden;
+  border-radius: 4px 20px 4px 20px;
+  border: 1px solid rgb(var(--sky) / 0.55);
+  background: rgb(var(--mist) / 0.35);
+  box-shadow: 0 18px 36px -28px rgb(var(--navy) / 0.45);
+}
+.reside__map-frame {
+  display: block;
+  width: 100%;
+  height: clamp(11.5rem, 28vw, 14.5rem);
+  border: 0;
+}
+.reside__map-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  width: 100%;
+  padding: 0.7rem 0.9rem;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: rgb(var(--blue));
+  background: rgb(var(--white));
+  border-top: 1px solid rgb(var(--sky) / 0.45);
+  text-decoration: none;
+  transition: color var(--dur-fast) var(--ease), background-color var(--dur-fast) var(--ease);
+}
+.reside__map-link:hover {
+  color: rgb(var(--navy));
+  background: rgb(var(--mist) / 0.35);
+}
+.reside__map-link svg { flex-shrink: 0; }
 .reside__caption {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  margin-top: 0.85rem;
+  margin-top: 0.75rem;
   font-size: 0.9rem;
   font-weight: 700;
   color: rgb(var(--navy) / 0.78);
