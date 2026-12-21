@@ -26,7 +26,8 @@ Without SMTP settings the site works fully, but form submissions show the site's
 | `SMTP_USER`, `SMTP_PASS` | Email | SMTP login. Read on the server only, never sent to the browser. |
 | `MAIL_TO` | Email | Inbox that receives every submission. |
 | `MAIL_FROM` | Email | Sender address. Required when `SMTP_USER` is not an email address. |
-| `SITE_URL`, `VITE_SITE_URL` | SEO | Public URL with no trailing slash, e.g. `https://www.hibatullah.org`. Used at build time for canonical URLs, `og:url`, JSON-LD and `sitemap.xml`. |
+| `SITE_URL`, `VITE_SITE_URL` | SEO + Stripe | Public URL with no trailing slash, e.g. `https://www.hibatullah.org`. Used at build time for canonical URLs and Stripe success/cancel redirects. |
+| `STRIPE_SECRET_KEY` | Donations | Server-only Stripe secret/restricted key (`sk_test_…` / `rk_test_…` locally; `sk_live_…` / `rk_live_…` in production). |
 | `RATE_LIMIT_MAX` | Optional | Submissions per IP per 10 minutes (default 5). |
 | `API_PORT` / `PORT` | Optional | Local API port (default 3001) / production server port. |
 
@@ -47,7 +48,7 @@ Server side (`api/_lib/`):
 
 Client side: the same validation messages as the reference, loading states ("Sending..."), and double-submit protection.
 
-**Payments:** donations are processed on Zeffy. The site does not collect card or bank details.
+**Payments:** donations open Stripe Checkout via `POST /api/create-checkout-session`. Card details stay on Stripe — never on this site.
 
 ## Production build
 
@@ -62,8 +63,8 @@ npm start                # optional: serves dist/ + the API on PORT (default 300
 
 1. Push the project to a Git repository and import it in Vercel. The settings come from `vercel.json` (framework Vite, build `npm run build`, output `dist`).
 2. In **Project → Settings → Environment Variables**, add the variables from the table above for Production (and Preview if wanted).
-3. Deploy. The files in `api/` become serverless functions at `/api/donation`, `/api/sponsorship` and `/api/message`. `vercel.json` rewrites every other unknown path to the SPA, so direct links and refreshes work.
-4. Check delivery: submit the contact form on the live site and confirm the email arrives at `MAIL_TO`. If it fails, see **Vercel → Logs** for `[forms:…]` entries.
+3. Deploy. The files in `api/` become serverless functions at `/api/create-checkout-session` and `/api/message`. `vercel.json` rewrites every other unknown path to the SPA, so direct links and refreshes work.
+4. Check payments: click Donate on the live site and confirm Stripe Checkout opens. Check contact form delivery at `MAIL_TO`; failures show in **Vercel → Logs**.
 
 CLI alternative: `npm i -g vercel && vercel` then `vercel --prod`.
 
