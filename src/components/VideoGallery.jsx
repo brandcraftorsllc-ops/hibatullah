@@ -198,7 +198,7 @@ export default function VideoGallery({
       const strip = stripRef.current;
       if (!strip) return;
       const tile = strip.querySelector(`[data-vg-index="${next}"]`);
-      tile?.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+      tile?.scrollIntoView({ behavior: 'smooth', inline: 'nearest', block: 'nearest' });
     },
     [activeIndex, selectVideo, videos.length],
   );
@@ -207,10 +207,10 @@ export default function VideoGallery({
     const strip = stripRef.current;
     if (!strip) return undefined;
     const onKey = (e) => {
-      if (e.key === 'ArrowRight') {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
         e.preventDefault();
         step(1);
-      } else if (e.key === 'ArrowLeft') {
+      } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
         e.preventDefault();
         step(-1);
       }
@@ -260,48 +260,47 @@ export default function VideoGallery({
           <>
             <ScrollReveal delay={80} className="vgallery__stage-wrap">
               <div className="vgallery__stage-layout">
-                <article
-                  key={stageKey}
-                  className={`vg-stage${showPlayer ? ' is-playing' : ''}`}
-                  aria-labelledby={labelId}
-                >
-                  {showPlayer ? (
-                    <VideoPlayer item={active} source={source} />
-                  ) : (
-                    <>
-                      <Img
-                        name={active.poster}
-                        alt={active.posterAlt}
-                        className="img--fill vg-stage__img"
-                        sizes="(min-width: 1024px) 70vw, 100vw"
-                        priority
-                      />
-                      <div className="vg-stage__shade" aria-hidden="true" />
-                      <button
-                        type="button"
-                        className="vg-play"
-                        onClick={() => source && setPlaying(true)}
-                        disabled={!source}
-                        aria-label={source ? `Play video: ${active.title}` : `${active.title} video unavailable`}
-                      >
-                        <span className="vg-play__ring" aria-hidden="true" />
-                        <Icon name="play" />
-                      </button>
-                    </>
-                  )}
-                </article>
-
-                <div className="vgallery__meta">
-                  <p className="vgallery__index">
-                    <span className="vgallery__index-num">{String(activeIndex + 1).padStart(2, '0')}</span>
-                    <span className="vgallery__index-sep" aria-hidden="true" />
-                    <span>{String(videos.length).padStart(2, '0')}</span>
-                  </p>
-                  <h3 id={labelId} className="vgallery__meta-title">
+                <div className="vgallery__viewer">
+                  <h3 id={labelId} className="vgallery__viewer-title">
                     {active.title}
                   </h3>
+                  <article
+                    key={stageKey}
+                    className={`vg-stage${showPlayer ? ' is-playing' : ''}`}
+                    aria-labelledby={labelId}
+                  >
+                    {showPlayer ? (
+                      <VideoPlayer item={active} source={source} />
+                    ) : (
+                      <>
+                        <Img
+                          name={active.poster}
+                          alt={active.posterAlt}
+                          className="img--fill vg-stage__img"
+                          sizes="(min-width: 1024px) 62vw, 100vw"
+                          priority
+                        />
+                        <div className="vg-stage__shade" aria-hidden="true" />
+                        <button
+                          type="button"
+                          className="vg-play"
+                          onClick={() => source && setPlaying(true)}
+                          disabled={!source}
+                          aria-label={source ? `Play video: ${active.title}` : `${active.title} video unavailable`}
+                        >
+                          <span className="vg-play__ring" aria-hidden="true" />
+                          <Icon name="play" />
+                        </button>
+                      </>
+                    )}
+                  </article>
                   <p className="vgallery__meta-caption">{active.caption}</p>
                   <div className="vgallery__nav">
+                    <p className="vgallery__index">
+                      <span className="vgallery__index-num">{String(activeIndex + 1).padStart(2, '0')}</span>
+                      <span className="vgallery__index-sep" aria-hidden="true" />
+                      <span>{String(videos.length).padStart(2, '0')}</span>
+                    </p>
                     <button type="button" className="vg-nav-btn" onClick={() => step(-1)} aria-label="Previous video">
                       <Icon name="chevronLeft" />
                     </button>
@@ -316,41 +315,41 @@ export default function VideoGallery({
                     )}
                   </div>
                 </div>
-              </div>
-            </ScrollReveal>
 
-            <ScrollReveal delay={140} className="vgallery__strip-wrap">
-              <div className="vgallery__strip-head">
-                <p className="vgallery__strip-label">More in this category</p>
-                <p className="vgallery__strip-hint">Scroll or use the arrows</p>
-              </div>
-              <div
-                ref={stripRef}
-                className="vgallery__strip"
-                role="listbox"
-                aria-label={`Choose a ${category.label} moment`}
-                tabIndex={0}
-              >
-                {videos.map((item, index) => {
-                  const selected = index === activeIndex;
-                  return (
-                    <button
-                      key={`${category.id}-${item.title}-${index}`}
-                      type="button"
-                      role="option"
-                      aria-selected={selected}
-                      data-vg-index={index}
-                      className={`vg-tile${selected ? ' is-active' : ''}`}
-                      onClick={() => selectVideo(index)}
-                      style={{ '--tile-i': index }}
-                    >
-                      <span className="vg-tile__media">
-                        <Img name={item.poster} alt="" className="img--fill" sizes="180px" />
-                      </span>
-                      <span className="vg-tile__label">{item.title}</span>
-                    </button>
-                  );
-                })}
+                <div className="vgallery__strip-wrap">
+                  <div className="vgallery__strip-head">
+                    <p className="vgallery__strip-label">Choose a picture</p>
+                    <p className="vgallery__strip-hint">Tap a picture to open it</p>
+                  </div>
+                  <div
+                    ref={stripRef}
+                    className="vgallery__strip"
+                    role="listbox"
+                    aria-label={`Choose a ${category.label} moment`}
+                    tabIndex={0}
+                  >
+                    {videos.map((item, index) => {
+                      const selected = index === activeIndex;
+                      return (
+                        <button
+                          key={`${category.id}-${item.title}-${index}`}
+                          type="button"
+                          role="option"
+                          aria-selected={selected}
+                          data-vg-index={index}
+                          className={`vg-tile${selected ? ' is-active' : ''}`}
+                          onClick={() => selectVideo(index)}
+                          style={{ '--tile-i': index }}
+                        >
+                          <span className="vg-tile__label">{item.title}</span>
+                          <span className="vg-tile__media">
+                            <Img name={item.poster} alt="" className="img--fill" sizes="220px" />
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
               </div>
             </ScrollReveal>
           </>

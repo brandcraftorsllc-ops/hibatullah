@@ -123,8 +123,21 @@
 }
 .vgallery__stage-layout {
   display: grid;
-  gap: 1.25rem;
-  align-items: end;
+  gap: 1.35rem;
+  align-items: start;
+}
+.vgallery__viewer {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  min-width: 0;
+}
+.vgallery__viewer-title {
+  margin: 0;
+  font-size: clamp(1.35rem, 2.4vw, 1.85rem);
+  line-height: 1.15;
+  color: rgb(var(--navy));
+  text-wrap: balance;
 }
 
 .vg-stage {
@@ -230,7 +243,8 @@
   text-wrap: balance;
 }
 .vgallery__meta-caption {
-  max-width: 36ch;
+  max-width: 52ch;
+  margin: 0;
   font-family: var(--font-heading);
   font-size: clamp(1rem, 1.5vw, 1.12rem);
   line-height: 1.5;
@@ -241,7 +255,6 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 0.65rem;
-  margin-top: 0.55rem;
 }
 .vg-nav-btn {
   display: grid;
@@ -289,9 +302,9 @@
   outline-offset: 2px;
 }
 
-/* Filmstrip ---------------------------------------------- */
+/* Picture picker ----------------------------------------- */
 .vgallery__strip-wrap {
-  margin-top: clamp(1.75rem, 3.5vw, 2.5rem);
+  min-width: 0;
 }
 .vgallery__strip-head {
   display: flex;
@@ -363,7 +376,7 @@
   font-size: 0.92rem;
   font-weight: 700;
   line-height: 1.25;
-  color: rgb(var(--navy) / 0.82);
+  color: rgb(var(--navy));
   transition: color var(--dur-fast) var(--ease);
 }
 .vg-tile:hover .vg-tile__media img { transform: scale(1.04); }
@@ -406,26 +419,35 @@
   .vg-play { transition: none; }
 }
 
-/* Desktop: cinema left, meta right ----------------------- */
+/* Desktop: opened picture left, picker right ------------- */
 @media (min-width: 900px) {
   .vgallery__stage-layout {
-    grid-template-columns: minmax(0, 1.7fr) minmax(15rem, 0.85fr);
-    gap: clamp(1.5rem, 3vw, 2.5rem);
+    grid-template-columns: minmax(0, 1.55fr) minmax(16rem, 0.72fr);
+    gap: clamp(1.35rem, 2.6vw, 2rem);
     align-items: stretch;
   }
   .vg-stage {
-    aspect-ratio: auto;
-    min-height: 28rem;
-    height: 100%;
+    aspect-ratio: 16 / 10;
+    min-height: 22rem;
   }
-  .vgallery__meta {
-    justify-content: center;
-    padding-block: 1rem;
+  .vgallery__strip-wrap {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
   }
   .vgallery__strip {
-    grid-auto-columns: minmax(10.5rem, 12.5rem);
-    gap: 1rem;
+    grid-auto-flow: row;
+    grid-auto-columns: unset;
+    grid-template-columns: 1fr;
+    gap: 0.95rem;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    scroll-snap-type: y proximity;
+    max-height: min(36rem, 70vh);
+    padding-inline: 0.2rem 0.45rem;
   }
+  .vg-tile { scroll-snap-align: start; }
 }
 
 @media (min-width: 640px) and (max-width: 899px) {
