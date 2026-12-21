@@ -528,20 +528,98 @@
   transition: transform 900ms var(--ease);
 }
 .reside__photo:hover img { transform: scale(1.035); }
+.reside__photo.is-map:hover img { transform: none; }
+.reside__pin {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  z-index: 2;
+  display: grid;
+  justify-items: center;
+  gap: 0.2rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: rgb(var(--white));
+  transform: translate(-50%, -100%);
+  cursor: pointer;
+}
+.reside__pin svg {
+  position: relative;
+  z-index: 1;
+  width: 2.35rem;
+  height: 2.35rem;
+  padding: 0.42rem;
+  border-radius: 999px;
+  background: rgb(var(--blue));
+  box-shadow: 0 12px 24px -10px rgb(var(--navy) / 0.75);
+  stroke-width: 2.2;
+}
+.reside__pin-pulse {
+  position: absolute;
+  top: 0.15rem;
+  left: 50%;
+  width: 2.35rem;
+  height: 2.35rem;
+  border-radius: 999px;
+  border: 2px solid rgb(var(--sky));
+  transform: translateX(-50%);
+  animation: reside-pin-pulse 1.8s var(--ease) infinite;
+  pointer-events: none;
+}
+.reside__pin-label {
+  position: relative;
+  z-index: 1;
+  padding: 0.12rem 0.45rem;
+  border-radius: 999px;
+  background: rgb(var(--navy) / 0.86);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.reside__pin:hover svg,
+.reside__pin:focus-visible svg {
+  background: rgb(var(--navy));
+}
+@keyframes reside-pin-pulse {
+  0% { transform: translateX(-50%) scale(0.9); opacity: 0.95; }
+  100% { transform: translateX(-50%) scale(1.55); opacity: 0; }
+}
 .reside__map {
-  width: 100%;
-  overflow: hidden;
-  border-radius: 4px 20px 4px 20px;
-  border: 1px solid rgb(var(--sky) / 0.55);
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
   background: rgb(var(--mist) / 0.35);
-  box-shadow: 0 18px 36px -28px rgb(var(--navy) / 0.45);
 }
 .reside__map-frame {
   display: block;
+  flex: 1 1 auto;
   width: 100%;
-  height: clamp(14rem, 36vw, 22rem);
+  min-height: 0;
   border: 0;
 }
+.reside__back {
+  position: absolute;
+  top: 0.7rem;
+  left: 0.7rem;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  min-height: 2.5rem;
+  padding: 0.35rem 0.75rem 0.35rem 0.45rem;
+  border: 0;
+  border-radius: 999px;
+  background: rgb(var(--white));
+  color: rgb(var(--navy));
+  font-size: 0.86rem;
+  font-weight: 700;
+  box-shadow: 0 10px 22px -14px rgb(var(--navy) / 0.7);
+  cursor: pointer;
+}
+.reside__back:hover { background: rgb(var(--page)); }
 .reside__map-link {
   display: inline-flex;
   align-items: center;
@@ -654,7 +732,6 @@
     align-items: flex-start;
   }
   .reside__photo { aspect-ratio: 4 / 4.6; min-height: 28rem; }
-  .reside__map-frame { height: clamp(16rem, 28vw, 24rem); }
 }
 
 /* Shared feature card styles (other sections) ---------- */

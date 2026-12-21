@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { SHOW_CONFIRMED_OPTIONAL_GIVING } from '../config.js';
 import {
   charityFacts,
@@ -144,21 +144,84 @@ export function NumbersStrip() {
 
 export function ResidentialSection() {
   const { lat, lng, zoom } = site.map;
-  const mapSrc = `https://www.openstreetmap.org/export/embed.html?bbox=${lng - 0.02}%2C${lat - 0.015}%2C${lng + 0.02}%2C${lat + 0.015}&layer=mapnik&marker=${lat}%2C${lng}`;
+  const mapSrc = `https://www.openstreetmap.org/export/embed.html?bbox=${lng - 0.012}%2C${lat - 0.008}%2C${lng + 0.012}%2C${lat + 0.008}&layer=mapnik&marker=${lat}%2C${lng}`;
   const mapLink = `https://www.openstreetmap.org/?mlat=${lat}&mlon=${lng}#map=${zoom}/${lat}/${lng}`;
+  const [mapOpen, setMapOpen] = useState(false);
+  const pinRef = useRef(null);
+  const backRef = useRef(null);
+  const wasOpen = useRef(false);
+
+  useEffect(() => {
+    if (!mapOpen) return undefined;
+    const onKey = (event) => {
+      if (event.key === 'Escape') setMapOpen(false);
+    };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [mapOpen]);
+
+  useEffect(() => {
+    if (mapOpen) {
+      wasOpen.current = true;
+      backRef.current?.focus({ preventScroll: true });
+    } else if (wasOpen.current) {
+      pinRef.current?.focus({ preventScroll: true });
+    }
+  }, [mapOpen]);
 
   return (
     <section className="reside" aria-labelledby="reside-title">
       <div className="wrap reside__wrap">
         <div className="reside__grid">
           <div className="reside__media">
-            <figure className="reside__photo">
-              <Img
-                name="buildSite"
-                alt="Third-floor construction site with timber and pillars at Hibatullah Orphanage"
-                className="img--fill"
-                sizes="(min-width: 900px) 46vw, 100vw"
-              />
+            <figure className={`reside__photo${mapOpen ? ' is-map' : ''}`}>
+              {mapOpen ? (
+                <div className="reside__map" id="reside-map">
+                  <button
+                    ref={backRef}
+                    type="button"
+                    className="reside__back"
+                    onClick={() => setMapOpen(false)}
+                  >
+                    <Icon name="chevronLeft" className="i-4" />
+                    Back to building
+                  </button>
+                  <iframe
+                    className="reside__map-frame"
+                    title={`Map of ${site.location}`}
+                    src={mapSrc}
+                    loading="lazy"
+                    referrerPolicy="no-referrer-when-downgrade"
+                    allowFullScreen
+                  />
+                  <a className="reside__map-link" href={mapLink} target="_blank" rel="noopener noreferrer">
+                    <Icon name="mapPin" className="i-4" />
+                    Open live map — {site.location}
+                  </a>
+                </div>
+              ) : (
+                <>
+                  <Img
+                    name="construction"
+                    alt="Hibatullah Markazul Ulum Islamia Madrasa and Orphanage building in Cumilla"
+                    className="img--fill"
+                    sizes="(min-width: 900px) 46vw, 100vw"
+                  />
+                  <button
+                    ref={pinRef}
+                    type="button"
+                    className="reside__pin"
+                    onClick={() => setMapOpen(true)}
+                    aria-expanded={mapOpen}
+                    aria-controls="reside-map"
+                    aria-label={`Open map of ${site.fullName}`}
+                  >
+                    <span className="reside__pin-pulse" aria-hidden="true" />
+                    <Icon name="mapPin" />
+                    <span className="reside__pin-label">Map</span>
+                  </button>
+                </>
+              )}
             </figure>
             <p className="reside__caption">
               <Icon name="mapPin" className="i-4" />
@@ -187,20 +250,6 @@ export function ResidentialSection() {
               ))}
             </ul>
           </div>
-        </div>
-        <div className="reside__map">
-          <iframe
-            className="reside__map-frame"
-            title={`Map of ${site.location}`}
-            src={mapSrc}
-            loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
-            allowFullScreen
-          />
-          <a className="reside__map-link" href={mapLink} target="_blank" rel="noopener noreferrer">
-            <Icon name="mapPin" className="i-4" />
-            Open live map — {site.location}
-          </a>
         </div>
       </div>
     </section>

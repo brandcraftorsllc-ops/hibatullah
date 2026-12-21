@@ -13,11 +13,11 @@ export const site = {
   emailHref: 'mailto:shahnewazh6@gmail.com',
   location: 'Fenua, Barura, Cumilla, Bangladesh',
   locationShort: 'Cumilla, Bangladesh',
-  /** Approximate map pin for Fenua, Barura, Cumilla (interactive embed). */
+  /** Map pin for Hibatullah Markazul Ulum Islamia Madrasa, Barura, Cumilla. */
   map: {
-    lat: 23.35,
-    lng: 91.07,
-    zoom: 14,
+    lat: 23.34955,
+    lng: 91.057066,
+    zoom: 16,
   },
   usBase: 'Evanston, Illinois',
   ein: '41-3708137',
