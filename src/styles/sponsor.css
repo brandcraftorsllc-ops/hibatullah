@@ -1,0 +1,54 @@
+/* =========================================================
+   Sponsor a Child page
+   ========================================================= */
+
+/* Tighter section rhythm than the rest of the site */
+.sponsor-page .sec { padding-block: clamp(2rem, 4vw, 3.25rem); }
+.sponsor-page .sh { margin-bottom: clamp(1.25rem, 2.5vw, 1.9rem); }
+
+/* Hero ------------------------------------------------------ */
+.sp-hero {
+  padding-block: clamp(1.5rem, 3vw, 2.5rem);
+  background: linear-gradient(180deg, rgb(var(--mist) / 0.38), rgb(var(--mist) / 0.16));
+}
+.sp-hero__grid { display: grid; align-items: center; gap: 1.75rem; }
+.sp-hero__title { font-size: clamp(2.2rem, 4.4vw, 3.5rem); }
+.sp-hero__lead {
+  margin-top: 1rem;
+  max-width: 48ch;
+  font-size: clamp(1.05rem, 1.6vw, 1.18rem);
+  line-height: 1.6;
+  color: rgb(var(--navy) / 0.9);
+}
+.sp-hero__actions { margin-top: 1.5rem; display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.sp-hero__actions .btn { min-height: 52px; padding-inline: 1.75rem; font-size: 16px; }
+.sp-hero__photos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+.sp-hero__photo {
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  border-radius: 14px;
+  background: rgb(var(--mist));
+}
+.sp-hero__photo--main { grid-column: 1 / -1; aspect-ratio: 16 / 8; border-radius: 20px; }
+
+/* Packages -------------------------------------------------- */
+.sp-plan { padding: 1.5rem; }
+.sp-plan__name { font-size: 1.45rem; line-height: 1.2; color: rgb(var(--navy)); }
+.sp-plan__name span {
+  display: block;
+  margin-top: 0.2rem;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 600;
+  color: rgb(var(--blue));
+}
+.sp-plan .plan__line { margin-bottom: 1.25rem; }
+.sp-once { margin-top: 1.25rem; text-align: center; color: rgb(var(--text)); }
+
+@media (min-width: 900px) {
+  .sp-hero__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 3rem; }
+}
+@media (max-width: 639px) {
+  .sp-hero__actions .btn { width: 100%; }
+}

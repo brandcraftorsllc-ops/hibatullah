@@ -47,7 +47,7 @@ export const nav = [
   { label: 'Home', to: '/' },
   { label: 'About Us', to: '/about' },
   { label: 'Our Children', to: '/our-children' },
-  { label: 'Education', to: '/education' },
+  { label: 'Madrasa & Education', to: '/education' },
   { label: 'Sponsor a Child', to: '/sponsor-an-orphan' },
   { label: "Founder's Message", to: '/founders-message' },
   { label: 'Trust & Accountability', to: '/trust' },
@@ -66,7 +66,7 @@ export const footerGive = [
 export const footerAbout = [
   { label: 'About Us', to: '/about' },
   { label: 'Our Children', to: '/our-children' },
-  { label: 'Education', to: '/education' },
+  { label: 'Madrasa & Education', to: '/education' },
   { label: "Founder's Message", to: '/founders-message' },
   { label: 'Trust & Accountability', to: '/trust' },
 ];
@@ -121,42 +121,6 @@ export const numbers = [
   { value: `$${facts.sponsorMonthly}`, label: 'a month sponsors one child' },
 ];
 
-export const residentialPoints = [
-  {
-    icon: 'shieldCheck',
-    title: 'Safe home',
-    line: '24-hour CCTV across the establishment, with monitoring and supervision by trained staff.',
-  },
-  {
-    icon: 'book',
-    title: 'Qur’an',
-    line: 'Hifz and daily Qur’an learning for every child.',
-  },
-  {
-    icon: 'heartHandshake',
-    title: 'Islamic Tarbiyah',
-    line: 'Daily life according to the Sunnah of Rasulullah ﷺ, as commanded by Allah ﷻ.',
-  },
-  {
-    icon: 'graduation',
-    title: 'Modern secular education',
-    line: 'English, mathematics, science and technology for school and future careers.',
-  },
-  {
-    icon: 'utensils',
-    title: 'Nutritious meals',
-    line: 'Every child is fed three meals a day.',
-  },
-];
-
-export const educationDivisions = [
-  { name: 'Hifz', line: 'Full Qur’an memorization.', icon: 'quranStand' },
-  { name: 'Islamic studies', line: 'Scholarship, Arabic and Tarbiyah.', icon: 'bookOpenText' },
-  { name: 'English', line: 'Language for school and beyond.', icon: 'bookLetter' },
-  { name: 'Math & science', line: 'Core academics for future careers.', icon: 'mathGrid' },
-  { name: 'Technology', line: 'Computer and modern skills.', icon: 'laptop' },
-];
-
 export const meals = [
   { name: 'Breakfast', line: 'The first of three daily meals.', icon: 'sunrise' },
   { name: 'Lunch', line: 'The second of three daily meals.', icon: 'sun' },
@@ -181,6 +145,7 @@ export const giveOptions = [
     image: 'writing',
     alt: 'Boys practicing writing on slates during class at Hibatullah',
     cta: 'Sponsor a child',
+    gift: { amount: facts.sponsorMonthly, monthly: true },
   },
   {
     id: 'feed',
@@ -188,9 +153,10 @@ export const giveOptions = [
     price: '$22',
     per: 'a month',
     line: "Covers one child's three meals a day. A single meal is $4.",
-    image: 'meal',
-    alt: 'A teacher guiding students through a lesson at Hibatullah',
+    icon: 'utensils',
+    image: null, // placeholder until a mealtime photo is supplied
     cta: 'Feed a child',
+    gift: { amount: facts.mealsMonthly, monthly: true },
   },
   {
     id: 'once',
@@ -307,7 +273,7 @@ export const faqs = [
   },
   {
     q: `What if I can give less than $${facts.sponsorMonthly}?`,
-    a: 'Any amount helps and is pooled across sponsors. $22 a month feeds one child three meals a day.',
+    a: 'A half sponsorship is $20 a month. Any amount helps and is pooled across sponsors. $22 a month feeds one child three meals a day.',
   },
   {
     q: 'Can I give just once?',
@@ -377,35 +343,45 @@ export const values = [
   { name: 'Sadaqah', meaning: 'Charity', line: 'We give freely, and we invite others to share in that giving.', icon: 'handCoins' },
 ];
 
-export const residentialLife = [
-  { title: 'Safe home', line: '24-hour CCTV across the establishment, with trained staff supervising.' },
-  { title: 'Three meals a day', line: 'Nutritious breakfast, lunch and dinner.' },
-  { title: 'Qur’an', line: 'Hifz and daily Qur’an learning.' },
-  { title: 'Islamic Tarbiyah', line: 'Daily life according to the Sunnah of Rasulullah ﷺ.' },
-  { title: 'Modern secular education', line: 'English, mathematics, science and technology.' },
-];
-
 // ---------- Sponsor an Orphan ----------
 export const sponsorHadith = {
   text: 'I and the one who looks after an orphan will be in Paradise like this.',
   source: 'The Prophet ﷺ, Sahih al-Bukhari 6005',
 };
-export const sponsorCovers = [
-  { icon: 'house', title: 'Safe home', line: 'A bed and a roof, with 24-hour CCTV and trained staff.' },
-  { icon: 'utensils', title: 'Nutritious meals', line: 'Breakfast, lunch and dinner, every day.' },
-  { icon: 'book', title: 'Qur’an', line: 'Hifz and daily Qur’an learning.' },
-  { icon: 'heartHandshake', title: 'Islamic Tarbiyah', line: 'Daily life according to the Sunnah of Rasulullah ﷺ.' },
-  { icon: 'graduation', title: 'Modern secular education', line: 'English, math, science and technology.' },
-  { icon: 'heartPulse', title: 'Healthcare & wellbeing', line: 'Care for the child’s health and growth.' },
-  { icon: 'pencil', title: 'Books & supplies', line: 'Learning resources for class every day.' },
+/**
+ * The seven sponsorship benefits, shown on Home, About and Sponsor a Child.
+ * `image: null` shows a "Photo coming soon" placeholder; put an image name there to replace it.
+ */
+export const benefits = [
+  { title: 'Safe Home', line: 'A bed and a roof, with 24-hour CCTV and trained staff.', icon: 'house', image: null, to: '/', hash: 'safe-home' },
+  { title: 'Nutritious Food', line: 'Breakfast, lunch and dinner, every day.', icon: 'utensils', image: null, to: '/', hash: 'meals' },
+  { title: 'Quran Learning', line: 'Hifz and daily Qur’an learning.', icon: 'book', image: 'living', alt: 'Children reading the Qur’an with their teacher', to: '/education/quran-learning' },
+  { title: 'Islamic Education', line: 'Islamic studies and Tarbiyah, lived every day.', icon: 'heartHandshake', image: 'football', alt: 'Students seated together facing their teacher', to: '/education/islamic-studies' },
+  { title: 'Modern Education', line: 'English, math, science and technology.', icon: 'graduation', image: 'class5', alt: 'Rows of students at their desks', to: '/education/modern-education' },
+  { title: 'Healthcare', line: 'Care for each child’s health, including eye checks.', icon: 'heartPulse', image: 'eyecheck', alt: 'A student having his eyes examined', to: '/', hash: 'support-care' },
+  { title: 'Books & Supplies', line: 'What each child needs for class.', icon: 'pencil', image: 'writing', alt: 'Boys writing on slates in class', to: '/education/general-education' },
 ];
+/**
+ * "Support in Action" cards. Add an object to show another photo or video:
+ * `image` is a name from src/assets/images/index.js (null = placeholder) and the
+ * optional `video` is an index into src/assets/videos/index.js.
+ */
+export const supportStories = [
+  { id: 'meals', category: 'Meals', title: 'Three meals a day', line: 'Breakfast, lunch and dinner for every child.', icon: 'utensils', image: null },
+  { id: 'education', category: 'Education', title: 'Lessons in the classroom', line: 'Teachers, desks and books for daily classes.', image: 'class1', alt: 'Students at their desks in the classroom' },
+  { id: 'accommodation', category: 'Accommodation', title: 'A safe place to sleep', line: 'Every child lives at the home, with adults close by at night.', icon: 'house', image: null },
+  { id: 'care', category: 'Care', title: 'Eye checks for students', line: 'Clear sight for reading and reciting.', image: 'eyecheck', alt: 'A student having his eyes examined', video: 5 },
+  { id: 'quran', category: 'Education', title: 'Reciting the Qur’an', line: 'Children read together each day with their teachers.', image: 'quranClass', alt: 'Children seated in rows reading the Qur’an', video: 2 },
+  { id: 'community', category: 'Daily life', title: 'Celebrating together', line: 'Independence Day at Hibatullah.', image: 'independence', alt: 'Students and teachers waving flags on Bangladesh Independence Day' },
+];
+/** Monthly packages. `amount` (dollars) is what Stripe charges each month. */
 export const sponsorPlans = [
-  { id: 'one', label: 'One child', price: `$${facts.sponsorMonthly}`, per: 'a month', line: 'Accommodation, food, education, healthcare and Islamic upbringing for one child.', featured: true },
-  { id: 'three', label: 'Three children', price: '$105', per: 'a month', line: 'Multiply your impact across three children.' },
-  { id: 'once', label: 'One-time gift', price: 'Any amount', per: 'once', line: 'Give $5, $10, $25, $50 or your own amount.' },
+  { id: 'half', label: 'Half Sponsorship', students: 'One Student', amount: 20, line: 'Share the cost of one student’s home, meals and education.' },
+  { id: 'full', label: 'Full Sponsorship', students: 'One Student', amount: facts.sponsorMonthly, line: 'Accommodation, food, education, healthcare and Islamic upbringing for one student.', featured: true },
+  { id: 'two', label: 'Full Sponsorship', students: 'Two Students', amount: facts.sponsorMonthly * 2, line: 'The same complete care, for two students.' },
 ];
 export const sponsorSteps = [
-  { title: 'Choose your gift', line: `$${facts.sponsorMonthly} a month sponsors one child. $105 sponsors three.` },
+  { title: 'Choose your gift', line: `$${facts.sponsorMonthly} a month fully sponsors one child. $70 sponsors two, and $20 is a half sponsorship.` },
   { title: 'Give securely with Stripe', line: 'Pay by card on Stripe’s secure checkout. A receipt arrives by email.' },
   { title: 'A child is cared for', line: `Your gift supports a child at our home in ${site.locationShort}.` },
 ];
@@ -424,11 +400,6 @@ export const childrenRoutine = [
   { title: 'Evening study', line: 'Supervised study and revision in the evening.' },
   { title: 'Rest, safe at home', line: 'Adults stay nearby through the night.' },
 ];
-export const studentProgress = {
-  title: 'Student progress',
-  intro: 'Monthly and quarterly exam results will be shared here as they come in.',
-  updates: [],
-};
 export const reminderOfTheWeek = {
   text: 'Seeking knowledge is an obligation upon every Muslim.',
   source: 'Sunan Ibn Majah 224',

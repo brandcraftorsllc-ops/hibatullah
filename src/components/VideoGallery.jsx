@@ -150,7 +150,8 @@ function VideoPlayer({ item, source }) {
 }
 
 /**
- * Immersive cinema stage + filmstrip, filtered by life category.
+ * Main player on the left, clickable previews on the right, filtered by life category.
+ * Choosing a preview plays it in the main player.
  */
 export default function VideoGallery({
   title = (
@@ -184,9 +185,9 @@ export default function VideoGallery({
     setStageKey((k) => k + 1);
   }, []);
 
-  const selectVideo = useCallback((index) => {
+  const selectVideo = useCallback((index, play = false) => {
     setActiveIndex(index);
-    setPlaying(false);
+    setPlaying(play);
     setStageKey((k) => k + 1);
   }, []);
 
@@ -261,9 +262,6 @@ export default function VideoGallery({
             <ScrollReveal delay={80} className="vgallery__stage-wrap">
               <div className="vgallery__stage-layout">
                 <div className="vgallery__viewer">
-                  <h3 id={labelId} className="vgallery__viewer-title">
-                    {active.title}
-                  </h3>
                   <article
                     key={stageKey}
                     className={`vg-stage${showPlayer ? ' is-playing' : ''}`}
@@ -294,6 +292,9 @@ export default function VideoGallery({
                       </>
                     )}
                   </article>
+                  <h3 id={labelId} className="vgallery__viewer-title">
+                    {active.title}
+                  </h3>
                   <p className="vgallery__meta-caption">{active.caption}</p>
                   <div className="vgallery__nav">
                     <p className="vgallery__index">
@@ -317,10 +318,6 @@ export default function VideoGallery({
                 </div>
 
                 <div className="vgallery__strip-wrap">
-                  <div className="vgallery__strip-head">
-                    <p className="vgallery__strip-label">Choose a picture</p>
-                    <p className="vgallery__strip-hint">Tap a picture to open it</p>
-                  </div>
                   <div
                     ref={stripRef}
                     className="vgallery__strip"
@@ -338,13 +335,18 @@ export default function VideoGallery({
                           aria-selected={selected}
                           data-vg-index={index}
                           className={`vg-tile${selected ? ' is-active' : ''}`}
-                          onClick={() => selectVideo(index)}
+                          onClick={() => selectVideo(index, true)}
                           style={{ '--tile-i': index }}
                         >
-                          <span className="vg-tile__label">{item.title}</span>
                           <span className="vg-tile__media">
-                            <Img name={item.poster} alt="" className="img--fill" sizes="220px" />
+                            <Img name={item.poster} alt="" className="img--fill" sizes="160px" />
+                            {item.videoUrl && (
+                              <span className="vg-tile__play" aria-hidden="true">
+                                <Icon name="play" />
+                              </span>
+                            )}
                           </span>
+                          <span className="vg-tile__label">{item.title}</span>
                         </button>
                       );
                     })}

@@ -1,45 +1,28 @@
 import Seo from '../components/Seo.jsx';
 import FaqSection from '../components/FaqSection.jsx';
-import DonateLink from '../components/DonateLink.jsx';
 import Icon from '../components/Icon.jsx';
 import {
   ClosingBand,
-  PageHero,
-  SponsorCovers,
   SponsorHadith,
-  SponsorPlans,
   StepsSection,
   TrustRow,
 } from '../components/ContentSections.jsx';
+import { BenefitsSection } from '../components/SharedSections.jsx';
+import { SponsorButton, SponsorHero, SponsorPackages } from '../sections/sponsor/SponsorSections.jsx';
 import { SHOW_CONFIRMED_OPTIONAL_GIVING } from '../config.js';
-import { facts, faqs, site, sponsorSteps, sponsorTrust, updatesTrustItem } from '../data/site.js';
+import { faqs, sponsorSteps, sponsorTrust, updatesTrustItem } from '../data/site.js';
 import '../styles/site-refresh.css';
 
 export default function SponsorAnOrphan() {
   const trustItems = SHOW_CONFIRMED_OPTIONAL_GIVING ? [...sponsorTrust, updatesTrustItem] : sponsorTrust;
 
   return (
-    <>
+    <div className="sponsor-page">
       <Seo path="/sponsor-an-orphan" />
-      <PageHero
-        eyebrow="Monthly sponsorship"
-        title={
-          <>
-            Sponsor a child for <em>${facts.sponsorMonthly} a month</em>.
-          </>
-        }
-        lead={`Safe home, meals, Qur’an and modern education in ${site.locationShort}.`}
-        image="meal"
-        imageAlt="A teacher guiding students through a lesson at Hibatullah"
-      >
-        <DonateLink className="btn btn--primary">
-          <Icon name="heart" />
-          Start Sponsoring
-        </DonateLink>
-      </PageHero>
+      <SponsorHero />
+      <SponsorPackages />
+      <BenefitsSection className="sec--pale" />
       <SponsorHadith />
-      <SponsorCovers />
-      <SponsorPlans />
       <StepsSection
         eyebrow="How it works"
         title={
@@ -68,7 +51,13 @@ export default function SponsorAnOrphan() {
           </>
         }
         call
+        action={
+          <SponsorButton className="btn btn--light">
+            <Icon name="heart" />
+            Sponsor a Child
+          </SponsorButton>
+        }
       />
-    </>
+    </div>
   );
 }

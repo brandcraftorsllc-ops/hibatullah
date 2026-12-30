@@ -1,11 +1,11 @@
 import Seo from '../components/Seo.jsx';
 import {
   ClosingBand,
-  EducationSection,
   PageHero,
-  ProgressStrip,
   ReminderCard,
 } from '../components/ContentSections.jsx';
+import StudentProgress from '../components/StudentProgress.jsx';
+import { EducationPrograms, TeachersSection } from '../components/SharedSections.jsx';
 import { reminderOfTheWeek } from '../data/site.js';
 import '../styles/site-refresh.css';
 
@@ -14,7 +14,7 @@ export default function Education() {
     <>
       <Seo path="/education" />
       <PageHero
-        eyebrow="Education"
+        eyebrow="Our madrasa"
         title={
           <>
             Building leaders for both <em>Deen and Dunya</em>.
@@ -24,8 +24,9 @@ export default function Education() {
         image="quran"
         imageAlt="Children reading the Quran on wooden book stands"
       />
-      <EducationSection />
-      <ProgressStrip className="sec--pale" />
+      <EducationPrograms className="sec--white" />
+      <TeachersSection className="sec--pale" />
+      <StudentProgress />
       <ReminderCard reminder={reminderOfTheWeek} />
       <ClosingBand
         title={

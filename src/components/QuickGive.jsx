@@ -16,24 +16,35 @@ const TRUST_ICONS = {
 
 /**
  * Quick Give panel under the hero: photo + donation controls.
- * Selected amount and frequency are passed into Stripe Checkout.
+ * Monthly: pick an amount, then press the pay button.
+ * One-time: a preset amount opens Stripe Checkout directly; only Custom shows a pay button.
  */
+const DEFAULT_AMOUNT = quickGiveAmounts[2] ?? 25;
+
 export default function QuickGive() {
   const [monthly, setMonthly] = useState(true);
-  const [amount, setAmount] = useState(quickGiveAmounts[2] ?? 25);
+  const [amount, setAmount] = useState(DEFAULT_AMOUNT);
   const [custom, setCustom] = useState('');
   const customRef = useRef(null);
   const isCustom = amount === 'custom';
-  const selectedAmount = isCustom ? Number(custom) || 0 : amount;
+  const selectedAmount = isCustom ? Number(custom) || 0 : amount ?? 0;
 
   useEffect(() => {
     if (isCustom) customRef.current?.focus();
   }, [isCustom]);
 
-  const ctaLabel =
-    selectedAmount > 0
-      ? `Give $${formatAmount(selectedAmount)} ${monthly ? 'Monthly' : 'Now'}`
-      : 'Give Now';
+  // Nothing is preselected for one-time gifts, because pressing an amount starts checkout.
+  const chooseMonthly = () => {
+    setMonthly(true);
+    setAmount((current) => current ?? DEFAULT_AMOUNT);
+  };
+  const chooseOneTime = () => {
+    setMonthly(false);
+    setAmount((current) => (current === 'custom' ? current : null));
+  };
+
+  let ctaLabel = 'Donate';
+  if (monthly) ctaLabel = selectedAmount > 0 ? `Give $${formatAmount(selectedAmount)} Monthly` : 'Give Monthly';
 
   return (
     <section className="quick-give" aria-labelledby="quick-give-title">
@@ -70,26 +81,39 @@ export default function QuickGive() {
             </p>
 
             <div className="quick-give__toggle" role="group" aria-label="Gift frequency">
-              <button type="button" aria-pressed={monthly} className={monthly ? 'is-selected' : ''} onClick={() => setMonthly(true)}>
-                Monthly
-              </button>
-              <button type="button" aria-pressed={!monthly} className={!monthly ? 'is-selected' : ''} onClick={() => setMonthly(false)}>
+              <button type="button" aria-pressed={!monthly} className={!monthly ? 'is-selected' : ''} onClick={chooseOneTime}>
                 One-time
+              </button>
+              <button type="button" aria-pressed={monthly} className={monthly ? 'is-selected' : ''} onClick={chooseMonthly}>
+                Monthly
               </button>
             </div>
 
             <div className="quick-give__amounts" role="group" aria-label="Choose an amount">
-              {quickGiveAmounts.map((value) => (
-                <button
-                  type="button"
-                  key={value}
-                  aria-pressed={amount === value}
-                  className={`quick-give__chip${amount === value ? ' is-selected' : ''}`}
-                  onClick={() => setAmount(value)}
-                >
-                  ${value}
-                </button>
-              ))}
+              {quickGiveAmounts.map((value) => {
+                const chipClass = `quick-give__chip${amount === value ? ' is-selected' : ''}`;
+                return monthly ? (
+                  <button
+                    type="button"
+                    key={value}
+                    aria-pressed={amount === value}
+                    className={chipClass}
+                    onClick={() => setAmount(value)}
+                  >
+                    ${value}
+                  </button>
+                ) : (
+                  <DonateLink
+                    key={value}
+                    className={chipClass}
+                    amount={value}
+                    onClick={() => setAmount(value)}
+                    aria-label={`Give $${value} one time via Stripe secure checkout`}
+                  >
+                    ${value}
+                  </DonateLink>
+                );
+              })}
               <button
                 type="button"
                 aria-pressed={isCustom}
@@ -118,16 +142,18 @@ export default function QuickGive() {
               </label>
             )}
 
-            <DonateLink
-              className="quick-give__cta"
-              amount={selectedAmount > 0 ? selectedAmount : undefined}
-              monthly={monthly}
-              aria-label={`${ctaLabel} via Stripe secure checkout`}
-            >
-              <Icon name="heart" />
-              <span>{ctaLabel}</span>
-              <Icon name="arrowRight" />
-            </DonateLink>
+            {(monthly || isCustom) && (
+              <DonateLink
+                className="quick-give__cta"
+                amount={selectedAmount > 0 ? selectedAmount : undefined}
+                monthly={monthly}
+                aria-label={`${ctaLabel} via Stripe secure checkout`}
+              >
+                <Icon name="heart" />
+                <span>{ctaLabel}</span>
+                <Icon name="arrowRight" />
+              </DonateLink>
+            )}
 
             <ul className="quick-give__trust" aria-label="Giving assurances">
               {quickGiveTrust.map((item, index) => (

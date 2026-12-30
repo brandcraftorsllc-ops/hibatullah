@@ -2,19 +2,16 @@ import Seo from '../components/Seo.jsx';
 import FaqSection from '../components/FaqSection.jsx';
 import Hero from '../sections/home/Hero.jsx';
 import QuickGive from '../components/QuickGive.jsx';
+import StudentProgress from '../components/StudentProgress.jsx';
+import { BenefitsSection, EducationPrograms, SupportInAction } from '../components/SharedSections.jsx';
 import {
-  AboutStory,
   ClosingBand,
-  EducationSection,
   GetInvolved,
   GivingSteps,
-  LifeGallery,
   MealsSection,
   NumbersStrip,
-  ProgressStrip,
   RegisteredCharity,
   ResidentialSection,
-  SecuritySection,
   SpecialProject,
   WaysToGiveSection,
   Voices,
@@ -30,17 +27,17 @@ export default function Home() {
       <Hero />
       <QuickGive />
       <NumbersStrip />
+      <EducationPrograms showAllLink />
+      <BenefitsSection />
+      <SupportInAction className="sec--pale" />
       <ResidentialSection />
+      <MealsSection />
       <SpecialProject />
       <VideoGallery />
-      <ProgressStrip />
-      <EducationSection />
-      <MealsSection />
-      <SecuritySection />
+      <StudentProgress />
       <WaysToGiveSection />
       <GivingSteps />
       <RegisteredCharity />
-      <LifeGallery />
       <Voices />
       <GetInvolved />
       <FaqSection items={faqs} />

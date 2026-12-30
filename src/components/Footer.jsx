@@ -6,6 +6,7 @@ import Bismillah from './Bismillah.jsx';
 import AppLink from './AppLink.jsx';
 import DonateLink from './DonateLink.jsx';
 import PolicyModal from './PolicyModal.jsx';
+import { programs } from '../data/programs.js';
 import { footerAbout, footerGive, site } from '../data/site.js';
 import '../styles/footer.css';
 
@@ -50,6 +51,19 @@ export default function Footer() {
                 <li key={item.label}>
                   <AppLink to={item.to} hash={item.hash} className="site-footer__link">
                     {item.label}
+                  </AppLink>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <p className="label site-footer__heading">Madrasa</p>
+            <ul className="site-footer__list stack-2-5">
+              {programs.map((program) => (
+                <li key={program.slug}>
+                  <AppLink to={`/education/${program.slug}`} className="site-footer__link">
+                    {program.name}
                   </AppLink>
                 </li>
               ))}

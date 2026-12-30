@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { SHOW_CONFIRMED_OPTIONAL_GIVING } from '../config.js';
 import {
   charityFacts,
-  educationDivisions,
+  childrenRoutine,
   facts,
   founderMessage,
   founderNote,
@@ -13,16 +14,11 @@ import {
   missionVision,
   neighborVoices,
   numbers,
-  residentialLife,
-  residentialPoints,
   securityItems,
   site,
   specialProject,
-  sponsorCovers,
   sponsorHadith,
-  sponsorPlans,
   story,
-  studentProgress,
   studentVoices,
   trustPoints,
   values,
@@ -30,13 +26,13 @@ import {
 import DonateLink from './DonateLink.jsx';
 import Icon from './Icon.jsx';
 import Img from './Img.jsx';
+import MediaSlot from './MediaSlot.jsx';
 import Pattern from './Pattern.jsx';
 import ScrollReveal from './ScrollReveal.jsx';
 import ShareLinks from './ShareLinks.jsx';
 import VideoGallery from './VideoGallery.jsx';
 import useFormGuard from '../hooks/useFormGuard.jsx';
 import { EMAIL_RE, submitForm } from '../utils/forms.js';
-import '../styles/education.css';
 import '../styles/life-gallery.css';
 import '../styles/sections.css';
 
@@ -57,17 +53,6 @@ export function SectionHead({ eyebrow, title, intro, id, align = 'center', light
       </Heading>
       {intro && <p className="sh__intro">{intro}</p>}
     </ScrollReveal>
-  );
-}
-
-/** Puts the last word of a data-driven title in the blue italic accent. */
-function accentLast(text) {
-  const words = String(text).trim().split(' ');
-  const last = words.pop();
-  return (
-    <>
-      {words.join(' ')} <em>{last}</em>
-    </>
   );
 }
 
@@ -115,7 +100,7 @@ export function NumbersStrip() {
           <div className="impact__title-row">
             <span className="impact__rule" aria-hidden="true" />
             <h2 id="impact-title" className="impact__title">
-              Your Support In Action
+              Hibatullah At A Glance
             </h2>
             <span className="impact__rule" aria-hidden="true" />
           </div>
@@ -170,7 +155,7 @@ export function ResidentialSection() {
   }, [mapOpen]);
 
   return (
-    <section className="reside" aria-labelledby="reside-title">
+    <section id="safe-home" className="reside section--anchor" aria-labelledby="reside-title">
       <div className="wrap reside__wrap">
         <div className="reside__grid">
           <div className="reside__media">
@@ -234,10 +219,10 @@ export function ResidentialSection() {
               A place to live, learn and <em>grow together</em>.
             </h2>
             <p className="reside__intro">
-              Orphaned and destitute children find a home, meals, Qur’an and modern education — under one roof.
+              The children live, eat, study and sleep in one safe home, watched over day and night.
             </p>
             <ul className="reside__list">
-              {residentialPoints.map((point) => (
+              {securityItems.map((point) => (
                 <li key={point.title} className="reside__item">
                   <span className="reside__icon" aria-hidden="true">
                     <Icon name={point.icon} strokeWidth={1.7} />
@@ -332,77 +317,15 @@ export function SpecialProject({ className = '' }) {
   );
 }
 
-export function ProgressStrip({ className = 'sec--white' }) {
-  return (
-    <section className={`sec sec--compact ${className}`} aria-labelledby="progress-title">
-      <div className="wrap">
-        <ScrollReveal className="progress">
-          <span className="progress__icon" aria-hidden="true">
-            <Icon name="bookOpenCheck" strokeWidth={1.6} />
-          </span>
-          <div className="progress__head">
-            <p className="sh__eyebrow sh__eyebrow--plain">Learning and growth</p>
-            <h2 id="progress-title" className="progress__title">
-              {accentLast(studentProgress.title)}
-            </h2>
-          </div>
-          <div className="progress__body">
-            <p>{studentProgress.intro}</p>
-            {studentProgress.updates.length > 0 && (
-              <ul className="progress__updates">
-                {studentProgress.updates.map((update) => (
-                  <li key={update.period || update.text}>
-                    {update.period && <strong>{update.period}: </strong>}
-                    {update.text}
-                  </li>
-                ))}
-              </ul>
-            )}
-          </div>
-        </ScrollReveal>
-      </div>
-    </section>
-  );
-}
-
-/** Education: five divisions shown as numbered pillar cards. */
-export function EducationSection() {
-  return (
-    <section id="education" className="edu section--anchor" aria-labelledby="edu-title">
-      <Pattern className="bg-layer bg-layer--back edu__pattern" opacity={0.18} variant="lattice" />
-      <div className="wrap">
-        <header className="edu__head">
-          <p className="edu__eyebrow">Education</p>
-          <h2 id="edu-title" className="edu__title">
-            Five divisions. One path of <em>learning</em>.
-          </h2>
-          <p className="edu__intro">Quran studies and general subjects are part of each child's education.</p>
-        </header>
-        <ol className="edu__grid">
-          {educationDivisions.map((division, index) => (
-            <li key={division.name} className="edu-card">
-              <span className="edu-card__num" aria-hidden="true">{index + 1}</span>
-              <span className="edu-card__icon" aria-hidden="true">
-                <Icon name={division.icon} strokeWidth={1.6} />
-              </span>
-              <h3 className="edu-card__title">{division.name}</h3>
-              <p className="edu-card__line">{division.line}</p>
-            </li>
-          ))}
-        </ol>
-      </div>
-    </section>
-  );
-}
-
 export function MealsSection() {
   return (
-    <section className="sec sec--white">
+    <section id="meals" className="sec sec--white section--anchor">
       <Pattern className="bg-layer bg-layer--back" opacity={0.14} variant="star" />
       <div className="wrap split split--reverse">
         <ScrollReveal className="split__media">
           <figure className="photo-frame photo-frame--tall">
-            <Img name="meal" alt="A teacher guiding students through a lesson at Hibatullah" className="img--fill" sizes="(min-width: 900px) 44vw, 100vw" />
+            {/* Placeholder until a mealtime photo is supplied: pass image="..." to replace it. */}
+            <MediaSlot icon="utensils" className="img--fill" />
           </figure>
         </ScrollReveal>
         <div className="split__body">
@@ -430,7 +353,7 @@ export function MealsSection() {
           </ol>
           <ScrollReveal className="price-note">
             <p>$22 a month covers one child's meals. A single meal is $4.</p>
-            <DonateLink className="btn btn--primary">
+            <DonateLink className="btn btn--primary" amount={facts.mealsMonthly} monthly>
               <Icon name="heart" />
               Feed a child
             </DonateLink>
@@ -490,7 +413,7 @@ export function WaysToGiveSection() {
             <ScrollReveal as="li" key={option.id} delay={index * 90}>
               <article className="give-card">
                 <div className="give-card__media">
-                  <Img name={option.image} alt={option.alt} className="img--fill" sizes="(min-width: 1024px) 30vw, (min-width: 640px) 50vw, 100vw" />
+                  <MediaSlot image={option.image} alt={option.alt} icon={option.icon} className="img--fill" sizes="(min-width: 1024px) 30vw, (min-width: 640px) 50vw, 100vw" />
                 </div>
                 <div className="give-card__body">
                   <h3 className="give-card__title">{option.title}</h3>
@@ -498,7 +421,7 @@ export function WaysToGiveSection() {
                     {option.price} <span>{option.per}</span>
                   </p>
                   <p className="give-card__line">{option.line}</p>
-                  <DonateLink className="btn btn--primary btn--block">{option.cta}</DonateLink>
+                  <DonateLink className="btn btn--primary btn--block" {...option.gift}>{option.cta}</DonateLink>
                 </div>
               </article>
             </ScrollReveal>
@@ -586,7 +509,7 @@ export function LifeGallery() {
           ))}
         </ul>
         <div className="life__cta">
-          <DonateLink className="btn btn--primary life__cta-btn">
+          <DonateLink className="btn btn--primary life__cta-btn" amount={facts.sponsorMonthly} monthly>
             Sponsor a child for ${facts.sponsorMonthly} a month
             <Icon name="arrowRight" />
           </DonateLink>
@@ -867,11 +790,11 @@ export function ValuesSection() {
   );
 }
 
-/** Daily routine list shared by About (Daily life) and Our Children (Student life). */
+/** Daily routine list on Our Children (Student life). */
 function RoutineList({ className = '' }) {
   return (
     <ul className={`routine ${className}`}>
-      {residentialLife.map((item, index) => (
+      {childrenRoutine.map((item, index) => (
         <ScrollReveal as="li" key={item.title} delay={index * 70} className="routine__item">
           <span className="routine__check" aria-hidden="true">
             <Icon name="check" strokeWidth={2.4} />
@@ -883,25 +806,6 @@ function RoutineList({ className = '' }) {
         </ScrollReveal>
       ))}
     </ul>
-  );
-}
-
-export function DailyLifeSection() {
-  return (
-    <section className="sec sec--pale">
-      <Pattern className="bg-layer bg-layer--back" opacity={0.14} variant="star" />
-      <div className="wrap">
-        <SectionHead
-          eyebrow="Daily life"
-          title={
-            <>
-              A fully <em>residential home</em>.
-            </>
-          }
-        />
-        <RoutineList className="routine--grid" />
-      </div>
-    </section>
   );
 }
 
@@ -996,71 +900,6 @@ export function SponsorHadith() {
   );
 }
 
-export function SponsorCovers() {
-  return (
-    <section className="sec sec--white">
-      <div className="wrap">
-        <SectionHead
-          eyebrow={`What your $${facts.sponsorMonthly} covers`}
-          title={
-            <>
-              One monthly gift. A child's home, meals and <em>education</em>.
-            </>
-          }
-        />
-        <ul className="cover-grid">
-          {sponsorCovers.map((item, index) => (
-            <ScrollReveal as="li" key={item.title} delay={index * 80} className="cover-card">
-              <span className="icon-badge icon-badge--lg" aria-hidden="true">
-                <Icon name={item.icon} strokeWidth={1.6} />
-              </span>
-              <h3 className="cover-card__title">{item.title}</h3>
-              <p className="cover-card__line">{item.line}</p>
-            </ScrollReveal>
-          ))}
-        </ul>
-      </div>
-    </section>
-  );
-}
-
-const PLAN_CTA = { one: 'Sponsor a child', three: 'Sponsor three' };
-
-export function SponsorPlans() {
-  return (
-    <section className="sec sec--pale">
-      <Pattern className="bg-layer bg-layer--back" opacity={0.14} variant="star" />
-      <div className="wrap">
-        <SectionHead
-          eyebrow="Giving options"
-          title={
-            <>
-              Choose how you would like to <em>help</em>.
-            </>
-          }
-        />
-        <ul className="plan-grid">
-          {sponsorPlans.map((plan, index) => (
-            <ScrollReveal as="li" key={plan.id} delay={index * 90}>
-              <article className={`plan${plan.featured ? ' plan--featured' : ''}`}>
-                <h3 className="plan__label">{plan.label}</h3>
-                <p className="plan__price">
-                  {plan.price}
-                  <span> {plan.per}</span>
-                </p>
-                <p className="plan__line">{plan.line}</p>
-                <DonateLink className={`btn btn--block ${plan.featured ? 'btn--primary' : 'btn--secondary'}`}>
-                  {PLAN_CTA[plan.id] || 'Give once'}
-                </DonateLink>
-              </article>
-            </ScrollReveal>
-          ))}
-        </ul>
-      </div>
-    </section>
-  );
-}
-
 /** Trust items under the sponsor steps (tax-deductible, secure payment, cancel anytime). */
 export function TrustRow({ items }) {
   return (
@@ -1119,6 +958,12 @@ export function ClosingBand({
     </>
   ),
   call = false,
+  action = (
+    <DonateLink className="btn btn--light">
+      <Icon name="heart" />
+      Donate Now
+    </DonateLink>
+  ),
 }) {
   return (
     <section className="closing">
@@ -1128,17 +973,14 @@ export function ClosingBand({
           <h2 className="closing__title">{title}</h2>
           <p className="closing__text">Help care for children at {site.name} in {site.locationShort}.</p>
           <div className="closing__actions">
-            <DonateLink className="btn btn--light">
-              <Icon name="heart" />
-              Donate Now
-            </DonateLink>
+            {action}
             {call ? (
               <a href={site.phoneHref} className="btn btn--outline-light">
                 <Icon name="phone" />
                 Call Us
               </a>
             ) : (
-              <DonateLink className="btn btn--outline-light">Sponsor an Orphan</DonateLink>
+              <Link to="/sponsor-an-orphan" className="btn btn--outline-light">Sponsor a Child</Link>
             )}
           </div>
         </ScrollReveal>

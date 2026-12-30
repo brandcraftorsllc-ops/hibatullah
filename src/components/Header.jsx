@@ -45,7 +45,7 @@ export default function Header() {
     <header className={`site-header${scrolled ? ' is-scrolled' : ''}`}>
       <div className="wrap site-header__bar">
         <Link to="/" className="site-header__brand" aria-label="Hibatullah Orphanage, home">
-          <Logo markSize={34} />
+          <Logo markSize={52} />
         </Link>
         <nav className="site-header__nav" aria-label="Main">
           {navPrimary.map((item) => (

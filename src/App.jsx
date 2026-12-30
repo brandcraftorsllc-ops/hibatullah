@@ -9,6 +9,8 @@ const About = lazy(() => import('./pages/About.jsx'));
 const SponsorAnOrphan = lazy(() => import('./pages/SponsorAnOrphan.jsx'));
 const OurChildren = lazy(() => import('./pages/OurChildren.jsx'));
 const Education = lazy(() => import('./pages/Education.jsx'));
+const EducationProgram = lazy(() => import('./pages/EducationProgram.jsx'));
+const AdminReports = lazy(() => import('./pages/AdminReports.jsx'));
 const FoundersMessage = lazy(() => import('./pages/FoundersMessage.jsx'));
 const Trust = lazy(() => import('./pages/Trust.jsx'));
 const Donate = lazy(() => import('./pages/Donate.jsx'));
@@ -29,6 +31,8 @@ export default function App() {
           <Route path="sponsor-an-orphan" element={<LazyPage><SponsorAnOrphan /></LazyPage>} />
           <Route path="our-children" element={<LazyPage><OurChildren /></LazyPage>} />
           <Route path="education" element={<LazyPage><Education /></LazyPage>} />
+          <Route path="education/:slug" element={<LazyPage><EducationProgram /></LazyPage>} />
+          <Route path="admin/reports" element={<LazyPage><AdminReports /></LazyPage>} />
           <Route path="founders-message" element={<LazyPage><FoundersMessage /></LazyPage>} />
           <Route path="trust" element={<LazyPage><Trust /></LazyPage>} />
           <Route path="donate" element={<LazyPage><Donate /></LazyPage>} />

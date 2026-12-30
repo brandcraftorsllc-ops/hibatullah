@@ -3,14 +3,25 @@
    centered content. Image URLs arrive as CSS variables
    (--hero-bg-sm / --hero-bg-lg) from Hero.jsx.
    ========================================================= */
+/* The banner is absolute from the very top of the page, behind the ticker, nav and
+   charity bar, so together they fill exactly one screen. .hero-space keeps its place
+   in the page so the next section starts right after it. */
+.hero-space {
+  --hero-chrome: 151px;                /* height of those bars; Hero.jsx sets the measured value */
+  --hero-height: max(100vh, 30rem);
+  height: calc(var(--hero-height) - var(--hero-chrome));
+}
+@supports (height: 100dvh) {
+  .hero-space { --hero-height: max(100dvh, 30rem); }
+}
 .hero {
-  position: relative;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--hero-height);
   isolation: isolate;
   overflow: hidden;
-  display: flex;
-  align-items: center;
-  min-height: clamp(30rem, 74svh, 46rem);
-  padding-block: 4rem 4.5rem;          /* bottom leaves room for the Quick Give overlap */
   background-color: rgb(var(--mist));
   background-image: var(--hero-bg-sm);
   background-size: cover;
@@ -29,15 +40,17 @@
 }
 
 .hero__content {
-  position: relative;
+  position: absolute;
+  inset: var(--hero-chrome) 0 0;       /* the part below the bars */
   display: flex;
   flex-direction: column;
   align-items: center;
+  padding-top: 20px;
   text-align: center;
 }
 .hero__title {
   max-width: 18ch;
-  font-size: clamp(2.2rem, 5.8vw, 4.4rem);
+  font-size: clamp(2.2rem, min(5.8vw, 10svh), 4.4rem);
   line-height: 1.05;
   color: rgb(var(--navy));
   text-wrap: balance;
@@ -71,16 +84,17 @@
   .hero { background-image: var(--hero-bg-lg); }
 }
 @media (min-width: 1024px) {
-  .hero { padding-block: 5rem 5.5rem; }
-  .hero__lead { margin-top: 1.5rem; }
-  .hero__actions { margin-top: 2.4rem; }
+  .hero__lead { margin-top: clamp(0.75rem, 2.4svh, 1.5rem); }
+  .hero__actions { margin-top: clamp(1.1rem, 3.6svh, 2.4rem); }
 }
-
 /* Phones: stack the buttons, keep the veil even so text stays crisp over any part of the photo */
 @media (max-width: 639px) {
-  .hero {
-    min-height: 0;
-    padding-block: 3.25rem 3.75rem;
+  .hero-space {
+    --hero-chrome: 175px;
+    --hero-height: max(100vh, 37rem);
+  }
+  @supports (height: 100dvh) {
+    .hero-space { --hero-height: max(100dvh, 37rem); }
   }
   .hero__overlay {
     background:
@@ -93,4 +107,8 @@
     max-width: 21rem;
     gap: 0.7rem;
   }
+}
+/* Very narrow phones: the text wraps to more lines */
+@media (max-width: 339px) {
+  .hero-space { --hero-height: 41rem; }
 }

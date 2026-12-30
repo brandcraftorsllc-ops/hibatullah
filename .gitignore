@@ -6,3 +6,5 @@ dist
 .vercel
 *.log
 .DS_Store
+# Report images uploaded on the local server
+/data

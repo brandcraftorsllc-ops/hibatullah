@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { OG_IMAGE, notFound, pages, structuredData } from '../data/seo.js';
+import { OG_IMAGE, adminReports, notFound, pages, structuredData } from '../data/seo.js';
 
 const SITE_URL = (import.meta.env.VITE_SITE_URL || '').replace(/\/$/, '');
 
@@ -34,7 +34,7 @@ function upsertLink(rel, href) {
  */
 export default function Seo({ path }) {
   useEffect(() => {
-    const page = pages[path] || notFound;
+    const page = pages[path] || (path === '/admin/reports' ? adminReports : notFound);
     const origin = SITE_URL || window.location.origin;
     const url = origin + (path === '/' ? '/' : path || window.location.pathname);
     const image = origin + OG_IMAGE;

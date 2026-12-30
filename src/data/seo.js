@@ -1,5 +1,6 @@
 // Route metadata shared by the runtime SEO component and the prerender script.
 import { site, facts, faqs } from './site.js';
+import { programs } from './programs.js';
 
 export const OG_IMAGE = '/icons/og-image.jpg';
 
@@ -42,6 +43,17 @@ export const pages = {
     ogDescription: `Hifz, Islamic studies and modern academics for orphaned children at ${site.name}.`,
     breadcrumb: 'Education',
   },
+  ...Object.fromEntries(
+    programs.map((program) => [
+      `/education/${program.slug}`,
+      {
+        title: `${program.name} | ${site.name}`,
+        description: program.intro,
+        ogTitle: `${program.name} at ${site.name}`,
+        breadcrumb: program.name,
+      },
+    ]),
+  ),
   '/founders-message': {
     title: `Founder’s Message | ${site.name}`,
     description: `A message from Shahnewaz Hossain, Founder & President of ${site.fullName}.`,
@@ -71,6 +83,13 @@ export const pages = {
     ogDescription: `Get in touch about sponsorship, volunteering or questions about ${site.name}.`,
     breadcrumb: 'Contact',
   },
+};
+
+/** Upload page: not indexed, not in the sitemap. */
+export const adminReports = {
+  title: `Student progress reports | ${site.name}`,
+  description: 'Add and remove student progress reports.',
+  robots: 'noindex',
 };
 
 export const notFound = {

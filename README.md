@@ -4,7 +4,7 @@ A React website for Hibatullah Orphanage with four pages (`/`, `/about`, `/spons
 
 ## Requirements
 
-- Node.js 18 or newer (developed on Node 24)
+- Node.js 22 or newer (developed on Node 24)
 
 ## Install and run locally
 
@@ -90,6 +90,19 @@ src/
   styles/            tokens.css (CSS variables), base, components, per-area stylesheets
   utils/forms.js     validation helpers + submitForm()
 ```
+
+## Student progress reports
+
+The client manages these without a developer, at `/admin/reports`:
+
+1. Enter the password.
+2. Choose Monthly or Quarterly, then the month (or quarter) and year.
+3. Choose a photo of the report and press **Add report**. It appears on the website within about a minute.
+4. To correct a report, press **Remove** beside it and add the new image.
+
+Reports are public, so cover children's full names and private details first.
+
+One-time setup in Vercel: create a **public** Blob store under **Project → Storage** and connect it to the project, add `REPORTS_ADMIN_PASSWORD` (10+ characters) under **Environment Variables**, then redeploy. The local server stores images in `./data` instead.
 
 ## Editing content
 

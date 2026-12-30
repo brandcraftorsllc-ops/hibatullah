@@ -3,13 +3,13 @@ import {
   AboutStory,
   ClosingBand,
   ContactCard,
-  DailyLifeSection,
   MissionVision,
   PageHero,
   RegisteredCharity,
   SecuritySection,
   ValuesSection,
 } from '../components/ContentSections.jsx';
+import { BenefitsSection, EducationPrograms } from '../components/SharedSections.jsx';
 import '../styles/site-refresh.css';
 
 export default function About() {
@@ -30,7 +30,8 @@ export default function About() {
       <AboutStory />
       <MissionVision />
       <ValuesSection />
-      <DailyLifeSection />
+      <EducationPrograms showAllLink />
+      <BenefitsSection />
       <SecuritySection />
       <RegisteredCharity className="sec--pale" />
       <ContactCard />

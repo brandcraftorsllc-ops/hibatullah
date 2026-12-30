@@ -1,5 +1,6 @@
 import Seo from '../components/Seo.jsx';
-import { ChildrenLife, ClosingBand, PageHero, ProgressStrip, ReminderCard, VideoGallery } from '../components/ContentSections.jsx';
+import { ChildrenLife, ClosingBand, PageHero, LifeGallery, ReminderCard, VideoGallery } from '../components/ContentSections.jsx';
+import StudentProgress from '../components/StudentProgress.jsx';
 import { reminderOfTheWeek } from '../data/site.js';
 import '../styles/site-refresh.css';
 
@@ -20,7 +21,8 @@ export default function OurChildren() {
       />
       <VideoGallery intro="Everyday moments from the classrooms and home — filmed with the children." />
       <ChildrenLife />
-      <ProgressStrip className="sec--pale" />
+      <LifeGallery />
+      <StudentProgress />
       <ReminderCard reminder={reminderOfTheWeek} />
       <ClosingBand />
     </>

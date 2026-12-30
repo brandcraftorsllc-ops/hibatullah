@@ -1,5 +1,7 @@
 /* ---------- Hadith / Quran ticker ---------- */
 .ticker {
+  position: relative;
+  z-index: 1;                          /* above the home banner */
   overflow: hidden;
   background-color: rgb(var(--navy));
   color: rgb(var(--white));
@@ -75,6 +77,10 @@
   flex-shrink: 0;
   align-items: center;
 }
+/* Nav logo is larger than the shared logo (footer, Quick Give) */
+.site-header__brand .logo { gap: 0.4rem; }
+.site-header__brand .logo__name { font-size: 30px; }
+.site-header__brand .logo__sub { margin-top: 5px; font-size: 11.5px; letter-spacing: 0.46em; }
 .site-header__nav { display: none; align-items: center; gap: 0.125rem; }
 .site-header__link {
   border-radius: 9999px;
@@ -208,6 +214,8 @@
 
 /* ---------- 501(c)(3) bar ---------- */
 .charity-bar {
+  position: relative;
+  z-index: 1;                          /* above the home banner */
   background-color: rgb(var(--mist));
   color: rgb(var(--navy));
 }
@@ -232,6 +240,22 @@
 @media (min-width: 640px) {
   .site-header__donate { padding-inline: 1.4rem; font-size: 15px; }
   .charity-bar__text { font-size: 15px; }
+}
+/* Phones: still larger than before, but leaves room for call, donate and menu */
+@media (max-width: 639px) {
+  .site-header__brand .logo { gap: 0.2rem; }
+  .site-header__brand .logo__mark,
+  .site-header__brand .logo__mark svg { width: 42px; height: 42px; }
+  .site-header__brand .logo__name { font-size: 25px; }
+  .site-header__brand .logo__sub { font-size: 10px; letter-spacing: 0.42em; }
+}
+/* Smallest phones: trim the empty space either side of the lantern so the bar still fits */
+@media (max-width: 389px) {
+  .site-header__brand .logo__mark,
+  .site-header__brand .logo__mark svg { width: 40px; height: 40px; }
+  .site-header__brand .logo__mark { margin-inline: -8px; }
+  .site-header__brand .logo__name { font-size: 23px; }
+  .site-header__brand .logo__sub { font-size: 9px; letter-spacing: 0.4em; }
 }
 /* Six links + call + donate need ~1150px; below that the menu toggle is used. */
 @media (min-width: 1200px) {
